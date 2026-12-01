@@ -186,7 +186,23 @@
     footer { padding-bottom: 96px; }
     .toast { left: 12px; right: 12px; width: auto; top: 76px; bottom: auto; transform: translateY(-160%); }
   }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  /* custom cursor + magnetic buttons (desktop, fine pointer only) */
+  .cur, .cur-dot { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+    html.has-cur, html.has-cur * { cursor: none !important; }
+    .cur, .cur-dot { display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); }
+    .cur-dot { width: 6px; height: 6px; background: var(--accent); }
+    .cur { width: 34px; height: 34px; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: width .25s, height .25s, background .25s, border-color .25s, opacity .2s; font: 600 12px "Onest"; color: #fff; white-space: nowrap; }
+    .cur span { opacity: 0; transition: opacity .15s; }
+    .cur.link { width: 54px; height: 54px; border-color: var(--accent); background: #7a52e01a; }
+    .cur.label { width: 92px; height: 92px; background: var(--accent); border-color: var(--accent); }
+    .cur.label span { opacity: 1; }
+    .cur.dark { border-color: #fff; }
+    .cur.hide, .cur-dot.hide { opacity: 0; }
+    .mag { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); will-change: transform; }
+    .mag.pull { transition: transform .12s linear; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .cur { transition: width .25s, height .25s, background .25s !important; } .mag { transition: transform .3s ease !important; } }
 </style>
 </head>
 <body>
@@ -289,6 +305,7 @@
 <footer class="wrap mono"><span>© 2026 Asror Bekpulatov</span><span data-i="made">Сделано вручную</span></footer>
 
 <div id="preview"></div>
+<div class="cur" id="cur"><span></span></div><div class="cur-dot" id="cur-dot"></div>
 <div class="toast" id="toast" role="status" aria-live="polite">
   <div class="ava">🛒</div>
   <div><div class="tt">TechGear.uz <span data-i="t_now">сейчас</span></div><div class="tb" id="toast-body"></div></div>
@@ -308,7 +325,7 @@ const T = {
   feat_h:"Главный проект", sound:"🔊 со звуком", tg_h:"TechGear.uz — мой магазин внутри Telegram",
   tg_p:"Магазин аксессуаров для компьютера. Открывается прямо в Telegram — скачивать ничего не нужно. Клиент выбирает товар и цвет, оформляет заказ, а мне сразу приходит уведомление. В админке видно все заказы и их статус. Магазин принимает реальные заказы.",
   f1:"в Telegram", f2:"заказов в админке", f3:"интерфейс", try:"Открыть демо магазина",
-  work_h:"Другие работы", hover_hint:"Наведите на проект", svc_h:"Что я делаю", how_h:"Как работаем",
+  work_h:"Другие работы", hover_hint:"Наведите на проект", cur_open:"Открыть ↗", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
   c_h:"Покажу демо на ваших товарах — <em>бесплатно</em>", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   mq:["Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
@@ -339,7 +356,7 @@ const T = {
   feat_h:"Featured project", sound:"🔊 sound on", tg_h:"TechGear.uz — my own store inside Telegram",
   tg_p:"A computer accessories store that opens right inside Telegram — nothing to install. Customers pick a product and color, place an order, and I get notified instantly. The admin panel shows every order and its status. The store takes real orders.",
   f1:"inside Telegram", f2:"orders in admin", f3:"interface", try:"Open the store demo",
-  work_h:"More work", hover_hint:"Hover a project", svc_h:"What I do", how_h:"How we work",
+  work_h:"More work", hover_hint:"Hover a project", cur_open:"Open ↗", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
   c_h:"I'll build a demo with your products — <em>for free</em>", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   mq:["Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
@@ -370,7 +387,7 @@ const T = {
   feat_h:"Asosiy loyiha", sound:"🔊 ovoz bilan", tg_h:"TechGear.uz — Telegram ichidagi do‘konim",
   tg_p:"Kompyuter aksessuarlari do‘koni. To‘g‘ridan-to‘g‘ri Telegramda ochiladi — hech narsa yuklab olish shart emas. Mijoz mahsulot va rangni tanlaydi, buyurtma beradi, menga darhol xabar keladi. Admin panelda barcha buyurtmalar va ularning holati ko‘rinadi. Do‘kon haqiqiy buyurtmalar qabul qiladi.",
   f1:"Telegramda", f2:"admin panelda buyurtmalar", f3:"interfeys", try:"Do‘kon demosini ochish",
-  work_h:"Boshqa ishlar", hover_hint:"Loyiha ustiga olib boring", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
+  work_h:"Boshqa ishlar", hover_hint:"Loyiha ustiga olib boring", cur_open:"Ochish ↗", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
   c_h:"Mahsulotlaringiz bilan demo qilib beraman — <em>bepul</em>", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   mq:["Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
@@ -512,6 +529,39 @@ addEventListener("scroll", () => {
   mcta.classList.toggle("on", !busy);
 }, { passive: true });
 document.querySelector(".phone").addEventListener("click", e => { if (e.target !== sb && matchMedia("(max-width: 900px)").matches) sb.click(); });
+
+// custom cursor + magnetic buttons (desktop only)
+if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) {
+  document.documentElement.classList.add("has-cur");
+  const cur = document.getElementById("cur"), dot = document.getElementById("cur-dot"), lab = cur.firstElementChild;
+  let mx = -100, my = -100, cx = -100, cy = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; }, { passive: true });
+  (function follow(){ cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
+  document.addEventListener("mouseover", e => {
+    const t = T[lang], el = e.target;
+    let text = "";
+    if (el.closest(".prow")) text = el.closest(".plink") ? "" : t.cur_open;
+    else if (el.closest(".phone")) text = t.cur_sound;
+    else if (el.closest(".opt")) text = t.cur_pick;
+    const link = !text && el.closest("a, button");
+    lab.textContent = text;
+    cur.classList.toggle("label", !!text);
+    cur.classList.toggle("link", !!link);
+    cur.classList.toggle("dark", !!el.closest(".contact, .result") && !text && !link);
+  });
+  document.addEventListener("mouseleave", () => { cur.classList.add("hide"); dot.classList.add("hide"); });
+  document.addEventListener("mouseenter", () => { cur.classList.remove("hide"); dot.classList.remove("hide"); });
+  // magnetic: the element leans toward the cursor, springs back on leave
+  document.querySelectorAll(".listen, .hero .btn, #r-go, .feature .btn, .langs").forEach(el => {
+    el.classList.add("mag");
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.classList.add("pull"); el.style.transform = `translate(${dx * .25}px, ${dy * .35}px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.classList.remove("pull"); el.style.transform = ""; });
+  });
+}
 
 // header + reveal
 addEventListener("scroll", () => document.getElementById("hdr").classList.toggle("scrolled", scrollY > 10));

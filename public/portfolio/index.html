@@ -265,7 +265,7 @@
       </div>
       <div class="result">
         <div class="mono" data-i="r_from">Примерная цена</div>
-        <div class="price" id="r-price">$150</div>
+        <div class="price" id="r-price">$100</div>
         <div class="days" id="r-days"></div>
         <ul id="r-list"></ul>
         <a id="r-go" href="https://t.me/atomotin" target="_blank" rel="noopener" data-i="r_go">Обсудить в Telegram →</a>
@@ -447,11 +447,11 @@ au.onended = stopIntro;
 const dv = document.getElementById("demo"), sb = document.getElementById("snd");
 sb.onclick = () => { dv.muted = !dv.muted; if (!dv.muted) { dv.currentTime = 0; dv.play(); } sb.style.opacity = dv.muted ? 1 : .6; };
 
-// price calculator (prices match the Fiverr packages)
+// price calculator (~30% below the Fiverr packages: no platform fee on direct work)
 const PRICE = {
-  types: { tg:[150,10], bot:[20,4], landing:[85,5], site:[145,7], shop:[245,14] },
-  langs: { l1:[0,0], l2:[20,1], l3:[35,2] },
-  adds:  { admin:[40,2], pay:[50,3], ai:[60,3] }
+  types: { tg:[100,10], bot:[15,4], landing:[60,5], site:[100,7], shop:[170,14] },
+  langs: { l1:[0,0], l2:[15,1], l3:[25,2] },
+  adds:  { admin:[30,2], pay:[35,3], ai:[40,3] }
 };
 const calc = { type:"tg", lang:"l2", adds:new Set() };
 function optBtns(group, cur, multi) {

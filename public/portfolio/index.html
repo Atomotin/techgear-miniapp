@@ -114,6 +114,40 @@
   .clinks a span { font: 500 12px "JetBrains Mono"; color: #ffffff88; align-self: center; }
   footer { padding: 30px 0 50px; display: flex; justify-content: space-between; }
 
+  /* price calculator */
+  .calc { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
+  .calc fieldset { border: 0; margin-bottom: 26px; }
+  .calc legend { font: 500 12px "JetBrains Mono"; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 16px; cursor: pointer; font: 500 15px "Onest"; color: var(--ink); text-align: left; transition: border-color .15s, background .15s, transform .15s; }
+  .opt:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .opt small { display: block; font: 400 12px "Onest"; color: var(--muted); margin-top: 2px; }
+  .opt.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .opt.on small { color: #ffffffaa; }
+  .result { position: sticky; top: 88px; background: linear-gradient(135deg,#2a1f3d,#1d1629); color: var(--bg); border-radius: 20px; padding: 30px 28px; }
+  .result .mono { color: #ffffff88; }
+  .result .price { font-size: clamp(44px, 5vw, 64px); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin: 10px 0 6px; }
+  .result .days { color: #c3adff; font-weight: 600; }
+  .result ul { list-style: none; margin: 18px 0 22px; font-size: 14px; color: #ffffffcc; display: grid; gap: 6px; }
+  .result ul li::before { content: "✓ "; color: #c3adff; }
+  .result a { display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 600; border-radius: 12px; padding: 14px; transition: transform .15s; }
+  .result a:hover { transform: translateY(-2px); }
+  .result .note { font-size: 12px; color: #ffffff77; margin-top: 12px; }
+
+  /* order notification toast */
+  .toast { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 320px; background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 14px 12px 12px; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: start; box-shadow: 0 20px 50px -18px #2a1f3d66, 0 0 0 1px #0000000d; transform: translateY(140%); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.3,1.2), opacity .3s; }
+  .toast.on { transform: none; opacity: 1; }
+  .toast .ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#37aee2,#1e96c8); display: grid; place-items: center; color: #fff; font-size: 19px; }
+  .toast .tt { font-size: 13px; font-weight: 700; display: flex; gap: 6px; align-items: baseline; }
+  .toast .tt span { font: 500 10px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; }
+  .toast .tb { font-size: 13px; line-height: 1.4; color: #3b3350; margin-top: 2px; }
+  .toast .tb b { color: var(--ink); }
+  .toast .tx { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .toast .tag { grid-column: 2 / 4; font: 500 10px "JetBrains Mono"; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+
+  /* mobile sticky CTA */
+  .mcta { display: none; }
+
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -143,6 +177,14 @@
     .contact { padding: 40px 24px; }
     section.wrap { padding: 56px 20px; }
     section.wrap[style] { padding-top: 0 !important; }
+    .calc { grid-template-columns: 1fr; }
+    .opt { flex: 1 1 calc(50% - 10px); }
+    .result { position: static; }
+    .phone { cursor: pointer; }
+    .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: center; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: 14px; padding: 15px; box-shadow: 0 14px 30px -12px #000a; transform: translateY(150%); transition: transform .3s; }
+    .mcta.on { transform: none; }
+    footer { padding-bottom: 96px; }
+    .toast { left: 12px; right: 12px; width: auto; top: 76px; bottom: auto; transform: translateY(-160%); }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
@@ -154,6 +196,7 @@
   <nav>
     <a href="#work" data-i="nav_work">Проекты</a>
     <a href="#services" data-i="nav_services">Услуги</a>
+    <a href="#price" data-i="nav_price">Цена</a>
     <a href="#contact" data-i="nav_contact">Контакты</a>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
   </nav>
@@ -212,6 +255,25 @@
     <div class="steps" id="steps"></div>
   </section>
 
+  <section class="wrap" id="price" style="padding-top:0">
+    <div class="sec-head"><h2 data-i="calc_h">Сколько стоит ваш проект</h2><span class="mono" data-i="calc_hint">3 клика — и цена</span></div>
+    <div class="calc reveal">
+      <div>
+        <fieldset><legend data-i="q1">Что нужно?</legend><div class="opts" id="q-type"></div></fieldset>
+        <fieldset><legend data-i="q2">Языки</legend><div class="opts" id="q-lang"></div></fieldset>
+        <fieldset><legend data-i="q3">Дополнительно</legend><div class="opts" id="q-add"></div></fieldset>
+      </div>
+      <div class="result">
+        <div class="mono" data-i="r_from">Примерная цена</div>
+        <div class="price" id="r-price">$150</div>
+        <div class="days" id="r-days"></div>
+        <ul id="r-list"></ul>
+        <a id="r-go" href="https://t.me/atomotin" target="_blank" rel="noopener" data-i="r_go">Обсудить в Telegram →</a>
+        <div class="note" data-i="r_note">Точную цену назову после короткого звонка. Демо — бесплатно.</div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="contact">
     <div class="contact reveal">
       <h2 data-i="c_h" data-html>Покажу демо на ваших товарах — <em>бесплатно</em></h2>
@@ -227,12 +289,19 @@
 <footer class="wrap mono"><span>© 2026 Asror Bekpulatov</span><span data-i="made">Сделано вручную</span></footer>
 
 <div id="preview"></div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="ava">🛒</div>
+  <div><div class="tt">TechGear.uz <span data-i="t_now">сейчас</span></div><div class="tb" id="toast-body"></div></div>
+  <button class="tx" id="toast-x" aria-label="Close">×</button>
+  <div class="tag" data-i="t_tag">Пример уведомления — так приходят заказы</div>
+</div>
+<a class="mcta" id="mcta" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
 <audio id="intro" preload="none"></audio>
 
 <script>
 const T = {
  ru: {
-  nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты", kicker:"Веб-разработчик",
+  nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Веб-разработчик",
   h1:"Сайты и магазины, которые <em>принимают заказы</em> за вас",
   lead:"Делаю сайты и магазины внутри Telegram. Клиент сам выбирает и оформляет заказ, а вам приходит готовая заявка — с телефоном и адресом.",
   status:"Беру новые проекты", listen:"Послушать обо мне · 24 сек", write:"Написать в Telegram",
@@ -250,10 +319,20 @@ const T = {
    ["KAGE Samurai","Расширение для Chrome: анимированная новая вкладка с видео-фоном, часами и поиском.","Chrome Extension","samurai",false,"/demos/samurai/"],
    ["Jarvis","Голосовой помощник для ноутбука: открывает программы, включает музыку, говорит погоду, ставит напоминания.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
   svc:[["Магазин в Telegram","Каталог, корзина, оформление заказа и админка. Заказы приходят вам в Telegram."],["Сайт для бизнеса","Клиника, салон, услуги. Заявки с сайта — сразу в Telegram, тексты меняете сами."],["Интернет-магазин","Каталог с фильтрами, корзина, оплата, русский и узбекский."],["Telegram-боты","Приём заявок, уведомления, ответы на частые вопросы."],["Админки и CRM","Видно все заказы, кто ответственный и на каком этапе."],["AI-функции","Чат-помощник на сайте, голосовые функции, генерация текстов."]],
-  steps:[["Созваниваемся","15 минут: что продаёте, как сейчас принимаете заказы, что мешает."],["Бесплатное демо","Собираю демо на ваших товарах. Смотрите, трогаете — решаете."],["Запуск","Доделываю, подключаю к Telegram, учу пользоваться админкой."]]
+  steps:[["Созваниваемся","15 минут: что продаёте, как сейчас принимаете заказы, что мешает."],["Бесплатное демо","Собираю демо на ваших товарах. Смотрите, трогаете — решаете."],["Запуск","Доделываю, подключаю к Telegram, учу пользоваться админкой."]],
+  calc_h:"Сколько стоит ваш проект", calc_hint:"3 клика — и цена", q1:"Что нужно?", q2:"Языки", q3:"Дополнительно",
+  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену назову после короткого звонка. Демо — бесплатно.",
+  days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
+  types:{ tg:["Магазин в Telegram","каталог, корзина, админка"], bot:["Telegram-бот","заявки и ответы"], landing:["Лендинг","одна продающая страница"], site:["Сайт для бизнеса","до 5 страниц"], shop:["Интернет-магазин","каталог, корзина, оплата"] },
+  langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
+  adds:{ admin:["Админка и CRM","статусы, ответственные"], pay:["Онлайн-оплата","Click, Payme"], ai:["AI-помощник","отвечает клиентам"] },
+  incl:["Заявки сразу в Telegram","Бесплатное демо до оплаты"],
+  msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно",
+  t_now:"сейчас", t_tag:"Пример уведомления — так приходят заказы",
+  toasts:[["Новый заказ #1048","<b>Игровая мышь</b> · 2 шт · 240 000 сум<br>Юнусабад · +998 •• ••• •• 21"],["Новый заказ #1049","<b>Механическая клавиатура</b> · 410 000 сум<br>Чиланзар · доставка сегодня"],["Новый заказ #1050","<b>Коврик XL + наушники</b> · 385 000 сум<br>Мирзо-Улугбек · оплата при получении"]]
  },
  en: {
-  nav_work:"Work", nav_services:"Services", nav_contact:"Contact", kicker:"Web developer",
+  nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Web developer",
   h1:"Websites and stores that <em>take orders</em> for you",
   lead:"I build websites and stores inside Telegram. Customers choose and check out on their own — you just receive a ready order with phone and address.",
   status:"Available for new projects", listen:"Listen about me · 22 sec", write:"Message on Telegram",
@@ -271,10 +350,20 @@ const T = {
    ["KAGE Samurai","Chrome extension: an animated new tab with video background, clock and search.","Chrome Extension","samurai",false,"/demos/samurai/"],
    ["Jarvis","Voice assistant for a laptop: opens apps, plays music, tells the weather, sets reminders.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
   svc:[["Telegram store","Catalog, cart, checkout and admin panel. Orders arrive in your Telegram."],["Business website","Clinic, salon, services. Requests go straight to Telegram, you edit texts yourself."],["Online store","Catalog with filters, cart, payments, multilingual."],["Telegram bots","Lead capture, notifications, answers to common questions."],["Admin & CRM","See every order, who's responsible and what stage it's at."],["AI features","Website chat assistant, voice features, text generation."]],
-  steps:[["Quick call","15 minutes: what you sell, how you take orders now, what's in the way."],["Free demo","I build a demo with your products. You try it — then decide."],["Launch","I finish it, connect Telegram and show you how to use the admin."]]
+  steps:[["Quick call","15 minutes: what you sell, how you take orders now, what's in the way."],["Free demo","I build a demo with your products. You try it — then decide."],["Launch","I finish it, connect Telegram and show you how to use the admin."]],
+  calc_h:"What will your project cost", calc_hint:"3 clicks to a price", q1:"What do you need?", q2:"Languages", q3:"Extras",
+  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I'll confirm the exact price after a short call. The demo is free.",
+  days:n => `≈ ${n} days`,
+  types:{ tg:["Telegram store","catalog, cart, admin"], bot:["Telegram bot","leads and answers"], landing:["Landing page","one page that sells"], site:["Business website","up to 5 pages"], shop:["Online store","catalog, cart, payments"] },
+  langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
+  adds:{ admin:["Admin & CRM","statuses, owners"], pay:["Online payments","Stripe, Click, Payme"], ai:["AI assistant","answers customers"] },
+  incl:["Orders straight to Telegram","Free demo before you pay"],
+  msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate",
+  t_now:"now", t_tag:"Example notification — this is how orders arrive",
+  toasts:[["New order #1048","<b>Gaming mouse</b> · 2 pcs · 240,000 UZS<br>Yunusabad · +998 •• ••• •• 21"],["New order #1049","<b>Mechanical keyboard</b> · 410,000 UZS<br>Chilanzar · delivery today"],["New order #1050","<b>XL mousepad + headset</b> · 385,000 UZS<br>Mirzo-Ulugbek · cash on delivery"]]
  },
  uz: {
-  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa", kicker:"Veb-dasturchi",
+  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Veb-dasturchi",
   h1:"Siz uchun <em>buyurtma qabul qiladigan</em> sayt va do‘konlar",
   lead:"Saytlar va Telegram ichida do‘konlar yarataman. Mijoz o‘zi tanlab, buyurtma beradi — sizga telefon va manzil bilan tayyor ariza keladi.",
   status:"Yangi loyihalarni olaman", listen:"Men haqimda tinglang · 27 soniya", write:"Telegramda yozish",
@@ -292,7 +381,17 @@ const T = {
    ["KAGE Samurai","Chrome kengaytmasi: video fonli, soat va qidiruvli animatsion yangi tab.","Chrome Extension","samurai",false,"/demos/samurai/"],
    ["Jarvis","Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi, ob-havoni aytadi, eslatma qo‘yadi.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
   svc:[["Telegram do‘kon","Katalog, savat, buyurtma va admin panel. Buyurtmalar Telegramingizga keladi."],["Biznes uchun sayt","Klinika, salon, xizmatlar. Arizalar darhol Telegramga, matnlarni o‘zingiz o‘zgartirasiz."],["Internet-do‘kon","Filtrli katalog, savat, to‘lov, o‘zbek va rus tilida."],["Telegram-botlar","Ariza qabul qilish, xabarnomalar, ko‘p beriladigan savollarga javob."],["Admin panel va CRM","Barcha buyurtmalar, mas’ul kim va qaysi bosqichda — hammasi ko‘rinadi."],["AI funksiyalar","Saytda chat-yordamchi, ovozli funksiyalar, matn yaratish."]],
-  steps:[["Qo‘ng‘iroq","15 daqiqa: nima sotasiz, hozir buyurtmani qanday olasiz, nima xalaqit beradi."],["Bepul demo","Mahsulotlaringiz bilan demo yig‘aman. Ko‘rasiz, sinab ko‘rasiz — keyin qaror qilasiz."],["Ishga tushirish","Oxiriga yetkazaman, Telegramga ulayman, admin paneldan foydalanishni o‘rgataman."]]
+  steps:[["Qo‘ng‘iroq","15 daqiqa: nima sotasiz, hozir buyurtmani qanday olasiz, nima xalaqit beradi."],["Bepul demo","Mahsulotlaringiz bilan demo yig‘aman. Ko‘rasiz, sinab ko‘rasiz — keyin qaror qilasiz."],["Ishga tushirish","Oxiriga yetkazaman, Telegramga ulayman, admin paneldan foydalanishni o‘rgataman."]],
+  calc_h:"Loyihangiz qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q1:"Nima kerak?", q2:"Tillar", q3:"Qo‘shimcha",
+  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa qo‘ng‘iroqdan keyin aytaman. Demo — bepul.",
+  days:n => `≈ ${n} kun`,
+  types:{ tg:["Telegram do‘kon","katalog, savat, admin"], bot:["Telegram-bot","arizalar va javoblar"], landing:["Lending","bitta sotuvchi sahifa"], site:["Biznes uchun sayt","5 sahifagacha"], shop:["Internet-do‘kon","katalog, savat, to‘lov"] },
+  langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
+  adds:{ admin:["Admin panel va CRM","holatlar, mas’ullar"], pay:["Onlayn to‘lov","Click, Payme"], ai:["AI-yordamchi","mijozlarga javob beradi"] },
+  incl:["Arizalar darhol Telegramga","To‘lovdan oldin bepul demo"],
+  msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan",
+  t_now:"hozir", t_tag:"Namuna xabar — buyurtmalar shunday keladi",
+  toasts:[["Yangi buyurtma #1048","<b>O‘yin sichqonchasi</b> · 2 dona · 240 000 so‘m<br>Yunusobod · +998 •• ••• •• 21"],["Yangi buyurtma #1049","<b>Mexanik klaviatura</b> · 410 000 so‘m<br>Chilonzor · bugun yetkazish"],["Yangi buyurtma #1050","<b>XL gilamcha + quloqchin</b> · 385 000 so‘m<br>Mirzo Ulug‘bek · naqd to‘lov"]]
  }
 };
 const MEDIA = { medsite:"media/medsite.jpg", english:"media/english.jpg", cloud:"media/cloud.jpg", samurai:"media/samurai.mp4", jarvis:"media/jarvis.jpg" };
@@ -314,6 +413,7 @@ function render() {
   document.getElementById("steps").innerHTML = t.steps.map(s => `<div><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   const v = document.getElementById("demo"); const cur = v.getAttribute("src"); const want = `media/demo-${lang}.mp4`;
   if (cur !== want) { v.src = want; v.play().catch(() => {}); }
+  renderCalc();
   stopIntro(); bindRows();
   try { localStorage.setItem("lang", lang); } catch(e) {}
 }
@@ -346,6 +446,72 @@ au.onended = stopIntro;
 // demo sound toggle
 const dv = document.getElementById("demo"), sb = document.getElementById("snd");
 sb.onclick = () => { dv.muted = !dv.muted; if (!dv.muted) { dv.currentTime = 0; dv.play(); } sb.style.opacity = dv.muted ? 1 : .6; };
+
+// price calculator (prices match the Fiverr packages)
+const PRICE = {
+  types: { tg:[150,10], bot:[20,4], landing:[85,5], site:[145,7], shop:[245,14] },
+  langs: { l1:[0,0], l2:[20,1], l3:[35,2] },
+  adds:  { admin:[40,2], pay:[50,3], ai:[60,3] }
+};
+const calc = { type:"tg", lang:"l2", adds:new Set() };
+function optBtns(group, cur, multi) {
+  const t = T[lang][group];
+  return Object.keys(PRICE[group]).map(k => {
+    const on = multi ? cur.has(k) : cur === k;
+    const [c] = PRICE[group][k];
+    const extra = group === "types" ? "" : (c ? ` · +$${c}` : "");
+    return `<button type="button" class="opt${on ? " on" : ""}" data-g="${group}" data-k="${k}" aria-pressed="${on}">${t[k][0]}${t[k][1] || extra ? `<small>${t[k][1]}${extra}</small>` : ""}</button>`;
+  }).join("");
+}
+function renderCalc() {
+  const t = T[lang];
+  document.getElementById("q-type").innerHTML = optBtns("types", calc.type);
+  document.getElementById("q-lang").innerHTML = optBtns("langs", calc.lang);
+  document.getElementById("q-add").innerHTML = optBtns("adds", calc.adds, true);
+  let [cost, days] = PRICE.types[calc.type];
+  cost += PRICE.langs[calc.lang][0]; days += PRICE.langs[calc.lang][1];
+  calc.adds.forEach(k => { cost += PRICE.adds[k][0]; days += PRICE.adds[k][1]; });
+  document.getElementById("r-price").textContent = "$" + cost;
+  document.getElementById("r-days").textContent = t.days(days);
+  const picked = [t.types[calc.type][0], t.langs[calc.lang][0], ...[...calc.adds].map(k => t.adds[k][0])];
+  document.getElementById("r-list").innerHTML = [...picked, ...t.incl].map(x => `<li>${x}</li>`).join("");
+  const msg = `${t.msg}${picked.join(", ")}. ${t.msg_est} $${cost} / ${t.days(days).replace("≈ ", "")}.`;
+  document.getElementById("r-go").href = "https://t.me/atomotin?text=" + encodeURIComponent(msg);
+}
+document.getElementById("price").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const { g, k } = b.dataset;
+  if (g === "types") calc.type = k; else if (g === "langs") calc.lang = k;
+  else calc.adds.has(k) ? calc.adds.delete(k) : calc.adds.add(k);
+  renderCalc();
+});
+
+// example order notifications (clearly labelled as an example)
+const toast = document.getElementById("toast"), tbody = document.getElementById("toast-body");
+let tIdx = 0, tShown = 0, tStop = false, tTimer;
+try { tStop = sessionStorage.getItem("toastOff") === "1"; } catch(e) {}
+function showToast() {
+  if (tStop || tShown >= 3 || document.hidden) return;
+  const [h, b] = T[lang].toasts[tIdx++ % T[lang].toasts.length];
+  tbody.innerHTML = `<b>${h}</b><br>${b}`;
+  toast.classList.add("on"); tShown++;
+  tTimer = setTimeout(() => { toast.classList.remove("on"); setTimeout(showToast, 16000); }, 6000);
+}
+document.getElementById("toast-x").addEventListener("click", () => {
+  tStop = true; clearTimeout(tTimer); toast.classList.remove("on");
+  try { sessionStorage.setItem("toastOff", "1"); } catch(e) {}
+});
+const firstToast = () => { removeEventListener("scroll", firstToast); setTimeout(showToast, 2500); };
+addEventListener("scroll", firstToast, { passive: true });
+
+// mobile: sticky CTA after the hero, tap the phone video to toggle sound
+const mcta = document.getElementById("mcta");
+const ctaZones = [document.querySelector(".result"), document.getElementById("contact"), document.querySelector(".hero")];
+addEventListener("scroll", () => {
+  const busy = ctaZones.some(el => { const c = el.getBoundingClientRect(); return c.top < innerHeight && c.bottom > 0; });
+  mcta.classList.toggle("on", !busy);
+}, { passive: true });
+document.querySelector(".phone").addEventListener("click", e => { if (e.target !== sb && matchMedia("(max-width: 900px)").matches) sb.click(); });
 
 // header + reveal
 addEventListener("scroll", () => document.getElementById("hdr").classList.toggle("scrolled", scrollY > 10));

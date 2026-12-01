@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRITVA — бот для записи (демо)</title>
+<meta name="description" content="Демо Telegram-бота для записи в барбершоп: клиент записывается сам, владелец сразу видит запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3eff8; --ink: #211a2e; --muted: #6f6680; --line: #ddd5ea; --accent: #7a52e0;
+    --tg-wall: #c9d8b8; --tg-in: #ffffff; --tg-out: #e1fec6; --tg-btn: rgba(37, 52, 30, .38); --tg-head: #517da2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 15px/1.45 "Onest", system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  button { font: inherit; cursor: pointer; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 16px 20px; }
+  .top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .top a:hover { color: var(--ink); }
+  .langs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .langs button { border: 0; background: transparent; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .langs button.on { background: var(--ink); color: var(--bg); }
+
+  .intro { max-width: 1100px; margin: 0 auto; padding: 4px 20px 22px; }
+  .intro h1 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -.03em; line-height: 1.05; }
+  .intro p { color: var(--muted); margin-top: 8px; max-width: 60ch; }
+  .note { display: inline-block; margin-top: 12px; font-size: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--muted); }
+
+  .stage { max-width: 1100px; margin: 0 auto; padding: 0 20px 48px; display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 10px; }
+
+  /* phone with telegram chat */
+  .phone { height: min(760px, calc(100vh - 40px)); min-height: 560px; border-radius: 34px; border: 9px solid #15121b; background: var(--tg-wall); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 60px -24px #2a1f3d77; position: relative; }
+  .tg-head { background: var(--tg-head); color: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 14px; flex: none; }
+  .tg-head .ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #2b2b2b, #5a4636); display: grid; place-items: center; font-size: 18px; }
+  .tg-head b { display: block; font-size: 15px; }
+  .tg-head small { font-size: 12px; opacity: .8; }
+  .chat { flex: 1; overflow-y: auto; padding: 12px 10px 6px; display: flex; flex-direction: column; gap: 6px;
+    background-image: radial-gradient(circle at 20% 20%, #ffffff22 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #ffffff1a 0 2px, transparent 3px);
+    background-size: 46px 46px, 58px 58px; scroll-behavior: smooth; }
+  .msg { max-width: 84%; padding: 7px 10px 6px; border-radius: 14px; font-size: 14.5px; line-height: 1.4; box-shadow: 0 1px 1px #0000001a; animation: pop .22s ease-out; white-space: pre-line; }
+  .msg.in { background: var(--tg-in); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.out { background: var(--tg-out); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg .time { float: right; font-size: 11px; color: #8a9a86; margin: 6px 0 0 10px; }
+  .msg.out .time { color: #5fa04e; }
+  .msg.out .time::after { content: " ✓✓"; }
+  .kb { align-self: flex-start; width: 84%; display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 4px; animation: pop .22s ease-out; }
+  .kb button { border: 0; border-radius: 8px; background: var(--tg-btn); color: #fff; padding: 9px 6px; font-size: 13.5px; font-weight: 500; backdrop-filter: blur(4px); transition: background .15s; }
+  .kb button:hover:not(:disabled) { background: rgba(37, 52, 30, .55); }
+  .kb button:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .kb.used button { opacity: .45; pointer-events: none; }
+  .kb.used button.picked { opacity: 1; background: rgba(37, 52, 30, .62); }
+  .typing { align-self: flex-start; background: var(--tg-in); border-radius: 14px; padding: 9px 12px; display: flex; gap: 4px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa79a; animation: dot 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  .bottom { flex: none; background: #fff; border-top: 1px solid #0000000f; }
+  .reply-kb { display: none; padding: 6px; }
+  .reply-kb.on { display: block; }
+  .reply-kb button { width: 100%; border: 0; border-radius: 8px; background: #f1f3f1; padding: 11px; font-weight: 600; color: #3a6ea5; }
+  .input { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+  .input input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 15px; padding: 6px 2px; background: transparent; }
+  .input input:disabled::placeholder { color: #b3b3b3; }
+  .input button { border: 0; background: var(--tg-head); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; }
+  .input button:disabled { background: #cfd8e0; }
+
+  /* owner side */
+  .owner { display: grid; gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 14px; }
+  .card h3 { font-size: 17px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .card h3 span { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .notif { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 14px; background: #f5f7fb; margin-top: 12px; }
+  .notif .ava { width: 36px; height: 36px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #37aee2, #1e96c8); display: grid; place-items: center; color: #fff; }
+  .notif b { font-size: 14px; }
+  .notif p { font-size: 14px; color: #3b3350; white-space: pre-line; }
+  .empty { color: var(--muted); font-size: 14px; padding: 14px 0 6px; }
+  .flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 0 #7a52e066; background: #efe9ff; } 100% { box-shadow: 0 0 0 14px #7a52e000; } }
+  .sched { list-style: none; margin-top: 10px; }
+  .sched li { display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #f0ecf6; font-size: 14px; }
+  .sched li:first-child { border-top: 0; }
+  .sched .t { font-weight: 700; }
+  .sched .who small { display: block; color: var(--muted); font-size: 12px; }
+  .sched .tag { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: #f0ecf6; color: var(--muted); }
+  .sched li.new .tag { background: var(--accent); color: #fff; }
+  .sched li.gone { opacity: .45; text-decoration: line-through; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stats div { background: #f8f6fb; border-radius: 12px; padding: 10px 12px; }
+  .stats b { display: block; font-size: 20px; letter-spacing: -.02em; }
+  .stats span { font-size: 12px; color: var(--muted); }
+  .how { font-size: 14px; color: var(--muted); }
+  .how b { color: var(--ink); }
+  .restart { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 14px; }
+  .restart:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+    .phone { height: 640px; border-width: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .chat { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="/" id="back">← asror.dev</a>
+  <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
+</div>
+
+<div class="intro">
+  <h1 data-i="h1">Бот для записи в барбершоп</h1>
+  <p data-i="lead">Клиент сам выбирает услугу, мастера и время — прямо в Telegram. Вам приходит готовая запись, а клиенту — напоминание.</p>
+  <span class="note" data-i="note">Это демо: бот работает прямо на странице, ничего никуда не отправляется</span>
+</div>
+
+<div class="stage">
+  <div>
+    <div class="label" data-i="l_client">Что видит клиент</div>
+    <div class="phone">
+      <div class="tg-head"><div class="ava">💈</div><div><b>BRITVA barbershop</b><small data-i="bot">бот</small></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="bottom">
+        <div class="reply-kb" id="replyKb"><button id="sendPhone" data-i="send_phone">📱 Отправить номер</button></div>
+        <form class="input" id="form"><input id="text" autocomplete="off" disabled><button id="sendBtn" disabled aria-label="Send">➤</button></form>
+      </div>
+    </div>
+  </div>
+
+  <div class="owner">
+    <div>
+      <div class="label" data-i="l_owner">Что видит владелец</div>
+      <div class="card" id="notifCard">
+        <h3><span data-i="n_title" style="font-size:17px;font-weight:700;color:var(--ink)">Уведомления</span><span data-i="n_where">в вашем Telegram</span></h3>
+        <div id="notifs"><div class="empty" data-i="n_empty">Пока тихо. Запишитесь в чате слева — уведомление придёт сюда.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span data-i="s_title" style="font-size:17px;font-weight:700;color:var(--ink)">Записи на завтра</span><span id="sDate"></span></h3>
+      <ul class="sched" id="sched"></ul>
+      <div class="stats">
+        <div><b id="stCount">0</b><span data-i="st_count">записей</span></div>
+        <div><b id="stSum">0</b><span data-i="st_sum">сум ожидается</span></div>
+        <div><b>0</b><span data-i="st_calls">звонков за день</span></div>
+      </div>
+    </div>
+    <div class="card how">
+      <p data-i="how" data-html><b>Как это работает у настоящего барбершопа:</b> бот живёт в Telegram, записи хранятся в базе, мастер видит своё расписание, а за 2 часа до визита бот сам напоминает клиенту. Меньше звонков и меньше пустых окон.</p>
+      <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="restart" id="play" data-i="play">▶ Показать пример</button><button class="restart" id="restart" data-i="restart">↺ Начать заново</button></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const T = {
+ ru: {
+  h1: "Бот для записи в барбершоп",
+  lead: "Клиент сам выбирает услугу, мастера и время — прямо в Telegram. Вам приходит готовая запись, а клиенту — напоминание.",
+  note: "Это демо: бот работает прямо на странице, ничего никуда не отправляется",
+  l_client: "Что видит клиент", l_owner: "Что видит владелец", bot: "бот",
+  send_phone: "📱 Отправить номер", ph_off: "Нажмите кнопку выше", ph_name: "Ваше имя…",
+  n_title: "Уведомления", n_where: "в вашем Telegram", n_empty: "Пока тихо. Запишитесь в чате слева — уведомление придёт сюда.",
+  s_title: "Записи на завтра", st_count: "записей", st_sum: "сум ожидается", st_calls: "звонков за день",
+  how: "<b>Как это работает у настоящего барбершопа:</b> бот живёт в Telegram, записи хранятся в базе, мастер видит своё расписание, а за 2 часа до визита бот сам напоминает клиенту. Меньше звонков и меньше пустых окон.",
+  restart: "↺ Начать заново", play: "▶ Показать пример", demo_name: "Жасур", user_start: "/start",
+  hi: "Салам! Это BRITVA на Юнусабаде ✂️\nЗапишу вас за минуту — без звонков.",
+  b_book: "✂️ Записаться", b_prices: "💸 Цены", b_where: "📍 Где вы?",
+  prices: "Стрижка — 80 000\nСтрижка + борода — 120 000\nДетская — 60 000\nБритьё опасной бритвой — 70 000",
+  where: "Юнусабад, 4-й квартал, рядом с метро.\nРаботаем каждый день с 10:00 до 21:00.",
+  ask_service: "Что делаем?",
+  services: { cut: ["Стрижка", 80000], combo: ["Стрижка + борода", 120000], kid: ["Детская", 60000], shave: ["Бритьё", 70000] },
+  ask_master: "К кому записать?", any: "Любой свободный",
+  masters: { timur: "Тимур", aziz: "Азиз", sardor: "Сардор" },
+  ask_time: m => `Завтра у ${m} есть такие окна 👇\nЗачёркнутые уже заняты.`,
+  ask_name: "Отлично! Как вас зовут?",
+  ask_phone: n => `Приятно, ${n} 🤝\nОставьте номер — мастер позвонит, только если что-то поменяется.`,
+  done: (s, m, t) => `Готово, вы записаны ✅\n\n${s}\nЗавтра в ${t}, мастер ${m}\nЮнусабад, 4-й квартал\n\nЗа 2 часа напомню. Если планы поменяются — просто нажмите кнопку ниже.`,
+  b_remind: "⏰ Показать напоминание", b_cancel: "❌ Отменить", b_again: "🔁 Записаться ещё",
+  remind: (t, m) => `Напоминаю: сегодня в ${t} ждём вас у мастера ${m} 💈\nОпаздываете? Напишите — подвинем.`,
+  cancel: "Отменил запись. Захотите прийти — я тут 🙌",
+  type_hint: "В демо удобнее жать на кнопки 🙂",
+  n_new: "Новая запись", n_cancel: "Запись отменена",
+  n_body: (n, s, m, t) => `${n} · ${s}\nЗавтра ${t} · мастер ${m}\n+998 90 ••• •• 67`,
+  tag_new: "новая", tomorrow: "завтра", sum: "сум",
+  seed: [["11:00", "Бекзод", "Стрижка", "timur", 80000], ["13:30", "Ильяс", "Стрижка + борода", "aziz", 120000], ["17:00", "Отабек", "Бритьё", "sardor", 70000]]
+ },
+ uz: {
+  h1: "Barbershopga yozilish uchun bot",
+  lead: "Mijoz xizmat, usta va vaqtni o‘zi tanlaydi — to‘g‘ridan-to‘g‘ri Telegramda. Sizga tayyor yozuv keladi, mijozga esa eslatma.",
+  note: "Bu demo: bot shu sahifada ishlaydi, hech narsa hech qayerga yuborilmaydi",
+  l_client: "Mijoz nimani ko‘radi", l_owner: "Egasi nimani ko‘radi", bot: "bot",
+  send_phone: "📱 Raqamni yuborish", ph_off: "Yuqoridagi tugmani bosing", ph_name: "Ismingiz…",
+  n_title: "Xabarnomalar", n_where: "Telegramingizda", n_empty: "Hozircha jim. Chapdagi chatda yoziling — xabar shu yerga keladi.",
+  s_title: "Ertangi yozuvlar", st_count: "yozuv", st_sum: "so‘m kutilmoqda", st_calls: "kunlik qo‘ng‘iroq",
+  how: "<b>Haqiqiy barbershopda qanday ishlaydi:</b> bot Telegramda yashaydi, yozuvlar bazada saqlanadi, usta o‘z jadvalini ko‘radi, tashrifdan 2 soat oldin bot mijozga o‘zi eslatadi. Qo‘ng‘iroqlar kam, bo‘sh vaqtlar kam.",
+  restart: "↺ Qaytadan boshlash", play: "▶ Namunani ko‘rsatish", demo_name: "Jasur", user_start: "/start",
+  hi: "Salom! Bu Yunusobod’dagi BRITVA ✂️\nBir daqiqada yozib qo‘yaman — qo‘ng‘iroqsiz.",
+  b_book: "✂️ Yozilish", b_prices: "💸 Narxlar", b_where: "📍 Qayerdasiz?",
+  prices: "Soch olish — 80 000\nSoch + soqol — 120 000\nBolalar — 60 000\nUstara bilan soqol — 70 000",
+  where: "Yunusobod, 4-kvartal, metro yonida.\nHar kuni 10:00 dan 21:00 gacha ishlaymiz.",
+  ask_service: "Nima qilamiz?",
+  services: { cut: ["Soch olish", 80000], combo: ["Soch + soqol", 120000], kid: ["Bolalar", 60000], shave: ["Soqol olish", 70000] },
+  ask_master: "Qaysi ustaga yozay?", any: "Bo‘sh usta",
+  masters: { timur: "Temur", aziz: "Aziz", sardor: "Sardor" },
+  ask_time: m => `Ertaga ${m}da shunday vaqtlar bor 👇\nChizilganlari band.`,
+  ask_name: "Zo‘r! Ismingiz nima?",
+  ask_phone: n => `Tanishganimdan xursandman, ${n} 🤝\nRaqamingizni qoldiring — usta faqat biror narsa o‘zgarsa qo‘ng‘iroq qiladi.`,
+  done: (s, m, t) => `Tayyor, yozildingiz ✅\n\n${s}\nErtaga ${t}, usta ${m}\nYunusobod, 4-kvartal\n\n2 soat oldin eslataman. Rejalar o‘zgarsa — pastdagi tugmani bosing.`,
+  b_remind: "⏰ Eslatmani ko‘rsatish", b_cancel: "❌ Bekor qilish", b_again: "🔁 Yana yozilish",
+  remind: (t, m) => `Eslatma: bugun ${t} da usta ${m} sizni kutadi 💈\nKechikyapsizmi? Yozing — surib qo‘yamiz.`,
+  cancel: "Yozuvni bekor qildim. Kelmoqchi bo‘lsangiz — shu yerdaman 🙌",
+  type_hint: "Demoda tugmalarni bosish qulayroq 🙂",
+  n_new: "Yangi yozuv", n_cancel: "Yozuv bekor qilindi",
+  n_body: (n, s, m, t) => `${n} · ${s}\nErtaga ${t} · usta ${m}\n+998 90 ••• •• 67`,
+  tag_new: "yangi", tomorrow: "ertaga", sum: "so‘m",
+  seed: [["11:00", "Bekzod", "Soch olish", "timur", 80000], ["13:30", "Ilyos", "Soch + soqol", "aziz", 120000], ["17:00", "Otabek", "Soqol olish", "sardor", 70000]]
+ },
+ en: {
+  h1: "Booking bot for a barbershop",
+  lead: "Customers pick the service, the barber and the time right in Telegram. You get a ready booking, they get a reminder.",
+  note: "This is a demo: the bot runs right on this page, nothing is sent anywhere",
+  l_client: "What the customer sees", l_owner: "What the owner sees", bot: "bot",
+  send_phone: "📱 Share phone number", ph_off: "Tap a button above", ph_name: "Your name…",
+  n_title: "Notifications", n_where: "in your Telegram", n_empty: "All quiet. Book a slot in the chat — the notification lands here.",
+  s_title: "Tomorrow's bookings", st_count: "bookings", st_sum: "UZS expected", st_calls: "phone calls today",
+  how: "<b>How it works for a real barbershop:</b> the bot lives in Telegram, bookings are stored in a database, each barber sees their schedule, and 2 hours before the visit the bot reminds the customer. Fewer calls, fewer empty slots.",
+  restart: "↺ Start over", play: "▶ Watch an example", demo_name: "Jasur", user_start: "/start",
+  hi: "Hey! This is BRITVA in Yunusabad ✂️\nI'll book you in a minute — no calls needed.",
+  b_book: "✂️ Book", b_prices: "💸 Prices", b_where: "📍 Where are you?",
+  prices: "Haircut — 80,000\nHaircut + beard — 120,000\nKids — 60,000\nStraight razor shave — 70,000",
+  where: "Yunusabad, block 4, next to the metro.\nOpen every day 10:00–21:00.",
+  ask_service: "What are we doing?",
+  services: { cut: ["Haircut", 80000], combo: ["Haircut + beard", 120000], kid: ["Kids cut", 60000], shave: ["Shave", 70000] },
+  ask_master: "Who should I book you with?", any: "Anyone free",
+  masters: { timur: "Timur", aziz: "Aziz", sardor: "Sardor" },
+  ask_time: m => `Tomorrow ${m} has these slots 👇\nCrossed out ones are taken.`,
+  ask_name: "Great! What's your name?",
+  ask_phone: n => `Nice to meet you, ${n} 🤝\nLeave your number — the barber will only call if something changes.`,
+  done: (s, m, t) => `Done, you're booked ✅\n\n${s}\nTomorrow at ${t}, with ${m}\nYunusabad, block 4\n\nI'll remind you 2 hours before. Plans changed? Just tap below.`,
+  b_remind: "⏰ Show the reminder", b_cancel: "❌ Cancel", b_again: "🔁 Book again",
+  remind: (t, m) => `Reminder: today at ${t} ${m} is waiting for you 💈\nRunning late? Message me — we'll shift it.`,
+  cancel: "Booking cancelled. Want to come by later — I'm here 🙌",
+  type_hint: "Buttons are easier in the demo 🙂",
+  n_new: "New booking", n_cancel: "Booking cancelled",
+  n_body: (n, s, m, t) => `${n} · ${s}\nTomorrow ${t} · with ${m}\n+998 90 ••• •• 67`,
+  tag_new: "new", tomorrow: "tomorrow", sum: "UZS",
+  seed: [["11:00", "Bekzod", "Haircut", "timur", 80000], ["13:30", "Ilyas", "Haircut + beard", "aziz", 120000], ["17:00", "Otabek", "Shave", "sardor", 70000]]
+ }
+};
+
+let lang = "ru";
+try { const u = new URLSearchParams(location.search).get("lang"); lang = u || localStorage.getItem("lang") || (navigator.language || "").slice(0, 2); } catch (e) {}
+if (!T[lang]) lang = "ru";
+
+const chat = document.getElementById("chat"), replyKb = document.getElementById("replyKb");
+const input = document.getElementById("text"), sendBtn = document.getElementById("sendBtn");
+const SLOTS = ["10:00", "11:00", "12:00", "13:30", "15:00", "16:30", "17:00", "18:30", "19:30"];
+const TAKEN = { timur: ["11:00", "15:00", "19:30"], aziz: ["13:30", "16:30"], sardor: ["10:00", "17:00", "18:30"] };
+let st, run = 0;
+
+const now = () => new Date().toTimeString().slice(0, 5);
+const fmt = n => n.toLocaleString(lang === "en" ? "en-US" : "ru-RU").replace(/,/g, lang === "en" ? "," : " ");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function bubble(text, side) {
+  const m = document.createElement("div");
+  m.className = "msg " + side;
+  m.textContent = text;
+  const t = document.createElement("span"); t.className = "time"; t.textContent = now(); m.appendChild(t);
+  chat.appendChild(m); chat.scrollTop = chat.scrollHeight;
+}
+async function bot(text, my) {
+  const ty = document.createElement("div"); ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+  chat.appendChild(ty); chat.scrollTop = chat.scrollHeight;
+  await sleep(Math.min(1100, 420 + text.length * 9));
+  ty.remove();
+  if (my !== run) return false;
+  bubble(text, "in");
+  return true;
+}
+function keyboard(buttons, cols, onPick) {
+  const kb = document.createElement("div"); kb.className = "kb"; kb.style.setProperty("--cols", cols);
+  buttons.forEach(([label, value, disabled]) => {
+    const b = document.createElement("button"); b.textContent = label; b.disabled = !!disabled;
+    b.addEventListener("click", () => { kb.classList.add("used"); b.classList.add("picked"); bubble(label, "out"); onPick(value); });
+    kb.appendChild(b);
+  });
+  chat.appendChild(kb); chat.scrollTop = chat.scrollHeight;
+}
+function setInput(mode) {
+  const t = T[lang];
+  input.disabled = sendBtn.disabled = mode !== "name";
+  input.placeholder = mode === "name" ? t.ph_name : t.ph_off;
+  replyKb.classList.toggle("on", mode === "phone");
+  if (mode === "name") input.focus({ preventScroll: true });
+}
+
+async function start() {
+  const my = ++run; const t = T[lang];
+  st = { step: "menu" };
+  chat.innerHTML = ""; setInput("off");
+  bubble(t.user_start, "out");
+  if (!await bot(t.hi, my)) return;
+  menu(my);
+}
+function menu(my) {
+  const t = T[lang];
+  keyboard([[t.b_book, "book"], [t.b_prices, "prices"], [t.b_where, "where"]], 1, async v => {
+    if (v === "book") return askService(my);
+    if (!await bot(v === "prices" ? t.prices : t.where, my)) return;
+    menu(my);
+  });
+}
+async function askService(my) {
+  const t = T[lang];
+  if (!await bot(t.ask_service, my)) return;
+  keyboard(Object.entries(t.services).map(([k, [n, p]]) => [`${n} · ${fmt(p)}`, k]), 1, v => { st.service = v; askMaster(my); });
+}
+async function askMaster(my) {
+  const t = T[lang];
+  if (!await bot(t.ask_master, my)) return;
+  keyboard([...Object.entries(t.masters).map(([k, n]) => [n, k]), [t.any, "any"]], 2, v => {
+    st.master = v === "any" ? "aziz" : v; askTime(my);
+  });
+}
+async function askTime(my) {
+  const t = T[lang];
+  if (!await bot(t.ask_time(t.masters[st.master]), my)) return;
+  const busy = TAKEN[st.master].concat(scheduleTimes(st.master));
+  keyboard(SLOTS.map(s => [s, s, busy.includes(s)]), 3, async v => {
+    st.time = v;
+    if (!await bot(t.ask_name, my)) return;
+    st.step = "name"; setInput("name");
+  });
+}
+async function gotName(name) {
+  const my = run, t = T[lang];
+  st.name = name.slice(0, 24); st.step = "phone"; setInput("off");
+  if (!await bot(t.ask_phone(st.name), my)) return;
+  setInput("phone");
+}
+async function gotPhone() {
+  const my = run, t = T[lang];
+  setInput("off");
+  bubble("+998 90 123 45 67", "out");
+  const [sName, price] = t.services[st.service];
+  if (!await bot(t.done(sName, t.masters[st.master], st.time), my)) return;
+  addBooking({ time: st.time, name: st.name, service: sName, master: st.master, price, mine: true });
+  notify(t.n_new, t.n_body(st.name, sName, t.masters[st.master], st.time));
+  after(my);
+}
+function after(my) {
+  const t = T[lang];
+  keyboard([[t.b_remind, "remind"], [t.b_cancel, "cancel"], [t.b_again, "again"]], 1, async v => {
+    if (v === "again") return start();
+    if (v === "remind") { if (!await bot(t.remind(st.time, t.masters[st.master]), my)) return; return after(my); }
+    if (v === "cancel") {
+      cancelMine();
+      notify(t.n_cancel, `${st.name} · ${st.time}`);
+      if (!await bot(t.cancel, my)) return;
+      keyboard([[t.b_again, "again"]], 1, () => start());
+    }
+  });
+}
+
+/* owner side */
+let schedule = [];
+function seed() { schedule = T[lang].seed.map(([time, name, service, master, price]) => ({ time, name, service, master, price })); }
+function scheduleTimes(master) { return schedule.filter(b => b.master === master && !b.gone).map(b => b.time); }
+function addBooking(b) { schedule.push(b); renderSchedule(true); }
+function cancelMine() { schedule.forEach(b => { if (b.mine && !b.gone) b.gone = true; }); renderSchedule(); }
+function renderSchedule(flashNew) {
+  const t = T[lang];
+  const list = [...schedule].sort((a, b) => a.time.localeCompare(b.time));
+  document.getElementById("sched").innerHTML = list.map(b =>
+    `<li class="${b.mine && !b.gone ? "new" : ""}${b.gone ? " gone" : ""}"><span class="t">${b.time}</span><span class="who">${esc(b.name)}<small>${esc(b.service)} · ${t.masters[b.master]}</small></span>${b.mine && !b.gone ? `<span class="tag">${t.tag_new}</span>` : `<span class="tag">${fmt(b.price)}</span>`}</li>`).join("");
+  const live = schedule.filter(b => !b.gone);
+  document.getElementById("stCount").textContent = live.length;
+  document.getElementById("stSum").textContent = fmt(live.reduce((s, b) => s + b.price, 0));
+  if (flashNew) { const li = document.querySelector(".sched li.new"); if (li) li.classList.add("flash"); }
+}
+function notify(title, body) {
+  const box = document.getElementById("notifs");
+  const empty = box.querySelector(".empty"); if (empty) empty.remove();
+  const n = document.createElement("div"); n.className = "notif flash";
+  n.innerHTML = `<div class="ava">💈</div><div><b></b><p></p></div>`;
+  n.querySelector("b").textContent = `BRITVA · ${title}`;
+  n.querySelector("p").textContent = body;
+  box.prepend(n);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* input handlers */
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = input.value.trim(); if (!v) return;
+  input.value = "";
+  bubble(v, "out");
+  if (st.step === "name") gotName(v); else bot(T[lang].type_hint, run);
+});
+document.getElementById("sendPhone").addEventListener("click", gotPhone);
+document.getElementById("restart").addEventListener("click", () => { resetOwner(); start(); });
+
+function resetOwner() {
+  seed(); renderSchedule();
+  document.getElementById("notifs").innerHTML = `<div class="empty" data-i="n_empty">${T[lang].n_empty}</div>`;
+}
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (typeof v !== "string") return; el.hasAttribute("data-html") ? (el.innerHTML = v) : (el.textContent = v); });
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.getElementById("sDate").textContent = t.tomorrow;
+  document.getElementById("back").href = "/?lang=" + lang;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; applyLang(); resetOwner(); start(); }));
+
+// autoplay: walks through a booking by itself (button, or ?play=1)
+async function autoplay() {
+  resetOwner(); await start(); const my = run, t = T[lang];
+  const w = ms => sleep(ms);
+  const tap = async (pick) => {
+    for (let i = 0; i < 40 && my === run; i++) {
+      const kb = [...chat.querySelectorAll(".kb:not(.used)")].pop();
+      const b = kb && [...kb.querySelectorAll("button")].find(pick);
+      if (b) { await w(500); if (my === run) b.click(); return true; }
+      await w(150);
+    }
+    return false;
+  };
+  if (!await tap(b => b.textContent === t.b_book)) return;
+  if (!await tap(b => b.textContent.startsWith(t.services.combo[0]))) return;
+  if (!await tap(b => b.textContent === t.masters.timur)) return;
+  if (!await tap(b => b.textContent === "16:30")) return;
+  for (let i = 0; i < 40 && st.step !== "name"; i++) await w(150);
+  if (my !== run) return;
+  await w(500); bubble(t.demo_name, "out"); gotName(t.demo_name);
+  for (let i = 0; i < 40 && !replyKb.classList.contains("on"); i++) await w(150);
+  if (my !== run) return;
+  await w(600); gotPhone();
+}
+document.getElementById("play").addEventListener("click", autoplay);
+
+applyLang(); resetOwner();
+if (new URLSearchParams(location.search).get("play") === "1") autoplay(); else start();
+</script>
+</body>
+</html>

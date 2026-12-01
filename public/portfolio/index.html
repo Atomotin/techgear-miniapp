@@ -341,6 +341,7 @@ const T = {
   mq:["Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    ["PROMEDCENTRE","Сайт для настоящей клиники: услуги и цены, врачи, запись на приём. Заявки приходят в Telegram, контент клиника меняет сама.","Node.js · Admin", "medsite", true, "https://asror-medclinic.vercel.app/"],
+   ["Бот для записи","Барбершоп в Telegram: клиент сам выбирает мастера и время, владельцу приходит запись, клиенту — напоминание. Можно потрогать прямо здесь.","Telegram Bot","barber",false,"/demos/barber/"],
    ["VerbSpark","Английский с AI-репетитором: тест уровня, практика по темам, проверка текста, прогресс в аккаунте.","JS · OpenAI API","english",false,"/demos/verbspark/"],
    ["Campus Cloud","Своё облако для файлов на чистом Node.js: аккаунты, загрузка, скачивание, у каждого только свои файлы.","Node.js · REST","cloud",false,"/demos/cloud/"],
    ["Jarvis","Голосовой помощник для ноутбука: открывает программы, включает музыку, говорит погоду, ставит напоминания.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
@@ -371,6 +372,7 @@ const T = {
   mq:["Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    ["PROMEDCENTRE","Website for a real clinic: services and prices, doctors, appointments. Requests go to Telegram; the clinic edits content itself.","Node.js · Admin","medsite",true,"https://asror-medclinic.vercel.app/"],
+   ["Booking bot","A barbershop in Telegram: customers pick the barber and the time, the owner gets the booking, the customer gets a reminder. Try it right here.","Telegram Bot","barber",false,"/demos/barber/"],
    ["VerbSpark","English with an AI tutor: level test, topic practice, writing feedback, progress saved to an account.","JS · OpenAI API","english",false,"/demos/verbspark/"],
    ["Campus Cloud","Personal file cloud on pure Node.js: accounts, upload, download, everyone sees only their files.","Node.js · REST","cloud",false,"/demos/cloud/"],
    ["Jarvis","Voice assistant for a laptop: opens apps, plays music, tells the weather, sets reminders.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
@@ -401,6 +403,7 @@ const T = {
   mq:["Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    ["PROMEDCENTRE","Haqiqiy klinika uchun sayt: xizmatlar va narxlar, shifokorlar, qabulga yozilish. Arizalar Telegramga keladi, kontentni klinika o‘zi o‘zgartiradi.","Node.js · Admin","medsite",true,"https://asror-medclinic.vercel.app/"],
+   ["Yozilish boti","Telegramdagi barbershop: mijoz ustani va vaqtni o‘zi tanlaydi, egasiga yozuv keladi, mijozga — eslatma. Shu yerning o‘zida sinab ko‘ring.","Telegram Bot","barber",false,"/demos/barber/"],
    ["VerbSpark","AI-repetitor bilan ingliz tili: daraja testi, mavzular bo‘yicha mashq, matnni tekshirish, akkauntda progress.","JS · OpenAI API","english",false,"/demos/verbspark/"],
    ["Campus Cloud","Toza Node.js’da fayllar uchun bulut: akkauntlar, yuklash, yuklab olish, har kim faqat o‘z fayllarini ko‘radi.","Node.js · REST","cloud",false,"/demos/cloud/"],
    ["Jarvis","Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi, ob-havoni aytadi, eslatma qo‘yadi.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
@@ -418,7 +421,7 @@ const T = {
   toasts:[["Yangi buyurtma #1048","<b>O‘yin sichqonchasi</b> · 2 dona · 240 000 so‘m<br>Yunusobod · +998 •• ••• •• 21"],["Yangi buyurtma #1049","<b>Mexanik klaviatura</b> · 410 000 so‘m<br>Chilonzor · bugun yetkazish"],["Yangi buyurtma #1050","<b>XL gilamcha + quloqchin</b> · 385 000 so‘m<br>Mirzo Ulug‘bek · naqd to‘lov"]]
  }
 };
-const MEDIA = { medsite:"media/medsite.jpg", english:"media/english.jpg", cloud:"media/cloud.jpg", samurai:"media/samurai.mp4", jarvis:"media/jarvis.jpg" };
+const MEDIA = { medsite:"media/medsite.jpg", barber:"media/barber.jpg", english:"media/english.jpg", cloud:"media/cloud.jpg", samurai:"media/samurai.mp4", jarvis:"media/jarvis.jpg" };
 let lang = "ru";
 try { const u = new URLSearchParams(location.search).get("lang"); lang = u || localStorage.getItem("lang") || (navigator.language||"").slice(0,2); } catch(e) {}
 if (!T[lang]) lang = "ru";

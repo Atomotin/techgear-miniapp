@@ -653,69 +653,38 @@ function buildPromoSlides() {
             `
             : (images[0] ? `<div class="product-media zoomable" data-single-image="${escapeHtml(images[0])}">${buildProductImageHtml(images[0], product.name)}${mediaOverlayHtml}</div>` : "");
 
-          const variantOptions = product.variantOptions || parseProductVariantOptions(product.variants);
-          const variants = Array.isArray(variantOptions.variants) ? variantOptions.variants : [];
-          const colors = Array.isArray(variantOptions.colors) ? variantOptions.colors : [];
-          const models = Array.isArray(variantOptions.models) ? variantOptions.models : [];
-          const buildVariantSelect = (kind, label, values) => values.length
-            ? `
-              <label class="variant-picker">
-                <span class="variant-picker-label">${label}</span>
-                <select class="variant-select" data-variant-kind="${kind}" data-product-id="${product.id}">
-                  ${values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("")}
-                </select>
-              </label>
-            `
-            : "";
-          const variantSelectHtml = (models.length || colors.length || variants.length > 1)
-            ? `
-              <div class="variant-picker-stack">
-                ${buildVariantSelect("model", "Модель", models)}
-                ${buildVariantSelect("color", "Цвет", colors)}
-                ${variants.length > 1 ? buildVariantSelect("variant", "Вариант", variants) : ""}
-              </div>
-            `
-            : "";
           const hasMedia = Boolean(mediaHtml);
 
-          // The description is shown in the photo viewer (tap the photo or
-          // the name), so the card itself stays compact.
+          // The full description lives in the product sheet (tap the photo or
+          // the name), so the card itself stays compact. The cart slot holds
+          // "В корзину" or a "− N +" stepper (see syncCartHost).
+          card.dataset.cartHost = "";
           card.innerHTML = `
             ${mediaHtml}
             <div class="card-content">
-              <h3 class="card-title">${escapeHtml(product.name)}</h3>
+              <h3 class="card-title is-clickable">${escapeHtml(product.name)}</h3>
               ${hasMedia ? "" : stockHtml}
-              ${variantSelectHtml}
+              ${buildVariantPickerHtml(product)}
               <div class="meta-row">
                 ${renderProductPrice(product)}
                 <div class="card-actions-row">
                   ${hasMedia ? "" : favoriteButtonHtml}
-                  <button class="btn btn-primary" type="button">${product.isSoon ? "Предзаказ" : "В корзину"}</button>
+                  <div class="cart-slot" data-cart-slot></div>
                 </div>
               </div>
             </div>
           `;
+          syncCartHost(card);
 
           card.querySelector(".favorite-btn").addEventListener("click", (event) => {
-            // The button sits on the photo: do not open the photo viewer.
+            // The button sits on the photo: do not open the product sheet.
             event.stopPropagation();
             toggleFavorite(product.id);
           });
-          card.querySelector(".btn-primary").onclick = () => {
-            const selectedVariant = formatSelectedVariant({
-              model: card.querySelector('[data-variant-kind="model"]')?.value || models[0] || "",
-              color: card.querySelector('[data-variant-kind="color"]')?.value || colors[0] || "",
-              variant: card.querySelector('[data-variant-kind="variant"]')?.value || (variants.length === 1 ? variants[0] : "")
-            });
-            addToCart(product.id, selectedVariant);
-          };
 
-          const openViewer = initCardCarousel(card, { title: product.name, text: normalizeString(product.desc) });
-          const title = card.querySelector(".card-title");
-          if (openViewer && title) {
-            title.classList.add("is-clickable");
-            title.addEventListener("click", () => openViewer());
-          }
+          const openSheet = () => openProductSheet(product.id);
+          initCardCarousel(card, openSheet);
+          card.querySelector(".card-title")?.addEventListener("click", openSheet);
           list.appendChild(card);
         } catch (error) {
           console.error("Failed to render product card", product, error);
@@ -773,12 +742,9 @@ function buildPromoSlides() {
           </div>
         `;
 
-        initCardCarousel(card, { title: product.name, text: normalizeString(product.desc) });
+        initCardCarousel(card, () => openProductSheet(product.id));
         card.querySelector(".favorite-btn").onclick = () => toggleFavorite(product.id);
-        card.querySelector(".btn-primary").onclick = async () => {
-          await openCatalogProduct(product.id);
-          showToast(`Открыт товар: ${product.name}`);
-        };
+        card.querySelector(".btn-primary").onclick = () => openProductSheet(product.id);
 
         list.appendChild(card);
       });
@@ -788,22 +754,200 @@ function buildPromoSlides() {
       return `<img src="${escapeHtml(getOptimizedImageSrc(src))}" data-original-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="product-image" loading="lazy" onerror="__tgImageError(this)">`;
     }
 
-    // Wires the photo (or photo carousel) of a card. Returns a function that
-    // opens the photo viewer, or null when the card has no photo.
-    function initCardCarousel(card, caption = null) {
+    function getProductVariantLists(product) {
+      const options = product.variantOptions || parseProductVariantOptions(product.variants);
+      return {
+        variants: Array.isArray(options.variants) ? options.variants : [],
+        colors: Array.isArray(options.colors) ? options.colors : [],
+        models: Array.isArray(options.models) ? options.models : []
+      };
+    }
+
+    function buildVariantPickerHtml(product) {
+      const { variants, colors, models } = getProductVariantLists(product);
+      if (!models.length && !colors.length && variants.length <= 1) return "";
+      const buildSelect = (kind, label, values) => values.length
+        ? `
+          <label class="variant-picker">
+            <span class="variant-picker-label">${label}</span>
+            <select class="variant-select" data-variant-kind="${kind}">
+              ${values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("")}
+            </select>
+          </label>
+        `
+        : "";
+      return `
+        <div class="variant-picker-stack">
+          ${buildSelect("model", "Модель", models)}
+          ${buildSelect("color", "Цвет", colors)}
+          ${variants.length > 1 ? buildSelect("variant", "Вариант", variants) : ""}
+        </div>
+      `;
+    }
+
+    // The variant chosen in a card or in the product sheet (host element).
+    function readSelectedVariant(host, product) {
+      const { variants, colors, models } = getProductVariantLists(product);
+      return formatSelectedVariant({
+        model: host.querySelector('[data-variant-kind="model"]')?.value || models[0] || "",
+        color: host.querySelector('[data-variant-kind="color"]')?.value || colors[0] || "",
+        variant: host.querySelector('[data-variant-kind="variant"]')?.value || (variants.length === 1 ? variants[0] : "")
+      });
+    }
+
+    // Same key format as addToCart.
+    function getCartKey(productId, selectedVariant) {
+      return selectedVariant ? `${productId}::${selectedVariant}` : String(productId);
+    }
+
+    function buildCartControlHtml(product, cartKey) {
+      const item = state.cart.find((entry) => (entry.cartKey || String(entry.id)) === cartKey);
+      if (!item) {
+        return `<button class="btn btn-primary cart-add-btn" type="button" data-cart-op="add">${product.isSoon ? "Предзаказ" : "В корзину"}</button>`;
+      }
+      return `
+        <div class="qty-stepper" role="group" aria-label="Количество в корзине">
+          <button type="button" data-cart-op="dec" aria-label="Убрать одну штуку">−</button>
+          <span>${item.qty} шт.</span>
+          <button type="button" data-cart-op="inc" aria-label="Добавить ещё одну">+</button>
+        </div>
+      `;
+    }
+
+    // A cart host is a product card or the product sheet: an element with
+    // data-cart-host, data-product-id and a [data-cart-slot] inside.
+    function syncCartHost(host) {
+      const product = getCachedProduct(host.dataset.productId);
+      const slot = host.querySelector("[data-cart-slot]");
+      if (!product || !slot) return;
+      slot.innerHTML = buildCartControlHtml(product, getCartKey(product.id, readSelectedVariant(host, product)));
+    }
+
+    function syncAllCartHosts() {
+      document.querySelectorAll("[data-cart-host]").forEach(syncCartHost);
+    }
+
+    function handleCartHostAction(host, op) {
+      const product = getCachedProduct(host.dataset.productId);
+      if (!product) return;
+      const selectedVariant = readSelectedVariant(host, product);
+      if (op === "dec") {
+        decreaseQty(getCartKey(product.id, selectedVariant));
+      } else {
+        addToCart(product.id, selectedVariant);
+      }
+    }
+
+    function isProductSheetOpen() {
+      const sheet = document.getElementById("productSheet");
+      return Boolean(sheet && !sheet.classList.contains("hidden"));
+    }
+
+    function isLightboxOpen() {
+      const lightbox = document.getElementById("imageLightbox");
+      return Boolean(lightbox && !lightbox.classList.contains("hidden"));
+    }
+
+    function syncBodyScrollLock() {
+      document.body.style.overflow = (isProductSheetOpen() || isLightboxOpen()) ? "hidden" : "";
+    }
+
+    function openProductSheet(productId) {
+      const product = getCachedProduct(productId);
+      const sheet = document.getElementById("productSheet");
+      const body = document.getElementById("productSheetBody");
+      if (!product || !sheet || !body) return;
+
+      const images = Array.isArray(product.images) ? product.images : [];
+      const stockText = normalizeString(product.stock);
+      const description = normalizeString(product.desc);
+      const favoriteActive = isFavorite(product.id);
+
+      body.innerHTML = `
+        <div class="sheet-content" data-cart-host data-product-id="${escapeHtml(String(product.id))}">
+          ${images.length ? `
+            <div class="sheet-gallery-wrap">
+              <div class="sheet-gallery" data-sheet-gallery>
+                ${images.map((src, index) => `<button type="button" class="sheet-photo" data-photo-index="${index}" aria-label="Открыть фото ${index + 1}">${buildProductImageHtml(src, product.name)}</button>`).join("")}
+              </div>
+              ${images.length > 1 ? `<div class="sheet-photo-count" data-sheet-count>1 / ${images.length}</div>` : ""}
+            </div>
+          ` : ""}
+          <div class="sheet-info">
+            <h2 id="productSheetTitle" class="sheet-title">${escapeHtml(product.name)}</h2>
+            <div class="sheet-meta">
+              ${renderProductPrice(product)}
+              ${stockText ? `<div class="stock">${escapeHtml(stockText)}</div>` : ""}
+            </div>
+            ${buildVariantPickerHtml(product)}
+            ${description ? `<p class="sheet-desc">${escapeHtml(description)}</p>` : ""}
+          </div>
+          <div class="sheet-footer">
+            <button class="favorite-btn${favoriteActive ? " active" : ""}" type="button" data-sheet-favorite aria-label="${favoriteActive ? "Убрать из избранного" : "Добавить в избранное"}">${favoriteActive ? "❤" : "♡"}</button>
+            <div class="cart-slot" data-cart-slot></div>
+          </div>
+        </div>
+      `;
+
+      const host = body.querySelector("[data-cart-host]");
+      syncCartHost(host);
+
+      const gallery = body.querySelector("[data-sheet-gallery]");
+      const counter = body.querySelector("[data-sheet-count]");
+      if (gallery && counter) {
+        gallery.addEventListener("scroll", () => {
+          const index = Math.round(gallery.scrollLeft / Math.max(gallery.clientWidth, 1));
+          counter.textContent = `${Math.min(index + 1, images.length)} / ${images.length}`;
+        }, { passive: true });
+      }
+      body.querySelectorAll("[data-photo-index]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const imgs = Array.from(body.querySelectorAll(".sheet-photo .product-image"));
+          openLightbox(
+            imgs.map((img) => img.getAttribute("src")),
+            Number(button.dataset.photoIndex) || 0,
+            { title: product.name },
+            imgs.map((img) => img.dataset.originalSrc || "")
+          );
+        });
+      });
+      body.querySelector("[data-sheet-favorite]")?.addEventListener("click", (event) => {
+        toggleFavorite(product.id);
+        const active = isFavorite(product.id);
+        event.currentTarget.classList.toggle("active", active);
+        event.currentTarget.textContent = active ? "❤" : "♡";
+        event.currentTarget.setAttribute("aria-label", active ? "Убрать из избранного" : "Добавить в избранное");
+      });
+
+      sheet.classList.remove("hidden");
+      sheet.setAttribute("aria-hidden", "false");
+      body.scrollTop = 0;
+      syncBodyScrollLock();
+      syncTelegramButtons();
+    }
+
+    function closeProductSheet() {
+      const sheet = document.getElementById("productSheet");
+      if (!sheet || sheet.classList.contains("hidden")) return;
+      sheet.classList.add("hidden");
+      sheet.setAttribute("aria-hidden", "true");
+      const body = document.getElementById("productSheetBody");
+      if (body) body.innerHTML = "";
+      syncBodyScrollLock();
+      syncTelegramButtons();
+    }
+
+    // Wires the photo (or photo carousel) of a card: a tap calls onOpen
+    // (opens the product sheet). Returns a function that does the same, or
+    // null when the card has no photo.
+    function initCardCarousel(card, onOpen) {
       const carousel = card.querySelector("[data-carousel]");
       const singleMedia = card.querySelector("[data-single-image]");
       const media = carousel || singleMedia;
       if (!media) return null;
 
       const openViewer = (index = 0) => {
-        const imgs = Array.from(media.querySelectorAll(".product-image"));
-        openLightbox(
-          imgs.map((img) => img.getAttribute("src")),
-          index,
-          caption,
-          imgs.map((img) => img.dataset.originalSrc || "")
-        );
+        if (typeof onOpen === "function") onOpen(index);
       };
 
       if (singleMedia) {
@@ -959,7 +1103,8 @@ function buildPromoSlides() {
       renderLightbox();
       lightbox.classList.remove("hidden");
       lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      syncBodyScrollLock();
+      syncTelegramButtons();
     }
 
     function closeLightbox() {
@@ -967,7 +1112,8 @@ function buildPromoSlides() {
       if (!lightbox) return;
       lightbox.classList.add("hidden");
       lightbox.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      syncBodyScrollLock();
+      syncTelegramButtons();
     }
 
     function moveLightbox(step) {

@@ -215,7 +215,79 @@ function ensureProfileNavigation() {
     function updateCartButton() {
       const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
       setNavCount("cartBtn", totalItems);
+      syncAllCartHosts();
+      syncTelegramButtons();
       renderProfile();
+    }
+
+    function getTelegramVersionSupport(version) {
+      return Boolean(tg && typeof tg.isVersionAtLeast === "function" && tg.isVersionAtLeast(version));
+    }
+
+    // Telegram's own buttons: "Back" in the header whenever there is something
+    // to go back from, and the big bottom button to place the order from the
+    // cart (the in-page button is hidden while it is shown).
+    function syncTelegramButtons() {
+      // telegram-web-app.js defines Telegram.WebApp in any browser; only a
+      // page opened inside Telegram has initData. Elsewhere (the demo link)
+      // the in-page order button must stay.
+      if (!tg || !tg.initData) return;
+      const overlayOpen = isProductSheetOpen() || isLightboxOpen();
+
+      try {
+        if (tg.BackButton && getTelegramVersionSupport("6.1")) {
+          if (overlayOpen || state.activeView !== "shop") {
+            tg.BackButton.show();
+          } else {
+            tg.BackButton.hide();
+          }
+        }
+      } catch (error) {}
+
+      try {
+        const mainButton = tg.MainButton;
+        if (!mainButton) return;
+        const showOrderButton = state.activeView === "cart" && state.cart.length > 0 && !overlayOpen;
+        document.body.classList.toggle("tg-main-button", showOrderButton);
+        if (!showOrderButton) {
+          mainButton.hideProgress?.();
+          mainButton.hide();
+          return;
+        }
+        const total = state.cart.reduce((sum, item) => sum + (item.price || 0) * item.qty, 0);
+        mainButton.setParams({
+          text: isSubmittingOrder
+            ? "Отправляем заказ..."
+            : (total > 0 ? `Оформить заказ · ${formatPrice(total)}` : "Оформить заказ"),
+          color: "#c6ff33",
+          text_color: "#151515",
+          is_active: !isSubmittingOrder,
+          is_visible: true
+        });
+        if (isSubmittingOrder) {
+          mainButton.showProgress?.(false);
+        } else {
+          mainButton.hideProgress?.();
+        }
+      } catch (error) {}
+    }
+
+    function handleTelegramBack() {
+      if (isLightboxOpen()) {
+        closeLightbox();
+      } else if (isProductSheetOpen()) {
+        closeProductSheet();
+      } else if (state.activeView !== "shop") {
+        switchView("shop");
+      }
+    }
+
+    if (tg) {
+      try {
+        tg.BackButton?.onClick?.(handleTelegramBack);
+        // submitOrder is looked up at click time: it is wrapped further down.
+        tg.MainButton?.onClick?.(() => submitOrder());
+      } catch (error) {}
     }
 
     function updateFavoritesButton() {
@@ -255,6 +327,8 @@ function ensureProfileNavigation() {
 
       state.activeView = view;
       saveStorage(STORAGE_KEYS.activeView, view);
+      closeProductSheet();
+      syncTelegramButtons();
     }
 
     const originalSubmitOrder = submitOrder;
@@ -299,6 +373,25 @@ function ensureProfileNavigation() {
       }
     });
 
+    // "В корзину" / "− N +" in product cards and in the product sheet.
+    document.addEventListener("click", function (e) {
+      const opButton = e.target.closest("[data-cart-op]");
+      if (!opButton) return;
+      const host = opButton.closest("[data-cart-host]");
+      if (host) handleCartHostAction(host, opButton.dataset.cartOp);
+    });
+
+    // A different variant may already be in the cart in another quantity.
+    document.addEventListener("change", function (e) {
+      if (!e.target.matches(".variant-select")) return;
+      const host = e.target.closest("[data-cart-host]");
+      if (host) syncCartHost(host);
+    });
+
+    document.querySelectorAll("[data-sheet-close]").forEach((node) => {
+      node.addEventListener("click", closeProductSheet);
+    });
+
     document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
     document.getElementById("lightboxPrev").addEventListener("click", () => moveLightbox(-1));
     document.getElementById("lightboxNext").addEventListener("click", () => moveLightbox(1));
@@ -321,7 +414,10 @@ function ensureProfileNavigation() {
 
     document.addEventListener("keydown", function (e) {
       const lightbox = document.getElementById("imageLightbox");
-      if (lightbox.classList.contains("hidden")) return;
+      if (lightbox.classList.contains("hidden")) {
+        if (e.key === "Escape" && isProductSheetOpen()) closeProductSheet();
+        return;
+      }
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") moveLightbox(-1);
       if (e.key === "ArrowRight") moveLightbox(1);

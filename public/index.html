@@ -309,6 +309,14 @@
     <span class="nav-icon">▶️</span>
     <span class="nav-label">Музыка</span>
   </button>
+  <div id="productSheet" class="product-sheet hidden" aria-hidden="true">
+    <div class="product-sheet-backdrop" data-sheet-close></div>
+    <div class="product-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
+      <div class="product-sheet-handle" aria-hidden="true"></div>
+      <button class="product-sheet-close" type="button" data-sheet-close aria-label="Закрыть">×</button>
+      <div id="productSheetBody" class="product-sheet-body"></div>
+    </div>
+  </div>
   <div id="imageLightbox" class="lightbox hidden" aria-hidden="true">
     <div class="lightbox-content">
       <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">×</button>

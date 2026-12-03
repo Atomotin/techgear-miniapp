@@ -3262,3 +3262,255 @@
         display: none;
       }
     }
+
+    /* ---- Cart stepper and product sheet --------------------------------- */
+    .cart-slot {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-slot .btn-primary {
+      width: 100%;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 42px;
+      padding: 3px;
+      border-radius: 14px;
+      border: 2px solid rgba(198, 255, 51, 0.4);
+      background: rgba(198, 255, 51, 0.08);
+    }
+
+    .qty-stepper button {
+      width: 36px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--lime), var(--lime-soft));
+      color: #151515;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .qty-stepper button:active {
+      transform: scale(0.94);
+    }
+
+    .qty-stepper span {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Toasts stay visible above the product sheet (lightbox stays on top). */
+    .toast-stack {
+      z-index: 1350;
+    }
+
+    /* In Telegram the big bottom button places the order. */
+    body.tg-main-button .order-submit-btn {
+      display: none;
+    }
+
+    .product-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .product-sheet.hidden {
+      display: none !important;
+    }
+
+    .product-sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 2, 5, 0.72);
+      backdrop-filter: blur(6px);
+      animation: sheet-fade 0.2s ease;
+    }
+
+    .product-sheet-panel {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 24px 24px 0 0;
+      border: 1px solid rgba(199, 125, 255, 0.22);
+      border-bottom: none;
+      background: linear-gradient(180deg, rgba(24, 12, 38, 0.99), rgba(12, 9, 20, 0.99));
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.5);
+      animation: sheet-up 0.26s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow: hidden;
+    }
+
+    @keyframes sheet-up {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes sheet-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .product-sheet-handle {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 40px;
+      height: 4px;
+      margin-left: -20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      z-index: 3;
+    }
+
+    .product-sheet-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 8, 16, 0.7);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .product-sheet-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .sheet-content {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .sheet-gallery-wrap {
+      position: relative;
+    }
+
+    .sheet-gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .sheet-gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sheet-photo {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      padding: 0;
+      border: none;
+      background: rgba(8, 6, 14, 0.9);
+      cursor: zoom-in;
+    }
+
+    .sheet-photo .product-image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      max-height: 46vh;
+      object-fit: cover;
+      border-bottom: none;
+    }
+
+    .sheet-photo-count {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 8, 16, 0.72);
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .sheet-info {
+      display: grid;
+      gap: 10px;
+      padding: 16px 16px 8px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      line-height: 1.25;
+      padding-right: 8px;
+    }
+
+    .sheet-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-meta .price {
+      font-size: 20px;
+    }
+
+    .sheet-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .sheet-footer {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, rgba(12, 9, 20, 0.85), rgba(12, 9, 20, 0.99) 40%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .sheet-footer .favorite-btn {
+      flex: 0 0 auto;
+      width: 46px;
+      height: 46px;
+    }
+
+    .sheet-footer .btn-primary,
+    .sheet-footer .qty-stepper {
+      min-height: 46px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .product-sheet-panel,
+      .product-sheet-backdrop {
+        animation: none;
+      }
+    }

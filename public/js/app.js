@@ -254,12 +254,6 @@ const tg = window.Telegram?.WebApp || null;
 
       audioInitialized = true;
 
-      if (tg && tg.MainButton) {
-        try {
-          tg.MainButton.hide();
-        } catch (error) {}
-      }
-
       audioElement.addEventListener("play", () => {
         isPlaying = true;
         syncAudioButtonState();

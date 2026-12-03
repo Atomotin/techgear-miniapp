@@ -68,6 +68,7 @@
       persistCart();
       renderCart();
       updateCartButton();
+      tg?.HapticFeedback?.selectionChanged?.();
       showToast(`${formatCartItemToastLabel(item)}: ${item.qty} шт.`, "info", { replaceKey: `cart:${cartKey}` });
     }
 
@@ -85,6 +86,7 @@
       persistCart();
       renderCart();
       updateCartButton();
+      tg?.HapticFeedback?.selectionChanged?.();
     }
 
     function removeItem(cartKey) {
@@ -183,6 +185,7 @@
       submitBtn.textContent = isSubmittingOrder
         ? "Отправляем заказ..."
         : submitBtn.dataset.defaultLabel;
+      syncTelegramButtons();
     }
 
     function renderCart() {
@@ -779,6 +782,9 @@
       try {
         const result = await submitOrderToBackend(payload, submittedCart);
         pendingOrderAttempt = null;
+        try {
+          tg?.HapticFeedback?.notificationOccurred?.("success");
+        } catch (error) {}
 
         if (tg) {
           try {

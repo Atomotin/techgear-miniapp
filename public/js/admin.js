@@ -1297,10 +1297,16 @@
 
     function renderCategoryOptions() {
       const select = document.getElementById("productCategory");
+      // Rebuilding the options resets the selection to the first one; keep the
+      // product's category so a second save does not silently move the item.
+      const previous = select.value;
       select.innerHTML = state.catalog.categories
         .filter((item) => item.key !== "all")
         .map((item) => `<option value="${escapeHtml(item.key)}">${escapeHtml(item.label)}</option>`)
         .join("");
+      if (previous && [...select.options].some((option) => option.value === previous)) {
+        select.value = previous;
+      }
     }
 
     function renderStats() {

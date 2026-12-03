@@ -103,6 +103,17 @@ function isMissingBucketError(error) {
   return error?.statusCode === 404 || message.includes("bucket not found");
 }
 
+// Legacy service_role keys are JWTs and go in both headers. New secret keys
+// (sb_secret_...) are not JWTs: the gateway rejects them as a Bearer token, so
+// they are sent only as apikey and Supabase maps them to the service role.
+function supabaseAuthHeaders() {
+  const headers = { apikey: supabaseServiceRoleKey };
+  if (!supabaseServiceRoleKey.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${supabaseServiceRoleKey}`;
+  }
+  return headers;
+}
+
 async function supabaseRequest(method, resource, { query = "", body, prefer, headers = {} } = {}) {
   if (!supabaseEnabled) {
     throw createHttpError(500, "Supabase is not configured");
@@ -111,8 +122,7 @@ async function supabaseRequest(method, resource, { query = "", body, prefer, hea
   const response = await fetch(`${supabaseRestUrl}/${resource}${query ? `?${query}` : ""}`, {
     method,
     headers: {
-      apikey: supabaseServiceRoleKey,
-      Authorization: `Bearer ${supabaseServiceRoleKey}`,
+      ...supabaseAuthHeaders(),
       "Content-Type": "application/json",
       ...(prefer ? { Prefer: prefer } : {}),
       ...headers
@@ -138,8 +148,7 @@ async function supabaseStorageRequest(method, resourcePath, { body, headers = {}
   const response = await fetch(`${supabaseStorageUrl}/${resourcePath}`, {
     method,
     headers: {
-      apikey: supabaseServiceRoleKey,
-      Authorization: `Bearer ${supabaseServiceRoleKey}`,
+      ...supabaseAuthHeaders(),
       ...(contentType ? { "Content-Type": contentType } : {}),
       ...headers
     },

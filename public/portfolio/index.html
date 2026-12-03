@@ -84,7 +84,8 @@
   .facts span { font-size: 14px; color: var(--muted); }
 
   /* project grid: live previews, details on click */
-  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .pgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .pgrid > .pcard { width: calc((100% - 44px) / 3); min-width: 0; }
   .pcard { display: block; text-align: left; cursor: pointer; outline: none; }
   .pcard .vid { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #ddd5ea center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
   .pcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -169,7 +170,8 @@
     .feature { gap: 28px; }
     .facts { margin: 22px 0 26px; }
     .steps { gap: 28px; }
-    .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+    .pgrid { gap: 22px 12px; }
+    .pgrid > .pcard { width: calc((100% - 12px) / 2); }
     .pcard .vid { border-radius: 10px; }
     .pcard .row { margin-top: 9px; }
     .pcard h4 { font-size: 16px; overflow-wrap: anywhere; }
@@ -342,6 +344,7 @@ const T = {
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём. Заявки приходят в Telegram, тексты клиника меняет сама." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Концепт для цветочного магазина: живая 3D-роза, каталог с ценами, допродажи и заказ в Telegram или Instagram Direct." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Концепт ювелирного магазина: 3D-кольцо с выбором камня, каталог с артикулами и весом, подбор размера кольца и заказ в Telegram." },
    { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Барбершоп в Telegram: клиент выбирает мастера и время, владельцу приходит запись, клиенту — напоминание." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня, практика по темам и разбор каждого ответа." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов на чистом Node.js: аккаунты, загрузка и скачивание, у каждого только свои файлы." },
@@ -372,6 +375,7 @@ const T = {
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments. Requests go to Telegram; the clinic edits content itself." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop concept: a live 3D rose, a catalog with prices, add-ons and ordering via Telegram or Instagram Direct." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Jewelry store concept: a 3D ring with a stone picker, a catalog with item codes and weights, a ring size finder and ordering via Telegram." },
    { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"A barbershop in Telegram: customers pick the barber and time, the owner gets the booking, the customer gets a reminder." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test, topic practice and feedback on every answer." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud on pure Node.js: accounts, upload and download, everyone sees only their own files." },
@@ -402,6 +406,7 @@ const T = {
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish. Arizalar Telegramga keladi, matnlarni klinika o‘zi o‘zgartiradi." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni konsepti: jonli 3D atirgul, narxli katalog, qo‘shimchalar va Telegram yoki Instagram Direct orqali buyurtma." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Zargarlik do‘koni konsepti: tosh rangini tanlash mumkin bo‘lgan 3D uzuk, artikul va vaznli katalog, uzuk o‘lchamini aniqlash va Telegram orqali buyurtma." },
    { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Telegramdagi barbershop: mijoz ustani va vaqtni tanlaydi, egasiga yozuv keladi, mijozga — eslatma." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi, mavzular bo‘yicha mashq va har bir javob tahlili." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Toza Node.js’da fayllar buluti: akkauntlar, yuklash va yuklab olish, har kim faqat o‘z fayllarini ko‘radi." },

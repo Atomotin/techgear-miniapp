@@ -109,6 +109,17 @@
   .pbox .go { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 20px; }
   .pbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fffe; font-size: 22px; cursor: pointer; z-index: 2; }
 
+  /* free week offer */
+  .offer { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -36px #7a52e088; }
+  .offer .tagf { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
+  .offer h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 16px 0 12px; }
+  .offer p { color: var(--muted); }
+  .offer ol { list-style: none; counter-reset: o; display: grid; gap: 14px; }
+  .offer li { counter-increment: o; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font-size: 17px; }
+  .offer li::before { content: counter(o); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #ece4ff; color: var(--accent); font-weight: 800; }
+  .offer .go { display: inline-flex; margin-top: 24px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px 22px; transition: transform .2s, box-shadow .2s; }
+  .offer .go:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px #7a52e0; }
+
   /* services */
   .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .svc div { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
@@ -170,6 +181,9 @@
     .feature { gap: 28px; }
     .facts { margin: 22px 0 26px; }
     .steps { gap: 28px; }
+    .offer { grid-template-columns: 1fr; gap: 22px; padding: 28px 20px; }
+    .offer li { font-size: 16px; grid-template-columns: 34px 1fr; }
+    .offer li::before { width: 34px; height: 34px; }
     .pgrid { gap: 22px 12px; }
     .pgrid > .pcard { width: calc((100% - 12px) / 2); }
     .pcard .vid { border-radius: 10px; }
@@ -274,6 +288,20 @@
     <div class="pgrid" id="pgrid"></div>
   </section>
 
+  <section class="wrap" id="free" style="padding-top:0">
+    <div class="offer reveal">
+      <div>
+        <span class="tagf" data-i="of_tag">Неделя бесплатно</span>
+        <h2 data-i="of_h">Сайт для вашего магазина — неделю бесплатно</h2>
+        <p data-i="of_p">Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.</p>
+      </div>
+      <div>
+        <ol id="of-steps"></ol>
+        <a class="go" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="of_go">Хочу сайт на неделю</span>&nbsp;→</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="services">
     <div class="sec-head"><h2 data-i="svc_h">Что я делаю</h2></div>
     <div class="svc" id="svc"></div>
@@ -340,7 +368,9 @@ const T = {
   work_h:"Другие работы", more_hint:"Нажмите — подробнее", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
   c_h:"Покажу демо на ваших товарах — <em>бесплатно</em>", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
-  mq:["Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.", of_go:"Хочу сайт на неделю",
+  of_steps:["Делаю сайт на ваших фото и ценах","Ставите ссылку в шапку Instagram — неделю сайт работает бесплатно","Понравится — договоримся о цене. Нет — просто уберёте ссылку"],
+  mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём. Заявки приходят в Telegram, тексты клиника меняет сама." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Концепт для цветочного магазина: живая 3D-роза, каталог с ценами, допродажи и заказ в Telegram или Instagram Direct." },
@@ -352,7 +382,7 @@ const T = {
   svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["AI-функции","чат-помощник, голос"]],
   steps:[["Созвон","15 минут о вашем бизнесе"],["Бесплатное демо","на ваших товарах"],["Запуск","подключаю и обучаю"]],
   calc_h:"Сколько стоит ваш проект", calc_hint:"3 клика — и цена", q1:"Что нужно?", q2:"Языки", q3:"Дополнительно",
-  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену назову после короткого звонка. Демо — бесплатно.",
+  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену назову после короткого звонка. Первая неделя — бесплатно.",
   days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
   types:{ tg:["Магазин в Telegram","каталог, корзина, админка"], bot:["Telegram-бот","заявки и ответы"], landing:["Лендинг","одна продающая страница"], site:["Сайт для бизнеса","до 5 страниц"], shop:["Интернет-магазин","каталог, корзина, оплата"] },
   langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
@@ -371,7 +401,9 @@ const T = {
   work_h:"More work", more_hint:"Click for details", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
   c_h:"I'll build a demo with your products — <em>for free</em>", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
-  mq:["Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works with your customers first, then decide.", of_go:"I want a free week",
+  of_steps:["I build the site with your photos and prices","You put the link in your Instagram bio — it runs free for a week","Like it — we agree on a price. If not, just remove the link"],
+  mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments. Requests go to Telegram; the clinic edits content itself." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop concept: a live 3D rose, a catalog with prices, add-ons and ordering via Telegram or Instagram Direct." },
@@ -383,7 +415,7 @@ const T = {
   svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["AI features","chat assistant, voice"]],
   steps:[["Quick call","15 minutes about your business"],["Free demo","with your products"],["Launch","I connect it and show you how"]],
   calc_h:"What will your project cost", calc_hint:"3 clicks to a price", q1:"What do you need?", q2:"Languages", q3:"Extras",
-  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I'll confirm the exact price after a short call. The demo is free.",
+  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I'll confirm the exact price after a short call. The first week is free.",
   days:n => `≈ ${n} days`,
   types:{ tg:["Telegram store","catalog, cart, admin"], bot:["Telegram bot","leads and answers"], landing:["Landing page","one page that sells"], site:["Business website","up to 5 pages"], shop:["Online store","catalog, cart, payments"] },
   langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
@@ -402,7 +434,9 @@ const T = {
   work_h:"Boshqa ishlar", more_hint:"Batafsil uchun bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
   c_h:"Mahsulotlaringiz bilan demo qilib beraman — <em>bepul</em>", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
-  mq:["Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Avval mijozlaringiz bilan qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
+  of_steps:["Saytni sizning rasm va narxlaringiz bilan qilaman","Havolani Instagram profilingizga qo‘yasiz — sayt bir hafta bepul ishlaydi","Yoqsa — narxini kelishamiz. Yoqmasa — havolani olib tashlaysiz"],
+  mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish. Arizalar Telegramga keladi, matnlarni klinika o‘zi o‘zgartiradi." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni konsepti: jonli 3D atirgul, narxli katalog, qo‘shimchalar va Telegram yoki Instagram Direct orqali buyurtma." },
@@ -414,7 +448,7 @@ const T = {
   svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["AI funksiyalar","chat-yordamchi, ovoz"]],
   steps:[["Qo‘ng‘iroq","biznesingiz haqida 15 daqiqa"],["Bepul demo","mahsulotlaringiz bilan"],["Ishga tushirish","ulayman va o‘rgataman"]],
   calc_h:"Loyihangiz qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q1:"Nima kerak?", q2:"Tillar", q3:"Qo‘shimcha",
-  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa qo‘ng‘iroqdan keyin aytaman. Demo — bepul.",
+  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa qo‘ng‘iroqdan keyin aytaman. Birinchi hafta — bepul.",
   days:n => `≈ ${n} kun`,
   types:{ tg:["Telegram do‘kon","katalog, savat, admin"], bot:["Telegram-bot","arizalar va javoblar"], landing:["Lending","bitta sotuvchi sahifa"], site:["Biznes uchun sayt","5 sahifagacha"], shop:["Internet-do‘kon","katalog, savat, to‘lov"] },
   langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
@@ -442,6 +476,7 @@ function render() {
   document.querySelectorAll(".pcard.reveal").forEach(el => io.observe(el));
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("steps").innerHTML = t.steps.map(s => `<div><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
+  document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
   const v = document.getElementById("demo"); const cur = v.getAttribute("src"); const want = `media/demo-${lang}.mp4`;
   if (cur !== want) { v.src = want; v.play().catch(() => {}); }
   renderCalc();

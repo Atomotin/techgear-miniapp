@@ -3134,6 +3134,10 @@
       position: relative;
     }
 
+    .lightbox-content.has-caption .lightbox-image {
+      max-height: 58vh;
+    }
+
     /* The close button comes before .lightbox-media in the markup. */
     .lightbox-close {
       z-index: 5;

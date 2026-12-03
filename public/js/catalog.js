@@ -888,7 +888,8 @@ function buildPromoSlides() {
       }, { passive: true });
 
       carousel.addEventListener("touchend", (e) => {
-        if (e.target.closest(".favorite-btn")) {
+        // Taps on the favorite button, arrows and dots must not open the viewer.
+        if (e.target.closest(".favorite-btn, .carousel-btn, .carousel-dot")) {
           startAutoplay();
           return;
         }
@@ -897,6 +898,9 @@ function buildPromoSlides() {
         if (Math.abs(deltaX) > 40) {
           updateCarousel(currentIndex + (deltaX < 0 ? 1 : -1));
         } else if (!moved) {
+          // Cancel the click the browser synthesizes after the tap: it would
+          // land on the just-opened viewer's backdrop and close it.
+          e.preventDefault();
           openViewer(currentIndex);
         }
         startAutoplay();
@@ -920,6 +924,7 @@ function buildPromoSlides() {
       delete image.dataset.originalTried;
       delete image.dataset.fallbackApplied;
       image.dataset.originalSrc = lightboxState.originals[lightboxState.index] || "";
+      image.onerror = () => window.__tgImageError(image);
       image.src = lightboxState.images[lightboxState.index];
 
       const caption = document.getElementById("lightboxCaption");
@@ -927,6 +932,8 @@ function buildPromoSlides() {
         const title = lightboxState.caption?.title || "";
         const text = lightboxState.caption?.text || "";
         caption.hidden = !title && !text;
+        // A shorter photo leaves room for the caption on small screens.
+        caption.parentElement?.classList.toggle("has-caption", !caption.hidden);
         caption.innerHTML = `${title ? `<strong>${escapeHtml(title)}</strong>` : ""}${text ? `<p>${escapeHtml(text)}</p>` : ""}`;
       }
       dots.innerHTML = lightboxState.images.map((_, index) =>

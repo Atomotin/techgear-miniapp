@@ -83,29 +83,37 @@
   .facts b { display: block; font-size: 15px; }
   .facts span { font-size: 14px; color: var(--muted); }
 
-  /* project list with cursor preview */
-  .plist { border-top: 1px solid var(--ink); }
-  .prow { display: grid; grid-template-columns: 70px 1.1fr 1fr 150px; gap: 20px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; transition: padding .25s; }
-  .prow:hover { padding-left: 12px; }
-  .prow .n { font: 500 13px "JetBrains Mono"; color: var(--muted); }
-  .prow h4 { font-size: clamp(24px, 3vw, 38px); letter-spacing: -.03em; line-height: 1.05; font-weight: 700; }
-  .prow:hover h4 { color: var(--accent); }
-  .prow p { color: var(--muted); font-size: 15px; }
-  .prow .t { font: 500 12px "JetBrains Mono"; color: var(--muted); text-align: right; text-transform: uppercase; }
-  .prow .badge { display: inline-block; margin-left: 10px; vertical-align: middle; font: 600 11px "JetBrains Mono"; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 6px; letter-spacing: 0; }
-  .prow .inline-img { display: none; }
-  .prow .plink { grid-column: 2 / 4; justify-self: start; font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 1px; position: relative; z-index: 2; }
-  .prow .plink:hover { color: var(--accent); }
-  #preview { position: fixed; left: 0; top: 0; width: 420px; aspect-ratio: 16/10; pointer-events: none; z-index: 50; border-radius: 10px; overflow: hidden; opacity: 0; transform: translate(-50%, -50%) scale(.85) rotate(-3deg); transition: opacity .2s, transform .25s; box-shadow: 0 30px 70px -20px #0006; background: #111; }
-  #preview.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
-  #preview img, #preview video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  /* project grid: live previews, details on click */
+  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .pcard { display: block; text-align: left; cursor: pointer; outline: none; }
+  .pcard .vid { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #ddd5ea center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
+  .pcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcard:hover .vid, .pcard:focus-visible .vid { transform: translateY(-4px); box-shadow: 0 24px 50px -24px #2a1f3d88, 0 0 0 1px var(--accent); }
+  .pcard .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .pcard h4 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; transition: color .2s; }
+  .pcard:hover h4 { color: var(--accent); }
+  .pcard .t { font: 500 11px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .pcard .open { display: inline-block; margin-top: 6px; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); }
+  .pcard .open:hover { color: var(--accent); }
+  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font: 600 10px "JetBrains Mono"; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 5px; }
+  .pmodal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #211a2e99; backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .pmodal.on { opacity: 1; pointer-events: auto; }
+  .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: var(--card); border-radius: 20px; box-shadow: 0 40px 100px -30px #000a; transform: translateY(24px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.15); }
+  .pmodal.on .pbox { transform: none; }
+  .pbox video { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #ddd5ea; }
+  .pbox .in { padding: 26px 30px 30px; }
+  .pbox h3 { font-size: 32px; letter-spacing: -.03em; }
+  .pbox p { color: #352d47; margin: 10px 0 22px; max-width: 60ch; }
+  .pbox .acts { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .pbox .go { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 20px; }
+  .pbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fffe; font-size: 22px; cursor: pointer; z-index: 2; }
 
   /* services */
   .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .svc div { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
   .svc div:hover { background: var(--card); }
   .svc .k { font: 500 12px "JetBrains Mono"; color: var(--accent); }
-  .svc h5 { font-size: 22px; letter-spacing: -.02em; margin: 14px 0 8px; }
+  .svc h5 { font-size: 21px; letter-spacing: -.02em; margin: 12px 0 4px; }
   .svc p { font-size: 15px; color: var(--muted); }
 
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
@@ -144,17 +152,6 @@
   .result a:hover { transform: translateY(-2px); }
   .result .note { font-size: 12px; color: #ffffff77; margin-top: 12px; }
 
-  /* order notification toast */
-  .toast { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 320px; background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 14px 12px 12px; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: start; box-shadow: 0 20px 50px -18px #2a1f3d66, 0 0 0 1px #0000000d; transform: translateY(140%); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.3,1.2), opacity .3s; }
-  .toast.on { transform: none; opacity: 1; }
-  .toast .ava { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#37aee2,#1e96c8); display: grid; place-items: center; color: #fff; font-size: 19px; }
-  .toast .tt { font-size: 13px; font-weight: 700; display: flex; gap: 6px; align-items: baseline; }
-  .toast .tt span { font: 500 10px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; }
-  .toast .tb { font-size: 13px; line-height: 1.4; color: #3b3350; margin-top: 2px; }
-  .toast .tb b { color: var(--ink); }
-  .toast .tx { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
-  .toast .tag { grid-column: 2 / 4; font: 500 10px "JetBrains Mono"; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
-
   /* mobile sticky CTA */
   .mcta { display: none; }
 
@@ -169,19 +166,13 @@
     .hero h1 { font-size: clamp(34px, 10vw, 46px); }
     .marquee { margin-top: 28px; }
     .sec-head { margin-bottom: 24px; }
-    .sec-head .mono[data-i=hover_hint] { display: none; }
     .feature { gap: 28px; }
     .facts { margin: 22px 0 26px; }
-    .prow { gap: 10px 12px; padding: 26px 0; }
-    .prow:hover { padding-left: 0; }
-    .prow .inline-img { margin-top: 8px; }
     .svc div { padding: 22px 20px 24px; }
     .steps { gap: 28px; }
-    .prow { grid-template-columns: 40px 1fr; }
-    .prow p, .prow .t, .prow .plink { grid-column: 2; text-align: left; }
-    .prow .inline-img { display: block; grid-column: 1 / -1; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-    .prow .inline-img img { width: 100%; display: block; }
-    #preview { display: none; }
+    .pgrid { grid-template-columns: 1fr; gap: 30px; }
+    .pbox .in { padding: 20px; }
+    .pbox h3 { font-size: 26px; }
     .svc, .steps { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr 1fr 1fr; }
     .contact { padding: 40px 24px; }
@@ -194,7 +185,6 @@
     .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: center; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: 14px; padding: 15px; box-shadow: 0 14px 30px -12px #000a; transform: translateY(150%); transition: transform .3s; }
     .mcta.on { transform: none; }
     footer { padding-bottom: 96px; }
-    .toast { left: 12px; right: 12px; width: auto; top: 76px; bottom: auto; transform: translateY(-160%); }
   }
   /* custom cursor + magnetic buttons (desktop, fine pointer only) */
   .cur, .cur-dot { display: none; }
@@ -267,8 +257,8 @@
   </section>
 
   <section class="wrap" style="padding-top:0">
-    <div class="sec-head"><h2 data-i="work_h">Другие работы</h2><span class="mono" data-i="hover_hint">Наведите на проект</span></div>
-    <div class="plist" id="plist"></div>
+    <div class="sec-head"><h2 data-i="work_h">Другие работы</h2><span class="mono" data-i="more_hint">Нажмите — подробнее</span></div>
+    <div class="pgrid" id="pgrid"></div>
   </section>
 
   <section class="wrap" id="services">
@@ -314,14 +304,13 @@
 </main>
 <footer class="wrap mono"><span>© 2026 Asror Bekpulatov</span><span data-i="made">Сделано вручную</span></footer>
 
-<div id="preview"></div>
+<div class="pmodal" id="pmodal" role="dialog" aria-modal="true"><div class="pbox">
+  <button class="x" id="pm-x" aria-label="Close">×</button>
+  <video id="pm-v" muted loop playsinline autoplay></video>
+  <div class="in"><span class="mono" id="pm-t"></span><h3 id="pm-h"></h3><p id="pm-p"></p>
+    <div class="acts"><a class="go" id="pm-go" target="_blank" rel="noopener"></a><a class="btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="want">Хочу такой же</span> →</a></div></div>
+</div></div>
 <div class="cur" id="cur"><span></span></div><div class="cur-dot" id="cur-dot"></div>
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <div class="ava">🛒</div>
-  <div><div class="tt">TechGear.uz <span data-i="t_now">сейчас</span></div><div class="tb" id="toast-body"></div></div>
-  <button class="tx" id="toast-x" aria-label="Close">×</button>
-  <div class="tag" data-i="t_tag">Пример уведомления — так приходят заказы</div>
-</div>
 <a class="mcta" id="mcta" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
 <audio id="intro" preload="none"></audio>
 
@@ -330,24 +319,24 @@ const T = {
  ru: {
   nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Веб-разработчик",
   h1:"Сайты и магазины, которые <em>принимают заказы</em> за вас",
-  lead:"Делаю сайты и магазины внутри Telegram. Клиент сам выбирает и оформляет заказ, а вам приходит готовая заявка — с телефоном и адресом.",
+  lead:"Клиент сам оформляет заказ — вам приходит готовая заявка в Telegram.",
   status:"Беру новые проекты", listen:"Послушать обо мне · 24 сек", write:"Написать в Telegram",
   feat_h:"Главный проект", sound:"🔊 со звуком", tg_h:"TechGear.uz — мой магазин внутри Telegram",
-  tg_p:"Магазин аксессуаров для компьютера. Открывается прямо в Telegram — скачивать ничего не нужно. Клиент выбирает товар и цвет, оформляет заказ, а мне сразу приходит уведомление. В админке видно все заказы и их статус. Магазин принимает реальные заказы.",
+  tg_p:"Мой магазин аксессуаров прямо в Telegram: каталог, корзина, заказ за минуту. Заказы приходят мне сразу, все статусы — в админке.",
   f1:"в Telegram", f2:"заказов в админке", f3:"интерфейс", try:"Открыть демо магазина",
-  work_h:"Другие работы", hover_hint:"Наведите на проект", cur_open:"Открыть ↗", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
+  work_h:"Другие работы", more_hint:"Нажмите — подробнее", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
   c_h:"Покажу демо на ваших товарах — <em>бесплатно</em>", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   mq:["Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   ["PROMEDCENTRE","Сайт для настоящей клиники: услуги и цены, врачи, запись на приём. Заявки приходят в Telegram, контент клиника меняет сама.","Node.js · Admin", "medsite", true, "https://asror-medclinic.vercel.app/"],
-   ["Lola Flowers","Концепт сайта для цветочного магазина: живая 3D-роза, каталог с ценами, допродажи (открытка, шарики) и заказ в Telegram или Instagram Direct. Три языка.","Web · 3D","flowers",false,"/demos/flowers/"],
-   ["Бот для записи","Барбершоп в Telegram: клиент сам выбирает мастера и время, владельцу приходит запись, клиенту — напоминание. Можно потрогать прямо здесь.","Telegram Bot","barber",false,"/demos/barber/"],
-   ["VerbSpark","Английский с AI-репетитором: тест уровня, практика по темам, проверка текста, прогресс в аккаунте.","JS · OpenAI API","english",false,"/demos/verbspark/"],
-   ["Campus Cloud","Своё облако для файлов на чистом Node.js: аккаунты, загрузка, скачивание, у каждого только свои файлы.","Node.js · REST","cloud",false,"/demos/cloud/"],
-   ["Jarvis","Голосовой помощник для ноутбука: открывает программы, включает музыку, говорит погоду, ставит напоминания.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
-  svc:[["Магазин в Telegram","Каталог, корзина, оформление заказа и админка. Заказы приходят вам в Telegram."],["Сайт для бизнеса","Клиника, салон, услуги. Заявки с сайта — сразу в Telegram, тексты меняете сами."],["Интернет-магазин","Каталог с фильтрами, корзина, оплата, русский и узбекский."],["Telegram-боты","Приём заявок, уведомления, ответы на частые вопросы."],["Админки и CRM","Видно все заказы, кто ответственный и на каком этапе."],["AI-функции","Чат-помощник на сайте, голосовые функции, генерация текстов."]],
-  steps:[["Созваниваемся","15 минут: что продаёте, как сейчас принимаете заказы, что мешает."],["Бесплатное демо","Собираю демо на ваших товарах. Смотрите, трогаете — решаете."],["Запуск","Доделываю, подключаю к Telegram, учу пользоваться админкой."]],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём. Заявки приходят в Telegram, тексты клиника меняет сама." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Концепт для цветочного магазина: живая 3D-роза, каталог с ценами, допродажи и заказ в Telegram или Instagram Direct." },
+   { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Барбершоп в Telegram: клиент выбирает мастера и время, владельцу приходит запись, клиенту — напоминание." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня, практика по темам и разбор каждого ответа." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов на чистом Node.js: аккаунты, загрузка и скачивание, у каждого только свои файлы." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Голосовой помощник для ноутбука: открывает программы, включает музыку, говорит погоду." }],
+  svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["AI-функции","чат-помощник, голос"]],
+  steps:[["Созвон","15 минут о вашем бизнесе"],["Бесплатное демо","на ваших товарах"],["Запуск","подключаю и обучаю"]],
   calc_h:"Сколько стоит ваш проект", calc_hint:"3 клика — и цена", q1:"Что нужно?", q2:"Языки", q3:"Дополнительно",
   r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену назову после короткого звонка. Демо — бесплатно.",
   days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
@@ -355,31 +344,29 @@ const T = {
   langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
   adds:{ admin:["Админка и CRM","статусы, ответственные"], pay:["Онлайн-оплата","Click, Payme"], ai:["AI-помощник","отвечает клиентам"] },
   incl:["Заявки сразу в Telegram","Бесплатное демо до оплаты"],
-  msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно",
-  t_now:"сейчас", t_tag:"Пример уведомления — так приходят заказы",
-  toasts:[["Новый заказ #1048","<b>Игровая мышь</b> · 2 шт · 240 000 сум<br>Юнусабад · +998 •• ••• •• 21"],["Новый заказ #1049","<b>Механическая клавиатура</b> · 410 000 сум<br>Чиланзар · доставка сегодня"],["Новый заказ #1050","<b>Коврик XL + наушники</b> · 385 000 сум<br>Мирзо-Улугбек · оплата при получении"]]
+  msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно"
  },
  en: {
   nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Web developer",
   h1:"Websites and stores that <em>take orders</em> for you",
-  lead:"I build websites and stores inside Telegram. Customers choose and check out on their own — you just receive a ready order with phone and address.",
+  lead:"Customers order on their own — you get a ready request in Telegram.",
   status:"Available for new projects", listen:"Listen about me · 22 sec", write:"Message on Telegram",
   feat_h:"Featured project", sound:"🔊 sound on", tg_h:"TechGear.uz — my own store inside Telegram",
-  tg_p:"A computer accessories store that opens right inside Telegram — nothing to install. Customers pick a product and color, place an order, and I get notified instantly. The admin panel shows every order and its status. The store takes real orders.",
+  tg_p:"My accessories store right inside Telegram: catalog, cart, checkout in a minute. Orders reach me instantly; every status lives in the admin.",
   f1:"inside Telegram", f2:"orders in admin", f3:"interface", try:"Open the store demo",
-  work_h:"More work", hover_hint:"Hover a project", cur_open:"Open ↗", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
+  work_h:"More work", more_hint:"Click for details", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
   c_h:"I'll build a demo with your products — <em>for free</em>", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   mq:["Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   ["PROMEDCENTRE","Website for a real clinic: services and prices, doctors, appointments. Requests go to Telegram; the clinic edits content itself.","Node.js · Admin","medsite",true,"https://asror-medclinic.vercel.app/"],
-   ["Lola Flowers","Concept website for a flower shop: a live 3D rose, a catalog with prices, add-ons (card, balloons) and ordering via Telegram or Instagram Direct. Three languages.","Web · 3D","flowers",false,"/demos/flowers/"],
-   ["Booking bot","A barbershop in Telegram: customers pick the barber and the time, the owner gets the booking, the customer gets a reminder. Try it right here.","Telegram Bot","barber",false,"/demos/barber/"],
-   ["VerbSpark","English with an AI tutor: level test, topic practice, writing feedback, progress saved to an account.","JS · OpenAI API","english",false,"/demos/verbspark/"],
-   ["Campus Cloud","Personal file cloud on pure Node.js: accounts, upload, download, everyone sees only their files.","Node.js · REST","cloud",false,"/demos/cloud/"],
-   ["Jarvis","Voice assistant for a laptop: opens apps, plays music, tells the weather, sets reminders.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
-  svc:[["Telegram store","Catalog, cart, checkout and admin panel. Orders arrive in your Telegram."],["Business website","Clinic, salon, services. Requests go straight to Telegram, you edit texts yourself."],["Online store","Catalog with filters, cart, payments, multilingual."],["Telegram bots","Lead capture, notifications, answers to common questions."],["Admin & CRM","See every order, who's responsible and what stage it's at."],["AI features","Website chat assistant, voice features, text generation."]],
-  steps:[["Quick call","15 minutes: what you sell, how you take orders now, what's in the way."],["Free demo","I build a demo with your products. You try it — then decide."],["Launch","I finish it, connect Telegram and show you how to use the admin."]],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments. Requests go to Telegram; the clinic edits content itself." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop concept: a live 3D rose, a catalog with prices, add-ons and ordering via Telegram or Instagram Direct." },
+   { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"A barbershop in Telegram: customers pick the barber and time, the owner gets the booking, the customer gets a reminder." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test, topic practice and feedback on every answer." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud on pure Node.js: accounts, upload and download, everyone sees only their own files." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Voice assistant for a laptop: opens apps, plays music, tells the weather." }],
+  svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["AI features","chat assistant, voice"]],
+  steps:[["Quick call","15 minutes about your business"],["Free demo","with your products"],["Launch","I connect it and show you how"]],
   calc_h:"What will your project cost", calc_hint:"3 clicks to a price", q1:"What do you need?", q2:"Languages", q3:"Extras",
   r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I'll confirm the exact price after a short call. The demo is free.",
   days:n => `≈ ${n} days`,
@@ -387,31 +374,29 @@ const T = {
   langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
   adds:{ admin:["Admin & CRM","statuses, owners"], pay:["Online payments","Stripe, Click, Payme"], ai:["AI assistant","answers customers"] },
   incl:["Orders straight to Telegram","Free demo before you pay"],
-  msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate",
-  t_now:"now", t_tag:"Example notification — this is how orders arrive",
-  toasts:[["New order #1048","<b>Gaming mouse</b> · 2 pcs · 240,000 UZS<br>Yunusabad · +998 •• ••• •• 21"],["New order #1049","<b>Mechanical keyboard</b> · 410,000 UZS<br>Chilanzar · delivery today"],["New order #1050","<b>XL mousepad + headset</b> · 385,000 UZS<br>Mirzo-Ulugbek · cash on delivery"]]
+  msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate"
  },
  uz: {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Veb-dasturchi",
   h1:"Siz uchun <em>buyurtma qabul qiladigan</em> sayt va do‘konlar",
-  lead:"Saytlar va Telegram ichida do‘konlar yarataman. Mijoz o‘zi tanlab, buyurtma beradi — sizga telefon va manzil bilan tayyor ariza keladi.",
+  lead:"Mijoz o‘zi buyurtma beradi — sizga Telegramda tayyor ariza keladi.",
   status:"Yangi loyihalarni olaman", listen:"Men haqimda tinglang · 27 soniya", write:"Telegramda yozish",
   feat_h:"Asosiy loyiha", sound:"🔊 ovoz bilan", tg_h:"TechGear.uz — Telegram ichidagi do‘konim",
-  tg_p:"Kompyuter aksessuarlari do‘koni. To‘g‘ridan-to‘g‘ri Telegramda ochiladi — hech narsa yuklab olish shart emas. Mijoz mahsulot va rangni tanlaydi, buyurtma beradi, menga darhol xabar keladi. Admin panelda barcha buyurtmalar va ularning holati ko‘rinadi. Do‘kon haqiqiy buyurtmalar qabul qiladi.",
+  tg_p:"Telegram ichidagi aksessuarlar do‘konim: katalog, savat, bir daqiqada buyurtma. Buyurtmalar menga darhol keladi, holatlar — admin panelda.",
   f1:"Telegramda", f2:"admin panelda buyurtmalar", f3:"interfeys", try:"Do‘kon demosini ochish",
-  work_h:"Boshqa ishlar", hover_hint:"Loyiha ustiga olib boring", cur_open:"Ochish ↗", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
+  work_h:"Boshqa ishlar", more_hint:"Batafsil uchun bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
   c_h:"Mahsulotlaringiz bilan demo qilib beraman — <em>bepul</em>", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   mq:["Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   ["PROMEDCENTRE","Haqiqiy klinika uchun sayt: xizmatlar va narxlar, shifokorlar, qabulga yozilish. Arizalar Telegramga keladi, kontentni klinika o‘zi o‘zgartiradi.","Node.js · Admin","medsite",true,"https://asror-medclinic.vercel.app/"],
-   ["Lola Flowers","Gul do‘koni uchun sayt konsepti: jonli 3D atirgul, narxli katalog, qo‘shimchalar (otkritka, sharlar) va Telegram yoki Instagram Direct orqali buyurtma. Uch til.","Web · 3D","flowers",false,"/demos/flowers/"],
-   ["Yozilish boti","Telegramdagi barbershop: mijoz ustani va vaqtni o‘zi tanlaydi, egasiga yozuv keladi, mijozga — eslatma. Shu yerning o‘zida sinab ko‘ring.","Telegram Bot","barber",false,"/demos/barber/"],
-   ["VerbSpark","AI-repetitor bilan ingliz tili: daraja testi, mavzular bo‘yicha mashq, matnni tekshirish, akkauntda progress.","JS · OpenAI API","english",false,"/demos/verbspark/"],
-   ["Campus Cloud","Toza Node.js’da fayllar uchun bulut: akkauntlar, yuklash, yuklab olish, har kim faqat o‘z fayllarini ko‘radi.","Node.js · REST","cloud",false,"/demos/cloud/"],
-   ["Jarvis","Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi, ob-havoni aytadi, eslatma qo‘yadi.","Python · Whisper","jarvis",false,"https://github.com/Atomotin/jarvis-voice-assistant","code"]],
-  svc:[["Telegram do‘kon","Katalog, savat, buyurtma va admin panel. Buyurtmalar Telegramingizga keladi."],["Biznes uchun sayt","Klinika, salon, xizmatlar. Arizalar darhol Telegramga, matnlarni o‘zingiz o‘zgartirasiz."],["Internet-do‘kon","Filtrli katalog, savat, to‘lov, o‘zbek va rus tilida."],["Telegram-botlar","Ariza qabul qilish, xabarnomalar, ko‘p beriladigan savollarga javob."],["Admin panel va CRM","Barcha buyurtmalar, mas’ul kim va qaysi bosqichda — hammasi ko‘rinadi."],["AI funksiyalar","Saytda chat-yordamchi, ovozli funksiyalar, matn yaratish."]],
-  steps:[["Qo‘ng‘iroq","15 daqiqa: nima sotasiz, hozir buyurtmani qanday olasiz, nima xalaqit beradi."],["Bepul demo","Mahsulotlaringiz bilan demo yig‘aman. Ko‘rasiz, sinab ko‘rasiz — keyin qaror qilasiz."],["Ishga tushirish","Oxiriga yetkazaman, Telegramga ulayman, admin paneldan foydalanishni o‘rgataman."]],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish. Arizalar Telegramga keladi, matnlarni klinika o‘zi o‘zgartiradi." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni konsepti: jonli 3D atirgul, narxli katalog, qo‘shimchalar va Telegram yoki Instagram Direct orqali buyurtma." },
+   { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Telegramdagi barbershop: mijoz ustani va vaqtni tanlaydi, egasiga yozuv keladi, mijozga — eslatma." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi, mavzular bo‘yicha mashq va har bir javob tahlili." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Toza Node.js’da fayllar buluti: akkauntlar, yuklash va yuklab olish, har kim faqat o‘z fayllarini ko‘radi." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi, ob-havoni aytadi." }],
+  svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["AI funksiyalar","chat-yordamchi, ovoz"]],
+  steps:[["Qo‘ng‘iroq","biznesingiz haqida 15 daqiqa"],["Bepul demo","mahsulotlaringiz bilan"],["Ishga tushirish","ulayman va o‘rgataman"]],
   calc_h:"Loyihangiz qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q1:"Nima kerak?", q2:"Tillar", q3:"Qo‘shimcha",
   r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa qo‘ng‘iroqdan keyin aytaman. Demo — bepul.",
   days:n => `≈ ${n} kun`,
@@ -419,12 +404,9 @@ const T = {
   langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
   adds:{ admin:["Admin panel va CRM","holatlar, mas’ullar"], pay:["Onlayn to‘lov","Click, Payme"], ai:["AI-yordamchi","mijozlarga javob beradi"] },
   incl:["Arizalar darhol Telegramga","To‘lovdan oldin bepul demo"],
-  msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan",
-  t_now:"hozir", t_tag:"Namuna xabar — buyurtmalar shunday keladi",
-  toasts:[["Yangi buyurtma #1048","<b>O‘yin sichqonchasi</b> · 2 dona · 240 000 so‘m<br>Yunusobod · +998 •• ••• •• 21"],["Yangi buyurtma #1049","<b>Mexanik klaviatura</b> · 410 000 so‘m<br>Chilonzor · bugun yetkazish"],["Yangi buyurtma #1050","<b>XL gilamcha + quloqchin</b> · 385 000 so‘m<br>Mirzo Ulug‘bek · naqd to‘lov"]]
+  msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan"
  }
 };
-const MEDIA = { flowers:"media/flowers.jpg", medsite:"media/medsite.jpg", barber:"media/barber.jpg", english:"media/english.jpg", cloud:"media/cloud.jpg", samurai:"media/samurai.mp4", jarvis:"media/jarvis.jpg" };
 let lang = "ru";
 try { const u = new URLSearchParams(location.search).get("lang"); lang = u || localStorage.getItem("lang") || (navigator.language||"").slice(0,2); } catch(e) {}
 if (!T[lang]) lang = "ru";
@@ -435,33 +417,46 @@ function render() {
   document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v == null) return; el.hasAttribute("data-html") ? (el.innerHTML = v) : (el.textContent = v); });
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   const m = t.mq.map(x => `<span>${x}</span>`).join(""); document.getElementById("mq").innerHTML = m + m;
-  document.getElementById("plist").innerHTML = t.projects.map((p, i) => `
-    <div class="prow" data-m="${p[3]}"><span class="n">0${i + 2}</span>
-      <h4>${p[0]}${p[4] ? `<span class="badge">${t.client}</span>` : ""}</h4><p>${p[1]}</p><span class="t">${p[2]}</span>${p[5] ? `<a class="plink" href="${p[5]}" target="_blank" rel="noopener">${p[6] === "code" ? t.code : t.demo} ↗</a>` : ""}
-      <div class="inline-img">${MEDIA[p[3]].endsWith(".mp4") ? `<img src="media/samurai.jpg" alt="">` : `<img src="${MEDIA[p[3]]}" alt="" loading="lazy">`}</div></div>`).join("");
+  document.getElementById("pgrid").innerHTML = t.projects.map((p, i) => `
+    <div class="pcard reveal" data-i="${i}" role="button" tabindex="0" style="transition-delay:${(i % 3) * .08}s">
+      <div class="vid" style="background-image:url(media/prev-${p.key}.jpg)"><video src="media/prev-${p.key}.mp4" poster="media/prev-${p.key}.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="row"><h4>${p.name}${p.client ? `<span class="badge">${t.client}</span>` : ""}</h4><span class="t">${p.tag}</span></div>
+      <a class="open" href="${p.url}" target="_blank" rel="noopener">${p.code ? t.code : t.demo} ↗</a>
+    </div>`).join("");
+  document.querySelectorAll(".pcard.reveal").forEach(el => io.observe(el));
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("steps").innerHTML = t.steps.map(s => `<div><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   const v = document.getElementById("demo"); const cur = v.getAttribute("src"); const want = `media/demo-${lang}.mp4`;
   if (cur !== want) { v.src = want; v.play().catch(() => {}); }
   renderCalc();
-  stopIntro(); bindRows();
+  stopIntro(); bindCards();
   try { localStorage.setItem("lang", lang); } catch(e) {}
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
 
-// cursor-following preview
-const pv = document.getElementById("preview");
-let px = 0, py = 0, tx = 0, ty = 0;
-function bindRows() {
-  document.querySelectorAll(".prow").forEach(r => {
-    r.onmouseenter = () => { const src = MEDIA[r.dataset.m];
-      pv.innerHTML = src.endsWith(".mp4") ? `<video src="${src}" muted autoplay loop playsinline></video>` : `<img src="${src}" alt="">`;
-      pv.classList.add("on"); };
-    r.onmouseleave = () => pv.classList.remove("on");
+// project cards: previews play only while visible; details in a modal
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
+function bindCards() {
+  document.querySelectorAll(".pcard").forEach(c => {
+    vio.observe(c.querySelector("video"));
+    c.addEventListener("click", e => { if (e.target.closest(".open")) return; openProject(+c.dataset.i); });
+    c.addEventListener("keydown", e => { if (e.key === "Enter" && !e.target.closest(".open")) openProject(+c.dataset.i); });
   });
 }
-addEventListener("mousemove", e => { tx = e.clientX + 230; ty = e.clientY; });
-(function loop(){ px += (tx - px) * .14; py += (ty - py) * .14; pv.style.left = Math.min(px, innerWidth - 220) + "px"; pv.style.top = py + "px"; requestAnimationFrame(loop); })();
+const pm = document.getElementById("pmodal"), pmv = document.getElementById("pm-v");
+function openProject(i) {
+  const t = T[lang], p = t.projects[i];
+  pmv.poster = `media/prev-${p.key}.jpg`; pmv.src = `media/prev-${p.key}.mp4`; pmv.play().catch(() => {});
+  document.getElementById("pm-t").textContent = p.tag;
+  document.getElementById("pm-h").innerHTML = p.name + (p.client ? `<span class="badge">${t.client}</span>` : "");
+  document.getElementById("pm-p").textContent = p.desc;
+  const go = document.getElementById("pm-go"); go.href = p.url; go.textContent = (p.code ? t.code : t.demo) + " ↗";
+  pm.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function closeProject() { pm.classList.remove("on"); pmv.pause(); document.body.style.overflow = ""; }
+document.getElementById("pm-x").addEventListener("click", closeProject);
+pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
 
 // voice intro
 const au = document.getElementById("intro"), lb = document.getElementById("listen"), pi = document.getElementById("pi");
@@ -516,24 +511,6 @@ document.getElementById("price").addEventListener("click", e => {
   renderCalc();
 });
 
-// example order notifications (clearly labelled as an example)
-const toast = document.getElementById("toast"), tbody = document.getElementById("toast-body");
-let tIdx = 0, tShown = 0, tStop = false, tTimer;
-try { tStop = sessionStorage.getItem("toastOff") === "1"; } catch(e) {}
-function showToast() {
-  if (tStop || tShown >= 3 || document.hidden) return;
-  const [h, b] = T[lang].toasts[tIdx++ % T[lang].toasts.length];
-  tbody.innerHTML = `<b>${h}</b><br>${b}`;
-  toast.classList.add("on"); tShown++;
-  tTimer = setTimeout(() => { toast.classList.remove("on"); setTimeout(showToast, 16000); }, 6000);
-}
-document.getElementById("toast-x").addEventListener("click", () => {
-  tStop = true; clearTimeout(tTimer); toast.classList.remove("on");
-  try { sessionStorage.setItem("toastOff", "1"); } catch(e) {}
-});
-const firstToast = () => { removeEventListener("scroll", firstToast); setTimeout(showToast, 2500); };
-addEventListener("scroll", firstToast, { passive: true });
-
 // mobile: sticky CTA after the hero, tap the phone video to toggle sound
 const mcta = document.getElementById("mcta");
 const ctaZones = [document.querySelector(".result"), document.getElementById("contact"), document.querySelector(".hero")];
@@ -553,7 +530,7 @@ if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matc
   document.addEventListener("mouseover", e => {
     const t = T[lang], el = e.target;
     let text = "";
-    if (el.closest(".prow")) text = el.closest(".plink") ? "" : t.cur_open;
+    if (el.closest(".pcard")) text = el.closest(".open") ? "" : t.cur_more;
     else if (el.closest(".phone")) text = t.cur_sound;
     else if (el.closest(".opt")) text = t.cur_pick;
     const link = !text && el.closest("a, button");

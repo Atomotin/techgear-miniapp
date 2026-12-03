@@ -20,6 +20,8 @@
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   img { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  main { overflow-x: clip; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
   h1, h2, .logo { font-family: "Unbounded", sans-serif; letter-spacing: -.02em; }
 
@@ -57,7 +59,7 @@
 
   /* swipe deck */
   .deckwrap { text-align: center; }
-  .deck { position: relative; height: 560px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .deck { position: relative; height: 560px; margin: 0 22px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .card { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: var(--soft) center/cover no-repeat; box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; will-change: transform; cursor: grab; }
   .card:active { cursor: grabbing; }
   .card .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 20px; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
@@ -224,10 +226,11 @@
     .bagbtn { padding: 8px 12px; }
     .bagbtn .t { display: none; }
     .hero { grid-template-columns: 1fr; padding: 26px 0 10px; gap: 26px; }
+    .hero h1 { font-size: 33px; }
     .hero .lead { font-size: 17px; margin: 14px 0 22px; }
     .btns .btn { flex: 1; padding: 0 14px; }
     .info { margin-top: 22px; font-size: 13px; }
-    .deck { height: min(122vw, 520px); max-width: 400px; margin: 0 auto; }
+    .deck { height: min(112vw, 480px); width: calc(100% - 60px); max-width: 340px; margin: 0 auto; }
     .round { width: 58px; height: 58px; }
     .cats { gap: 14px; padding-bottom: 18px; }
     .cat { width: 76px; }
@@ -378,7 +381,7 @@ const ITEMS = [
     n: ["Розовый свитер", "Pushti sviter", "Pink sweater"], d: ["Объёмная вязка, высокий ворот.", "Hajmli to‘quv, baland yoqa.", "Chunky knit with a high neck."] },
   { id: "1617019114583-affb34d1b3cd", cat: "dress", art: "D-402", price: 520000, colors: ["white"], out: ["XS"],
     n: ["Платье-рубашка", "Ko‘ylak-ruboshka", "Shirt dress"], d: ["Хлопок, свободный крой, на пуговицах. Носится с поясом и без.", "Paxta, erkin bichim, tugmali. Kamar bilan ham, kamarsiz ham.", "Cotton, relaxed fit, buttoned. With or without a belt."] },
-  { id: "1542295669297-4d352b042bca", cat: "dress", art: "D-410", price: 290000, colors: ["white"], out: [],
+  { id: "1609505848912-b7c3b8b4beda", cat: "dress", art: "D-410", price: 290000, colors: ["white"], out: [],
     n: ["Блузка с воланами", "Volanli bluzka", "Ruffle blouse"], d: ["Открытые плечи, лёгкая ткань.", "Ochiq yelka, yengil mato.", "Off the shoulder, light fabric."] },
   { id: "1612336307429-8a898d10e223", cat: "dress", art: "D-417", price: 790000, isNew: true, colors: ["red"], out: ["XL"],
     n: ["Вечернее платье", "Kechki ko‘ylak", "Evening dress"], d: ["Длинный рукав и шлейф. Для свадьбы, выпускного, праздника.", "Uzun yeng va shleyf. To‘y, bitiruv va bayram uchun.", "Long sleeves and a train. For weddings and celebrations."] },
@@ -390,7 +393,7 @@ const ITEMS = [
     n: ["Сумка с ручкой", "Dastali sumka", "Top-handle bag"], d: ["Небольшая каркасная сумка, тиснение под крокодила.", "Kichik karkasli sumka, timsoh terisi naqshi.", "A small structured bag with a croc finish."] }
 ];
 const DECK = [0, 4, 8, 1, 10, 6, 12, 5];
-const IG = ["1595777457583-95e059d581b8", "1609505848912-b7c3b8b4beda", "1685703206731-0bcd26546754", "1779150182406-accea37308c8", "1627577279497-4b24bf1021b6", "1539533113208-f6df8cc8b543"];
+const IG = ["1595777457583-95e059d581b8", "1542295669297-4d352b042bca", "1685703206731-0bcd26546754", "1779150182406-accea37308c8", "1627577279497-4b24bf1021b6", "1539533113208-f6df8cc8b543"];
 const SIZE_TABLE = [["XS", 42, "80–84", "62–66", "88–92"], ["S", 44, "84–88", "66–70", "92–96"], ["M", 46, "88–92", "70–74", "96–100"], ["L", 48, "92–96", "74–78", "100–104"], ["XL", 50, "96–100", "78–82", "104–108"]];
 
 const T = {
@@ -478,7 +481,7 @@ document.querySelectorAll(".langs button").forEach(b => b.addEventListener("clic
 /* ---------- catalog ---------- */
 function renderCats() {
   const t = T[lang], first = c => ITEMS.find(i => i.cat === c);
-  const list = [["all", ITEMS[7].id], ["new", ITEMS[3].id], ["coat", first("coat").id], ["suit", first("suit").id], ["knit", first("knit").id], ["dress", first("dress").id], ["pants", first("pants").id], ["bag", first("bag").id], ["sale", null]];
+  const list = [["all", "1779150182406-accea37308c8"], ["new", ITEMS[3].id], ["coat", first("coat").id], ["suit", first("suit").id], ["knit", first("knit").id], ["dress", first("dress").id], ["pants", first("pants").id], ["bag", first("bag").id], ["sale", null]];
   if (favs.size) list.splice(1, 0, ["fav", null]);
   $("cats").innerHTML = list.map(([k, ph]) => `<button class="cat${filter.cat === k ? " on" : ""}" data-c="${k}"><div class="ring${ph ? "" : " txt"}">${ph ? `<img src="${img(ph, 180, 180)}" alt="" loading="lazy">` : `<span>${k === "sale" ? "%" : "♥"}</span>`}</div><small>${t.cats[k]}</small></button>`).join("");
 }
@@ -544,7 +547,7 @@ function renderDeck(keep) {
     const c = document.createElement("div");
     c.className = "card"; c.dataset.i = idx;
     c.style.backgroundImage = `url(${img(it.id, 880, 1120)})`;
-    c.style.transform = `translateY(${depth * 14}px) scale(${1 - depth * .05})`;
+    c.style.transform = depth ? `translate(${depth % 2 ? 18 : -18}px, ${depth * 10}px) rotate(${depth % 2 ? 5 : -5}deg) scale(${1 - depth * .04})` : "";
     c.style.zIndex = 10 - depth;
     c.innerHTML = `<span class="stamp like">${T[lang].like}</span><span class="stamp nope">${T[lang].nope}</span><div class="cap"><b>${it.n[li]}</b><span>${fmt(it.price)}</span></div>`;
     deck.appendChild(c);

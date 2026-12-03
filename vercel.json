@@ -1,5 +1,11 @@
 {
+  "regions": ["fra1"],
+  "functions": {
+    "api/index.js": { "includeFiles": "card-tovary.js", "maxDuration": 30 }
+  },
   "routes": [
+    { "src": "^/api/(.*)$", "dest": "/api/index.js" },
+    { "src": "^/admin/?$", "dest": "/admin.html" },
     { "src": "^/$", "has": [{ "type": "host", "value": "asror-dev.vercel.app" }], "dest": "/portfolio/index.html" },
     { "src": "^/media/(.*)$", "has": [{ "type": "host", "value": "asror-dev.vercel.app" }], "dest": "/portfolio/media/$1" },
     { "src": "^/$", "has": [{ "type": "host", "value": "asror-medclinic.vercel.app" }], "dest": "/medsite-demo/index.html" },

@@ -6,7 +6,8 @@ function createOrdersRouteHandler({
   notifyOrderCreated,
   getVerifiedTelegramUser,
   resolveClientIp,
-  rateLimiters = {}
+  rateLimiters = {},
+  runInBackground = () => {}
 }) {
   const MAX_ORDER_BODY_BYTES = 64 * 1024;
   const IDEMPOTENCY_TTL_MS = 24 * 60 * 60 * 1000;
@@ -45,7 +46,7 @@ function createOrdersRouteHandler({
   }
 
   function sendCreationNotificationInBackground(order) {
-    (async () => {
+    const task = (async () => {
       let notification = { sent: false, skipped: true, reason: "notifier_unavailable" };
 
       if (typeof notifyOrderCreated === "function") {
@@ -69,6 +70,9 @@ function createOrdersRouteHandler({
     })().catch((error) => {
       console.error(`Failed to save Telegram notification snapshot for order #${order.id}:`, error);
     });
+    // On serverless hosts the function may be frozen once the response is
+    // sent; runInBackground keeps it alive until the notification is done.
+    runInBackground(task);
   }
 
   function checkOrderRateLimit(req, telegramUser) {

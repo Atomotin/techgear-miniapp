@@ -28,7 +28,8 @@ function createApiHandler({
   telegramWebhookSecret,
   handleTelegramUpdate,
   notifyOrderCreated,
-  notifyOrderStatusUpdate
+  notifyOrderStatusUpdate,
+  runInBackground
 }) {
   const routeHandlers = [
     createTelegramRouteHandler({
@@ -54,7 +55,8 @@ function createApiHandler({
       notifyOrderCreated,
       getVerifiedTelegramUser,
       resolveClientIp,
-      rateLimiters
+      rateLimiters,
+      runInBackground
     }),
     createProfileRouteHandler({
       storage,

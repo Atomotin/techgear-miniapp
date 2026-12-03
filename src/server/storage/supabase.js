@@ -44,6 +44,26 @@ function buildSupabaseStorageModule({
   buildPublicCatalogFeed,
   buildCatalogImportPlan
 }) {
+// Seeding and catalog import write rows with explicit ids, which does not
+// move the identity sequence: a plain insert could then collide with an
+// existing id. New rows therefore get max(id) + 1 explicitly, retried if two
+// inserts race for the same id.
+async function insertRowWithNextId(table, buildRow) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const rows = await supabaseRequest("GET", table, { query: "select=id&order=id.desc&limit=1" });
+    const nextId = (Number(Array.isArray(rows) ? rows[0]?.id : 0) || 0) + 1;
+    try {
+      return await supabaseRequest("POST", table, {
+        body: [buildRow(nextId)],
+        prefer: "return=representation"
+      });
+    } catch (error) {
+      if (error?.statusCode !== 409 || attempt === 2) throw error;
+    }
+  }
+  return null;
+}
+
 function parseSupabaseError(payload, response) {
   if (payload && typeof payload === "object") {
     if (payload.code === "23505") {
@@ -653,7 +673,7 @@ function createSupabaseStorageProvider() {
       });
 
       if (!Array.isArray(existingRows) || existingRows.length === 0) {
-        throw createHttpError(404, "Р—Р°РєР°Р· РЅРµ РЅР°Р№РґРµРЅ");
+        throw createHttpError(404, "Заказ не найден");
       }
 
       const requestMeta = mergeOrderRequestMeta(existingRows[0]?.request_meta || {}, patch);
@@ -703,10 +723,7 @@ function createSupabaseStorageProvider() {
       }
 
       try {
-        await supabaseRequest("POST", "products", {
-          body: [productModelToRow(product, { includeId: false })],
-          prefer: "return=representation"
-        });
+        await insertRowWithNextId("products", (id) => productModelToRow({ ...product, id }, { includeId: true }));
       } catch (error) {
         wrapDiscountSchemaError(error);
       }
@@ -814,10 +831,7 @@ function createSupabaseStorageProvider() {
       }
 
       try {
-        await supabaseRequest("POST", "promo_banners", {
-          body: [bannerModelToRow(banner, { includeId: false })],
-          prefer: "return=representation"
-        });
+        await insertRowWithNextId("promo_banners", (id) => bannerModelToRow({ ...banner, id }, { includeId: true }));
       } catch (error) {
         if (shouldUseBannerFallback(error)) {
           const banners = readJson(bannersPath, buildDefaultPromoBanners(loadCatalogFile().products));

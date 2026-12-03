@@ -283,7 +283,7 @@ function createLocalStorageProvider() {
       const order = orders.find((item) => item.id === orderId);
 
       if (!order) {
-        throw createHttpError(404, "Р—Р°РєР°Р· РЅРµ РЅР°Р№РґРµРЅ");
+        throw createHttpError(404, "Заказ не найден");
       }
 
       order.requestMeta = mergeOrderRequestMeta(order, patch);

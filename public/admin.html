@@ -13,14 +13,15 @@
     <section id="loginView" class="panel login-card">
       <h2>Вход в TechGear Admin</h2>
       <p class="panel-subtitle">Панель для управления товарами, категориями и заказами Mini App.</p>
-      <div class="row">
+      <form id="loginForm" class="row" autocomplete="on">
+        <input type="text" name="username" value="admin" autocomplete="username" hidden />
         <label>
           Пароль администратора
-          <input id="passwordInput" type="password" placeholder="Введите ADMIN_PASSWORD из окружения" />
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password" placeholder="Пароль админки" />
         </label>
-        <button id="loginBtn" class="btn btn-primary" type="button">Войти</button>
+        <button id="loginBtn" class="btn btn-primary" type="submit">Войти</button>
         <div id="loginMessage" class="hint"></div>
-      </div>
+      </form>
     </section>
 
     <section id="appView" class="hidden">
@@ -140,7 +141,7 @@
 
         <section class="panel">
           <h2>Каталог</h2>
-          <p class="panel-subtitle">Выбери карточку справа, чтобы быстро редактировать товар. Удаление выполняется сразу.</p>
+          <p class="panel-subtitle">Нажми «Редактировать» у товара в списке, чтобы изменить его. Перед удалением будет вопрос.</p>
           <div class="collection" id="productList"></div>
         </section>
       </div>
@@ -150,7 +151,7 @@
           <h2>Категории</h2>
           <p class="panel-subtitle">Категории управляют фильтрами в магазине и селектором в форме товара.</p>
           <div class="field-grid two">
-            <label>Key<input id="categoryKey" type="text" placeholder="mouse" /></label>
+            <label>Код (латиницей)<input id="categoryKey" type="text" placeholder="mouse" /></label>
             <label>Название<input id="categoryLabel" type="text" placeholder="Мыши" /></label>
           </div>
           <div class="toolbar">
@@ -164,14 +165,14 @@
           <h2>Заказы</h2>
           <p class="panel-subtitle">Заказы, отправленные из Mini App через backend. Здесь можно менять статус обработки.</p>
           <div class="grid two">
-            <label>Поиск заказа<input id="orderSearchInput" type="search" placeholder="Имя, телефон, username, адрес" /></label>
+            <label>Поиск заказа<input id="orderSearchInput" type="search" placeholder="Номер, имя, телефон, товар, адрес" /></label>
             <label>Статус
               <select id="orderStatusFilter">
                 <option value="all">Все</option>
-                <option value="new">new</option>
-                <option value="processing">processing</option>
-                <option value="done">done</option>
-                <option value="cancelled">cancelled</option>
+                <option value="new">Ждёт обработки</option>
+                <option value="processing">В работе</option>
+                <option value="done">Готов</option>
+                <option value="cancelled">Отменён</option>
               </select>
             </label>
             <label>Ответственный
@@ -218,7 +219,7 @@
           </div>
           <div class="field-grid two">
             <label>Заголовок<input id="bannerTitle" type="text" placeholder="Новинки в каталоге" /></label>
-            <label>Kicker<input id="bannerKicker" type="text" placeholder="Новинки" /></label>
+            <label>Надпись над заголовком<input id="bannerKicker" type="text" placeholder="Новинки" /></label>
           </div>
           <label>Картинка баннера<input id="bannerImage" type="text" placeholder="images.img/banner.jpg" /></label>
           <div id="bannerPreview" class="banner-preview">
@@ -243,22 +244,22 @@
           <div class="field-grid two">
             <label>Действие 1
               <select id="bannerActionType">
-                <option value="reset">reset</option>
-                <option value="category">category</option>
-                <option value="product">product</option>
-                <option value="link">link</option>
+                <option value="reset">Показать все товары</option>
+                <option value="category">Открыть категорию</option>
+                <option value="product">Открыть товар</option>
+                <option value="link">Открыть ссылку</option>
               </select>
             </label>
-            <label>Значение 1<input id="bannerActionValue" type="text" placeholder="decor / 12 / https://..." /></label>
+            <label>Значение 1<input id="bannerActionValue" type="text" placeholder="код категории / ID товара / ссылка" /></label>
           </div>
           <div class="field-grid two">
             <label>Действие 2
               <select id="bannerSecondaryActionType">
                 <option value="">Без действия</option>
-                <option value="reset">reset</option>
-                <option value="category">category</option>
-                <option value="product">product</option>
-                <option value="link">link</option>
+                <option value="reset">Показать все товары</option>
+                <option value="category">Открыть категорию</option>
+                <option value="product">Открыть товар</option>
+                <option value="link">Открыть ссылку</option>
               </select>
             </label>
             <label>Значение 2<input id="bannerSecondaryActionValue" type="text" placeholder="https://t.me/..." /></label>
@@ -277,7 +278,7 @@
 
         <section class="panel">
           <h2>Список баннеров</h2>
-          <p class="panel-subtitle">Активные баннеры показываются в карусели сверху. Порядок задаётся полем sort order.</p>
+          <p class="panel-subtitle">Активные баннеры показываются в карусели сверху. Порядок задаётся полем «Порядок».</p>
           <div class="collection" id="bannerList"></div>
         </section>
       </div>

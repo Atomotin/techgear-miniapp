@@ -70,20 +70,146 @@
     const PRODUCT_OPTION_GROUP_PREFIX = "__tg_option_groups__=";
     const DISPLAY_TIME_ZONE = "Asia/Tashkent";
 
+    const ORDER_STATUS_LABELS = {
+      new: "Ждёт обработки",
+      processing: "В работе",
+      done: "Готов",
+      cancelled: "Отменён"
+    };
+    const CONTACT_METHOD_LABELS = { telegram: "Telegram", phone: "Телефон" };
+    const DELIVERY_TIME_LABELS = { asap: "Как можно скорее", today: "Сегодня", tomorrow: "Завтра" };
+    // Vercel refuses request bodies over 4.5 MB.
+    const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+    const MAX_IMAGE_SIDE = 1600;
+
     async function api(path, options = {}) {
       const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
       if (state.token) {
         headers.Authorization = `Bearer ${state.token}`;
       }
 
-      const response = await fetch(path, { ...options, headers });
+      let response;
+      try {
+        response = await fetch(path, { ...options, headers });
+      } catch (networkError) {
+        const error = new Error("Нет связи с сервером. Проверь интернет и попробуй ещё раз.");
+        error.status = 0;
+        throw error;
+      }
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(data.error || "Request failed");
+        if (response.status === 401 && state.token && path !== "/api/admin/login") {
+          handleSessionExpired();
+        }
+        const message = response.status === 413
+          ? "Файл слишком большой для загрузки (можно до 4 МБ)."
+          : (data.error || `Ошибка сервера (${response.status}). Попробуй ещё раз.`);
+        const error = new Error(message);
+        error.status = response.status;
+        throw error;
       }
 
       return data;
+    }
+
+    // The token expired (12 h) or was revoked: back to the login screen
+    // instead of failing every request with "Unauthorized".
+    function handleSessionExpired() {
+      if (!state.token) return;
+      state.token = "";
+      localStorage.removeItem("techgear_admin_token");
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      showActionResult("loginMessage", "Сессия закончилась. Войди снова.", true);
+    }
+
+    // Root-relative path, so "images.img/x.png" also works when the page is
+    // opened as /admin/.
+    function toRootPath(src) {
+      const value = String(src || "").trim();
+      if (!value || /^(https?:|data:|blob:|\/)/i.test(value)) return value;
+      return `/${value}`;
+    }
+
+    function formatMegabytes(bytes) {
+      return `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} МБ`;
+    }
+
+    function canvasToBlob(canvas, type, quality) {
+      return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(url);
+          resolve(image);
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("image decode failed"));
+        };
+        image.src = url;
+      });
+    }
+
+    // Phone photos are often 5-12 MB: shrink to at most 1600 px on the long
+    // side before uploading. Keeps the original if anything goes wrong or the
+    // copy is not smaller.
+    async function prepareImageForUpload(file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size <= 600 * 1024) return file;
+      try {
+        const image = await loadImageFromFile(file);
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
+        if (!width || !height) return file;
+        const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(width, height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        let type = file.type === "image/jpeg" ? "image/jpeg" : "image/webp";
+        let blob = await canvasToBlob(canvas, type, 0.85);
+        if (!blob || blob.type !== type) {
+          // This browser cannot encode WebP: JPEG on a white background.
+          type = "image/jpeg";
+          context.globalCompositeOperation = "destination-over";
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          blob = await canvasToBlob(canvas, type, 0.85);
+        }
+        if (!blob || blob.type !== type || blob.size >= file.size) return file;
+        const baseName = String(file.name || "image").replace(/\.[^.]+$/, "");
+        return new File([blob], `${baseName}.${type === "image/jpeg" ? "jpg" : "webp"}`, { type });
+      } catch (error) {
+        return file;
+      }
+    }
+
+    async function uploadAdminFile(file) {
+      const prepared = await prepareImageForUpload(file);
+      if (prepared.size > MAX_UPLOAD_BYTES) {
+        const isAudio = String(prepared.type || "").startsWith("audio/") || /\.mp3$/i.test(prepared.name || "");
+        throw new Error(isAudio
+          ? `MP3 весит ${formatMegabytes(prepared.size)}, а можно до 4 МБ. Сожми его (например, до 128 kbps) и загрузи снова.`
+          : `Файл «${prepared.name}» весит ${formatMegabytes(prepared.size)}, а можно до 4 МБ.`);
+      }
+      return api(`/api/admin/uploads?filename=${encodeURIComponent(prepared.name)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": prepared.type || (isMp3Name(prepared.name) ? "audio/mpeg" : "application/octet-stream")
+        },
+        body: prepared
+      });
+    }
+
+    function isMp3Name(name) {
+      return /\.mp3$/i.test(String(name || ""));
     }
 
     function escapeHtml(value) {
@@ -224,12 +350,15 @@
         stack.firstElementChild?.remove();
       }
 
+      toast.style.pointerEvents = "auto";
+      toast.addEventListener("click", () => toast.remove());
+
       window.setTimeout(() => {
         toast.style.opacity = "0";
         toast.style.transform = "translateY(-6px)";
         toast.style.transition = "opacity 0.18s ease, transform 0.18s ease";
         window.setTimeout(() => toast.remove(), 180);
-      }, 2800);
+      }, tone === "error" ? 7000 : tone === "warning" ? 5000 : 2800);
     }
 
     function showActionResult(id, value, isError = false, tone = isError ? "error" : "success") {
@@ -408,7 +537,7 @@
       wrapper.classList.remove("hidden");
       if (player.dataset.src !== firstTrack) {
         player.dataset.src = firstTrack;
-        player.src = firstTrack;
+        player.src = toRootPath(firstTrack);
         player.load();
       }
     }
@@ -860,46 +989,51 @@
 
       const uploadedPaths = [];
       let fallbackUploadCount = 0;
-      showMessage("uploadMessage", "Загружаю фото...");
 
-      try {
-        for (const file of files) {
-          const result = await api(`/api/admin/uploads?filename=${encodeURIComponent(file.name)}`, {
-            method: "POST",
-            headers: {
-              "Content-Type": file.type || "application/octet-stream"
-            },
-            body: file
-          });
-          uploadedPaths.push(result.path);
-          if (getUploadPersistenceWarning(result, "Файл")) {
-            fallbackUploadCount += 1;
-          }
-        }
-
+      // Each photo is added to the list as soon as it is uploaded, so a
+      // failure in the middle does not lose the ones already stored.
+      const addUploadedPath = (imagePath) => {
         const textarea = document.getElementById("productImages");
         const existing = textarea.value
           .split(/\r?\n/)
           .map((item) => item.trim())
           .filter(Boolean);
-        const merged = [...new Set([...existing, ...uploadedPaths])];
+        const merged = [...new Set([...existing, imagePath])];
         textarea.value = merged.join("\n");
         state.uploadedImages = merged;
         renderUploadedImages(merged);
+      };
+
+      try {
+        for (const [index, file] of files.entries()) {
+          showMessage("uploadMessage", files.length > 1 ? `Загружаю фото ${index + 1} из ${files.length}...` : "Загружаю фото...");
+          const result = await uploadAdminFile(file);
+          uploadedPaths.push(result.path);
+          addUploadedPath(result.path);
+          if (getUploadPersistenceWarning(result, "Файл")) {
+            fallbackUploadCount += 1;
+          }
+        }
+
         input.value = "";
         if (fallbackUploadCount > 0) {
           showActionResult("uploadMessage", `Загружено файлов: ${uploadedPaths.length}. ${fallbackUploadCount} из них сохранены локально на сервере и могут исчезнуть после деплоя.`, false, "warning");
         } else {
-          showActionResult("uploadMessage", `Загружено файлов: ${uploadedPaths.length}`);
+          showActionResult("uploadMessage", `Загружено файлов: ${uploadedPaths.length}. Не забудь нажать «Сохранить».`);
         }
       } catch (error) {
-        showActionResult("uploadMessage", error.message, true);
+        const done = uploadedPaths.length ? `Загружено ${uploadedPaths.length} из ${files.length}. ` : "";
+        showActionResult("uploadMessage", `${done}${error.message}`, true);
       }
     }
 
     function renderUploadedImages(images) {
       const list = document.getElementById("uploadedImagesList");
-      list.innerHTML = (images || []).map((imagePath) => `<div class="upload-chip">${escapeHtml(imagePath)}</div>`).join("");
+      list.innerHTML = (images || []).map((imagePath) => `
+        <div class="upload-chip upload-thumb" title="${escapeHtml(imagePath)}">
+          <img src="${escapeHtml(toRootPath(imagePath))}" alt="" loading="lazy" />
+        </div>
+      `).join("");
     }
 
     function getBannerPayload() {
@@ -993,7 +1127,7 @@
       document.getElementById("bannerPreviewKicker").textContent = kicker;
 
       const imageMarkup = image
-        ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" />`
+        ? `<img src="${escapeHtml(toRootPath(image))}" alt="${escapeHtml(title)}" />`
         : "";
 
       preview.innerHTML = `${imageMarkup}<div class="banner-preview-copy"><span id="bannerPreviewKicker">${escapeHtml(kicker)}</span><strong id="bannerPreviewTitle">${escapeHtml(title)}</strong></div>`;
@@ -1010,13 +1144,7 @@
 
       showMessage("bannerUploadMessage", "Загружаю картинку...");
       try {
-        const result = await api(`/api/admin/uploads?filename=${encodeURIComponent(file.name)}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": file.type || "application/octet-stream"
-          },
-          body: file
-        });
+        const result = await uploadAdminFile(file);
         document.getElementById("bannerImage").value = result.path;
         input.value = "";
         renderBannerPreview();
@@ -1043,13 +1171,7 @@
       showMessage("musicUploadMessage", "Загружаю MP3...");
 
       try {
-        const result = await api(`/api/admin/uploads?filename=${encodeURIComponent(file.name)}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": file.type || "audio/mpeg"
-          },
-          body: file
-        });
+        const result = await uploadAdminFile(file.type ? file : new File([file], file.name, { type: "audio/mpeg" }));
 
         const textarea = document.getElementById("musicTracks");
         const existing = normalizeAdminTrackList(textarea.value);
@@ -1100,7 +1222,7 @@
         .map((banner) => `
           <article class="product-card banner-list-card">
             <div class="banner-list-media">
-              ${banner.image ? `<img src="${escapeHtml(banner.image)}" alt="${escapeHtml(banner.title)}" />` : ""}
+              ${banner.image ? `<img src="${escapeHtml(toRootPath(banner.image))}" alt="${escapeHtml(banner.title)}" />` : ""}
             </div>
             <div class="banner-card-copy">
               <div>
@@ -1132,6 +1254,8 @@
 
       list.querySelectorAll("[data-delete-banner]").forEach((button) => {
         button.addEventListener("click", async () => {
+          const banner = state.banners.find((item) => item.id === Number(button.dataset.deleteBanner));
+          if (!window.confirm(`Удалить баннер «${banner?.title || button.dataset.deleteBanner}»? Это нельзя отменить.`)) return;
           try {
             const response = await api(`/api/admin/banners/${button.dataset.deleteBanner}`, { method: "DELETE" });
             state.banners = response.banners || [];
@@ -1205,6 +1329,8 @@
 
       list.querySelectorAll("[data-delete-category]").forEach((button) => {
         button.addEventListener("click", async () => {
+          const category = (state.catalog.categories || []).find((item) => item.key === button.dataset.deleteCategory);
+          if (!window.confirm(`Удалить категорию «${category?.label || button.dataset.deleteCategory}»?`)) return;
           try {
             state.catalog = await api(`/api/admin/categories/${encodeURIComponent(button.dataset.deleteCategory)}`, { method: "DELETE" });
             renderAll();
@@ -1222,7 +1348,10 @@
 
       list.innerHTML = products.map((product) => `
         <article class="product-card">
-          <h3>${escapeHtml(product.name)}</h3>
+          <div class="product-card-head">
+            ${(product.images || [])[0] ? `<img class="product-thumb" src="${escapeHtml(toRootPath(product.images[0]))}" alt="" loading="lazy" />` : ""}
+            <h3>${escapeHtml(product.name)}</h3>
+          </div>
           <div class="meta">${escapeHtml(product.stock || "Без статуса")} · ${escapeHtml(product.category)} · ${formatPrice(product.price)}${product.oldPrice > product.price ? ` · <s>${formatPrice(product.oldPrice)}</s> · -${getDiscountPercent(product)}%` : ""}</div>
           <div class="badge-row">
             <span class="badge">ID ${product.id}</span>
@@ -1248,6 +1377,8 @@
 
       list.querySelectorAll("[data-delete-product]").forEach((button) => {
         button.addEventListener("click", async () => {
+          const product = state.catalog.products.find((item) => item.id === Number(button.dataset.deleteProduct));
+          if (!window.confirm(`Удалить товар «${product?.name || button.dataset.deleteProduct}»? Это нельзя отменить.`)) return;
           try {
             state.catalog = await api(`/api/admin/products/${button.dataset.deleteProduct}`, { method: "DELETE" });
             renderAll();
@@ -1260,6 +1391,38 @@
           }
         });
       });
+    }
+
+    // Unsaved text typed into order notes / assignee fields, so re-rendering
+    // the list (another order changed) does not wipe it.
+    function collectOrderDrafts(list) {
+      const drafts = new Map();
+      list.querySelectorAll("[data-order-note-input], [data-order-assignee-input]").forEach((field) => {
+        if (field.value === field.defaultValue) return;
+        const attribute = field.hasAttribute("data-order-note-input") ? "data-order-note-input" : "data-order-assignee-input";
+        drafts.set(`${attribute}="${field.getAttribute(attribute)}"`, field.value);
+      });
+      return drafts;
+    }
+
+    function restoreOrderDrafts(list, drafts) {
+      drafts.forEach((value, selector) => {
+        const field = list.querySelector(`[${selector}]`);
+        if (field) field.value = value;
+      });
+    }
+
+    // Puts one order returned by the server into the list without reloading
+    // everything (a full reload would reset the open forms).
+    function applyUpdatedOrder(order) {
+      if (!order || order.id === undefined || order.id === null) return false;
+      const index = state.orders.findIndex((item) => String(item.id) === String(order.id));
+      if (index === -1) return false;
+      state.orders[index] = order;
+      renderStats();
+      renderOrders();
+      renderCustomers();
+      return true;
     }
 
     function getOrderCreatedAtTimestamp(order = {}) {
@@ -1327,6 +1490,10 @@
         if (!searchValue) return true;
 
         const haystack = [
+          String(order.id || ""),
+          order.id ? `#${order.id}` : "",
+          order.customer?.comment,
+          ...(order.items || []).map((item) => `${item.name || ""} ${item.variant || ""}`),
           order.customer?.name,
           order.customer?.phone,
           order.customer?.username,
@@ -1355,6 +1522,7 @@
         return;
       }
 
+      const orderDrafts = collectOrderDrafts(list);
       list.innerHTML = visibleOrders.map((order) => {
         const username = String(order.customer?.username || "").replace(/^@/, "");
         const telegramLink = username ? `https://t.me/${encodeURIComponent(username)}` : "";
@@ -1382,9 +1550,10 @@
                 <div class="muted">${escapeHtml(order.customer?.phone || "")}</div>
                 ${username ? `<div class="muted">@${escapeHtml(username)}</div>` : ""}
               </div>
-              <span class="status ${escapeHtml(order.status)}">${escapeHtml(order.status)}</span>
+              <span class="status ${escapeHtml(order.status)}">${escapeHtml(ORDER_STATUS_LABELS[order.status] || order.status)}</span>
             </div>
             <div class="badge-row">
+              <span class="badge">#${escapeHtml(String(order.id))}</span>
               ${freshOrder ? '<span class="badge badge-fresh">\u041d\u043e\u0432\u044b\u0439</span>' : ""}
               <span class="badge">${escapeHtml(formatDateTime(order.createdAt))}</span>
               <span class="badge">${formatPrice(order.total)}</span>
@@ -1393,6 +1562,14 @@
             ${telegramStatusMarkup.badges ? `<div class="badge-row">${telegramStatusMarkup.badges}</div>` : ""}
             ${telegramStatusMarkup.details}
             <div class="muted">${escapeHtml(addressLabel)}</div>
+            ${(order.customer?.contactMethod || order.customer?.deliveryTime) ? `
+              <div class="muted">
+                ${order.customer?.contactMethod ? `Связь: ${escapeHtml(CONTACT_METHOD_LABELS[order.customer.contactMethod] || order.customer.contactMethod)}` : ""}
+                ${order.customer?.contactMethod && order.customer?.deliveryTime ? " · " : ""}
+                ${order.customer?.deliveryTime ? `Когда: ${escapeHtml(DELIVERY_TIME_LABELS[order.customer.deliveryTime] || order.customer.deliveryTime)}` : ""}
+              </div>
+            ` : ""}
+            ${order.customer?.comment ? `<div class="order-comment"><strong>Комментарий клиента:</strong> ${escapeHtml(order.customer.comment)}</div>` : ""}
             <div class="muted stack-top-gap">${(order.items || []).map((item) => `${escapeHtml(item.name)} x${item.qty}${item.variant ? ` (${escapeHtml(item.variant)})` : ""}`).join("<br />")}</div>
             <label class="stack-top-gap">
               Ответственный
@@ -1409,35 +1586,47 @@
               `).join("")}
             </div>
             ${noteUpdatedAt ? `<div class="muted">Обновлено: ${escapeHtml(noteUpdatedAt)}</div>` : ""}
-            <div class="product-actions">
-              ${telegramLink ? `<a class="btn btn-secondary btn-small" href="${telegramLink}" target="_blank" rel="noreferrer">Telegram</a>` : ""}
-              ${locationLink ? `<a class="btn btn-secondary btn-small" href="${locationLink}" target="_blank" rel="noreferrer">Карта</a>` : ""}
-              <button class="btn btn-primary btn-small" type="button" data-save-note="${order.id}">Сохранить CRM</button>
-              ${phoneLink ? `<a class="btn btn-secondary btn-small" href="${phoneLink}">Позвонить</a>` : ""}
-              <button class="btn btn-secondary btn-small" type="button" data-status="${order.id}:processing">В работу</button>
-              <button class="btn btn-secondary btn-small" type="button" data-status="${order.id}:done">Готово</button>
-              <button class="btn btn-danger btn-small" type="button" data-status="${order.id}:cancelled">Отменить</button>
+            <button class="btn btn-primary btn-small order-save-btn" type="button" data-save-note="${order.id}">Сохранить заметку</button>
+            ${(telegramLink || locationLink || phoneLink) ? `
+              <div class="order-contact-actions">
+                ${phoneLink ? `<a class="btn btn-secondary btn-small" href="${phoneLink}">📞 Позвонить</a>` : ""}
+                ${telegramLink ? `<a class="btn btn-secondary btn-small" href="${telegramLink}" target="_blank" rel="noreferrer">💬 Telegram</a>` : ""}
+                ${locationLink ? `<a class="btn btn-secondary btn-small" href="${locationLink}" target="_blank" rel="noreferrer">📍 Карта</a>` : ""}
+              </div>
+            ` : ""}
+            <div class="order-status-actions">
+              ${order.status !== "processing" ? `<button class="btn btn-secondary btn-small" type="button" data-status="${order.id}:processing">В работу</button>` : ""}
+              ${order.status !== "done" ? `<button class="btn btn-secondary btn-small" type="button" data-status="${order.id}:done">Готов</button>` : ""}
             </div>
+            ${order.status !== "cancelled" ? `<button class="btn btn-danger btn-small order-cancel-btn" type="button" data-status="${order.id}:cancelled">Отменить заказ</button>` : ""}
           </article>
         `;
       }).join("");
 
+      restoreOrderDrafts(list, orderDrafts);
+
       list.querySelectorAll("[data-status]").forEach((button) => {
         button.addEventListener("click", async () => {
           const [orderId, status] = button.dataset.status.split(":");
+          if (status === "cancelled" && !window.confirm(`Отменить заказ #${orderId}? Клиенту в Telegram сразу придёт сообщение об отмене.`)) return;
+          const orderButtons = Array.from(list.querySelectorAll(`[data-status^="${orderId}:"]`));
+          orderButtons.forEach((item) => { item.disabled = true; });
           try {
             const response = await api(`/api/admin/orders/${orderId}`, {
               method: "PATCH",
               body: JSON.stringify({ status })
             });
-            await loadAdminData();
-            showActionResult("orderActionMessage", "Статус обновлён");
+            if (!applyUpdatedOrder(response.order)) {
+              await loadAdminData();
+            }
+            showActionResult("orderActionMessage", `Заказ #${orderId}: ${ORDER_STATUS_LABELS[status] || status}`);
             const notificationMessage = getOrderNotificationMessage(response.notification);
             if (notificationMessage) {
               showToast(notificationMessage, "warning");
             }
           } catch (error) {
             showActionResult("orderActionMessage", error.message, true);
+            orderButtons.forEach((item) => { item.disabled = false; });
           }
         });
       });
@@ -1455,11 +1644,13 @@
           button.textContent = "Сохраняю...";
 
           try {
-            await api(`/api/admin/orders/${orderId}`, {
+            const response = await api(`/api/admin/orders/${orderId}`, {
               method: "PATCH",
               body: JSON.stringify({ managerNote, managerAssignee })
             });
-            await loadAdminData();
+            if (!applyUpdatedOrder(response.order)) {
+              await loadAdminData();
+            }
             showActionResult(
               "orderActionMessage",
               managerAssignee.trim() || managerNote.trim()
@@ -1801,6 +1992,7 @@
 
     async function saveProduct() {
       const payload = getProductPayload();
+      const previousIds = new Set((state.catalog.products || []).map((product) => product.id));
       try {
         state.catalog = state.editingId
           ? await api(`/api/admin/products/${state.editingId}`, { method: "PUT", body: JSON.stringify(payload) })
@@ -1809,7 +2001,8 @@
         renderAll();
         showActionResult("productMessage", state.editingId ? "Товар обновлён" : "Товар создан");
         if (!state.editingId) {
-          fillProductForm(state.catalog.products[0]);
+          const created = (state.catalog.products || []).find((product) => !previousIds.has(product.id));
+          fillProductForm(created || null);
         } else {
           syncProductDraftSnapshot();
         }
@@ -1837,6 +2030,7 @@
 
     async function saveBanner() {
       const payload = getBannerPayload();
+      const previousBannerIds = new Set((state.banners || []).map((banner) => banner.id));
       try {
         const response = state.editingBannerId
           ? await api(`/api/admin/banners/${state.editingBannerId}`, { method: "PUT", body: JSON.stringify(payload) })
@@ -1846,7 +2040,7 @@
         renderBanners();
         showActionResult("bannerMessage", state.editingBannerId ? "Баннер обновлён" : "Баннер создан");
         if (!state.editingBannerId) {
-          fillBannerForm(state.banners[0] || null);
+          fillBannerForm(state.banners.find((banner) => !previousBannerIds.has(banner.id)) || null);
         } else {
           syncBannerDraftSnapshot();
         }
@@ -1895,9 +2089,9 @@
       document.getElementById("loginView").classList.remove("hidden");
     }
 
-    document.getElementById("loginBtn").addEventListener("click", login);
-    document.getElementById("passwordInput").addEventListener("keydown", (event) => {
-      if (event.key === "Enter") login();
+    document.getElementById("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      login();
     });
     document.getElementById("refreshBtn").addEventListener("click", refreshAdminData);
     document.getElementById("logoutBtn").addEventListener("click", logout);
@@ -1970,6 +2164,9 @@
     if (state.token) {
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
-      loadAdminData().catch(() => logout());
+      loadAdminData().catch((error) => {
+        if (error.status === 401) return;
+        showToast(`Не удалось загрузить данные: ${error.message} Нажми «Обновить».`, "error");
+      });
     }
   

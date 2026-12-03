@@ -232,7 +232,7 @@ function ensureProfileNavigation() {
       // page opened inside Telegram has initData. Elsewhere (the demo link)
       // the in-page order button must stay.
       if (!tg || !tg.initData) return;
-      const overlayOpen = isProductSheetOpen() || isLightboxOpen();
+      const overlayOpen = isProductSheetOpen() || isLightboxOpen() || isLocationPickerOpen();
 
       try {
         if (tg.BackButton && getTelegramVersionSupport("6.1")) {
@@ -272,8 +272,15 @@ function ensureProfileNavigation() {
       } catch (error) {}
     }
 
+    function isLocationPickerOpen() {
+      const modal = document.getElementById("locationPickerModal");
+      return Boolean(modal && !modal.classList.contains("hidden"));
+    }
+
     function handleTelegramBack() {
-      if (isLightboxOpen()) {
+      if (isLocationPickerOpen()) {
+        closeLocationPicker();
+      } else if (isLightboxOpen()) {
         closeLightbox();
       } else if (isProductSheetOpen()) {
         closeProductSheet();

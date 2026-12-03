@@ -23,7 +23,9 @@
       const product = getCachedProduct(productId);
       if (!product) return;
       const cartKey = selectedVariant ? `${productId}::${selectedVariant}` : String(productId);
-      const existing = state.cart.find((item) => item.cartKey === cartKey);
+      // Old saved carts may have lines without cartKey: match them the same
+      // way the cart stepper does.
+      const existing = state.cart.find((item) => (item.cartKey || String(item.id)) === cartKey);
 
       if (existing) {
         if (existing.qty >= MAX_CART_ITEM_QTY) {
@@ -525,6 +527,7 @@
 
       modal.classList.remove("hidden");
       modal.setAttribute("aria-hidden", "false");
+      syncTelegramButtons();
 
       ensureLeafletAssets()
         .then(() => {
@@ -545,6 +548,7 @@
       if (!modal) return;
       modal.classList.add("hidden");
       modal.setAttribute("aria-hidden", "true");
+      syncTelegramButtons();
     }
 
     function applyLocationPickerSelection() {

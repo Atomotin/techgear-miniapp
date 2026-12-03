@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nafis — женская одежда в Ташкенте</title>
 <meta name="description" content="Пальто, костюмы, трикотаж и платья в размерах XS–XL. Заказ в Telegram или Instagram.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#151515">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,7 +45,26 @@
   @keyframes bump { 40% { transform: scale(1.12); } }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1fr 440px; gap: 56px; align-items: center; padding: 56px 0 40px; }
+  .herobg { background: var(--accent); position: relative; overflow: hidden; }
+  .herobg .hero h1 { color: var(--ink); }
+  .herobg .hero h1 span { color: #fff; }
+  .herobg .hero .lead { color: rgba(21,21,21,.78); }
+  .herobg .btn.main { background: var(--ink); }
+  .herobg .info { color: rgba(21,21,21,.75); }
+  .herobg .info span::before { background: #fff; }
+  .herobg .deck-hint { color: rgba(21,21,21,.7); }
+  .herobg .favs-link { color: var(--ink); }
+  .herobg .round.like { background: var(--ink); }
+  .deckwrap { position: relative; }
+  .deckwrap::before { content: ""; position: absolute; left: 50%; top: 42%; width: 520px; height: 520px; border-radius: 50%; background: #ff7b61; transform: translate(-50%, -50%); }
+  .deckwrap > * { position: relative; }
+  .ticker { background: var(--ink); color: #fff; overflow: hidden; white-space: nowrap; padding: 13px 0; font: 500 14px "Unbounded"; }
+  .ticker div { display: inline-block; animation: tick 28s linear infinite; }
+  .ticker span { margin: 0 18px; }
+  .ticker span::after { content: "✦"; color: var(--accent); margin-left: 36px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  .hero { display: grid; grid-template-columns: 1fr 440px; gap: 56px; align-items: center; padding: 56px 24px 48px; }
   .hero h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.02; font-weight: 700; }
   .hero h1 span { color: var(--accent); display: block; white-space: nowrap; }
   .hero .lead { font-size: 19px; color: var(--muted); margin: 22px 0 30px; max-width: 520px; }
@@ -122,7 +141,7 @@
   .empty { grid-column: 1 / -1; padding: 50px 0; text-align: center; color: var(--muted); }
 
   /* sizes */
-  .sizes { background: var(--soft); border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .sizes { background: var(--accent-soft); border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
   .sizes p { color: var(--muted); margin: 14px 0 24px; max-width: 460px; }
   .calc { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
   .calc label { font-size: 14px; font-weight: 600; display: grid; gap: 6px; }
@@ -139,7 +158,7 @@
 
   /* delivery */
   .deliv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .deliv div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .deliv div { border-top: 3px solid var(--accent); padding-top: 16px; }
   .deliv b { display: block; font-size: 18px; margin-bottom: 4px; }
   .deliv span { color: var(--muted); }
 
@@ -220,12 +239,16 @@
     .langs { margin-left: auto; }
   }
   @media (max-width: 720px) {
-    .wrap { padding: 0 16px; }
+    .wrap { padding: 0 max(20px, env(safe-area-inset-left)); }
+    .bar { padding: 0 20px; }
+    .hero { padding: 28px 20px 26px !important; }
+    .deckwrap::before { width: 340px; height: 340px; }
+    .ticker { font-size: 12px; padding: 11px 0; }
     .bar { gap: 12px; height: 58px; }
     .logo { font-size: 21px; }
     .bagbtn { padding: 8px 12px; }
     .bagbtn .t { display: none; }
-    .hero { grid-template-columns: 1fr; padding: 26px 0 10px; gap: 26px; }
+    .hero { grid-template-columns: 1fr; gap: 26px; }
     .hero h1 { font-size: 33px; }
     .hero .lead { font-size: 17px; margin: 14px 0 22px; }
     .btns .btn { flex: 1; padding: 0 14px; }
@@ -273,7 +296,7 @@
 </div></header>
 
 <main id="top">
-  <div class="wrap hero">
+  <div class="herobg"><div class="wrap hero">
     <div>
       <h1 data-i="h1" data-html>Зимняя коллекция <span>уже в наличии</span></h1>
       <p class="lead" data-i="lead">Тёплые пальто, свитеры и костюмы. Размеры от XS до XL.</p>
@@ -294,7 +317,8 @@
       <div class="deck-hint" data-i="deck_hint">Листайте образы: вправо — нравится, влево — дальше</div>
       <a class="favs-link" id="favs-link" href="#catalog" hidden></a>
     </div>
-  </div>
+  </div></div>
+  <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
   <section class="wrap" id="catalog" style="padding-top:20px">
     <div class="cats" id="cats"></div>
@@ -400,6 +424,7 @@ const T = {
  ru: {
   demo: "Демо-сайт для магазина одежды.", demo_link: "Хотите такой же?", nav_cat: "Каталог", nav_size: "Размеры", nav_deliv: "Доставка", nav_cont: "Контакты", bag: "Корзина",
   h1: "Зимняя коллекция <span>уже в наличии</span>", lead: "Тёплые пальто, свитеры и костюмы. Размеры от XS до XL.",
+  ticker: ["Зимняя коллекция", "Размеры XS–XL", "Доставка по Узбекистану", "Скидки до 20%", "Шоурум в Ташкенте"],
   btn_cat: "Смотреть каталог", i1: "Шоурум в Ташкенте", i2: "Каждый день 10:00–21:00", i3: "Доставка по Узбекистану",
   deck_hint: "Листайте образы: вправо — нравится, влево — дальше", deck_end: "Вы посмотрели все образы", deck_again: "Смотреть сначала", like: "Нравится", nope: "Дальше",
   favs: n => `Понравилось: ${n} — показать`,
@@ -417,6 +442,7 @@ const T = {
  uz: {
   demo: "Kiyim do‘koni uchun demo-sayt.", demo_link: "Sizga ham kerakmi?", nav_cat: "Katalog", nav_size: "O‘lchamlar", nav_deliv: "Yetkazib berish", nav_cont: "Aloqa", bag: "Savat",
   h1: "Qishki kolleksiya <span>sotuvda</span>", lead: "Issiq palto, sviter va kostyumlar. O‘lchamlar XS dan XL gacha.",
+  ticker: ["Qishki kolleksiya", "O‘lchamlar XS–XL", "O‘zbekiston bo‘ylab yetkazib berish", "20% gacha chegirmalar", "Toshkentda shourum"],
   btn_cat: "Katalogni ko‘rish", i1: "Toshkentda shourum", i2: "Har kuni 10:00–21:00", i3: "O‘zbekiston bo‘ylab yetkazib berish",
   deck_hint: "Obrazlarni suring: o‘ngga — yoqdi, chapga — keyingisi", deck_end: "Barcha obrazlarni ko‘rib chiqdingiz", deck_again: "Boshidan ko‘rish", like: "Yoqdi", nope: "Keyingi",
   favs: n => `Yoqqanlar: ${n} — ko‘rsatish`,
@@ -434,6 +460,7 @@ const T = {
  en: {
   demo: "Demo website for a clothing store.", demo_link: "Want one like this?", nav_cat: "Catalog", nav_size: "Sizes", nav_deliv: "Delivery", nav_cont: "Contacts", bag: "Bag",
   h1: "The winter collection <span>is in</span>", lead: "Warm coats, sweaters and suits. Sizes XS to XL.",
+  ticker: ["Winter collection", "Sizes XS–XL", "Delivery across Uzbekistan", "Up to 20% off", "Showroom in Tashkent"],
   btn_cat: "Browse the catalog", i1: "Showroom in Tashkent", i2: "Daily 10:00–21:00", i3: "Delivery across Uzbekistan",
   deck_hint: "Swipe the looks: right to like, left to skip", deck_end: "You’ve seen all the looks", deck_again: "Start over", like: "Like", nope: "Skip",
   favs: n => `Liked: ${n} — show`,
@@ -472,6 +499,8 @@ function applyLang() {
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   document.querySelectorAll(".tg-link").forEach(a => a.href = "https://t.me/" + SHOP.telegram);
   document.querySelectorAll(".ig-link").forEach(a => a.href = "https://instagram.com/" + SHOP.instagram);
+  const tk = t.ticker.map(x => `<span>${x}</span>`).join("");
+  $("ticker").innerHTML = tk + tk + tk + tk;
   $("deliv").innerHTML = t.deliv.map(d => `<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join("");
   renderTable(); renderCats(); renderTools(); renderGrid(); renderDeck(true); renderBag(); updateFavLink();
   if (cur !== null) fillSheet();

@@ -528,10 +528,41 @@ function openDrawer(i) {
   if (sz && ITEMS[i].cat === "ring" && ringSize) { const k = sz.opts.indexOf(ringSize.replace(",", ".")); if (k >= 0) size = k; }
   fillDrawer(); $("drawer").scrollTop = 0;
   ["drawer", "veil", "x"].forEach(id => $(id).classList.add("on")); document.body.style.overflow = "hidden";
+  // the phone's Back button / back gesture closes the card instead of leaving the site
+  if (!(history.state && history.state.card)) history.pushState({ card: 1 }, "");
 }
-function closeDrawer() { ["drawer", "veil", "x"].forEach(id => $(id).classList.remove("on")); document.body.style.overflow = ""; cur = null; }
+function hideDrawer() { ["drawer", "veil", "x"].forEach(id => $(id).classList.remove("on")); document.body.style.overflow = ""; cur = null; }
+function closeDrawer() { if (cur === null) return; hideDrawer(); if (history.state && history.state.card) history.back(); }
+addEventListener("popstate", () => { if (cur !== null) hideDrawer(); });
 $("veil").addEventListener("click", closeDrawer); $("x").addEventListener("click", closeDrawer);
 addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+// swipe the open card left or right to go back
+(() => {
+  const d = $("drawer"), veil = $("veil");
+  let sx = 0, sy = 0, dx = 0, horiz = null;
+  d.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; horiz = null; }, { passive: true });
+  d.addEventListener("touchmove", e => {
+    const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if (horiz === null && (Math.abs(mx) > 10 || Math.abs(my) > 10)) { horiz = Math.abs(mx) > Math.abs(my) * 1.2; if (horiz) d.style.transition = veil.style.transition = "none"; }
+    if (!horiz) return;
+    e.preventDefault();
+    dx = mx;
+    d.style.transform = `translateX(${dx}px)`;
+    veil.style.opacity = Math.max(0, 1 - Math.abs(dx) / d.offsetWidth);
+  }, { passive: false });
+  d.addEventListener("touchend", () => {
+    if (!horiz) return;
+    d.style.transition = veil.style.transition = "";
+    veil.style.opacity = "";
+    if (Math.abs(dx) > Math.min(110, d.offsetWidth * .25)) {
+      d.style.transform = `translateX(${dx > 0 ? 100 : -100}%)`;
+      closeDrawer();
+      setTimeout(() => { d.style.transition = "none"; d.style.transform = ""; d.offsetWidth; d.style.transition = ""; }, 460);
+    } else d.style.transform = "";
+    horiz = null;
+  });
+})();
 const itemPrice = () => { const it = ITEMS[cur], sz = SIZES[it.cat]; return round(it.price * (sz ? sz.mul[size] : 1)); };
 const total = () => itemPrice() + ADDONS.filter(a => picked.has(a.k)).reduce((s, a) => s + a.price, 0);
 function fillDrawer() {

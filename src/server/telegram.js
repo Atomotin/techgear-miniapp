@@ -514,9 +514,11 @@ function createTelegramService({
       webhookData.secret_token = telegramWebhookSecret;
     }
 
-    try {
-      await telegramApi("setWebhook", webhookData);
-      await telegramApi("setChatMenuButton", {
+    // Each step runs on its own: a rate-limited setMyDescription must not
+    // leave the webhook or the menu button pointing at an old host.
+    const steps = [
+      ["setWebhook", webhookData],
+      ["setChatMenuButton", {
         menu_button: {
           type: "web_app",
           text: "🛍 Магазин",
@@ -524,17 +526,38 @@ function createTelegramService({
             url: `${publicBaseUrl}/`
           }
         }
-      });
-      await telegramApi("setMyCommands", {
+      }],
+      ["setMyCommands", {
         commands: [
           { command: "start", description: "Открыть приветствие и магазин" }
         ]
-      });
-      await telegramApi("setMyDescription", {
+      }],
+      ["setMyDescription", {
         description: "TechGear Store: магазин аксессуаров, товаров для сетапа и Mini App заказов."
-      });
-    } catch (error) {
-      console.error("Failed to configure Telegram bot:", error);
+      }]
+    ];
+
+    for (const [method, payload] of steps) {
+      try {
+        await callTelegramWithRetry(method, payload);
+      } catch (error) {
+        console.error(`Failed to configure Telegram bot (${method}):`, error?.message || error);
+      }
+    }
+  }
+
+  // Telegram answers "Too Many Requests: retry after N" when several setup
+  // calls (or several serverless cold starts) arrive at once.
+  async function callTelegramWithRetry(method, payload, attempts = 3) {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await telegramApi(method, payload);
+      } catch (error) {
+        const match = /retry after (\d+)/i.exec(error?.message || "");
+        if (!match || attempt >= attempts) throw error;
+        const waitMs = Math.min(Number(match[1]) || 1, 10) * 1000 + 250;
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
     }
   }
 

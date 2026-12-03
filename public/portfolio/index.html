@@ -168,12 +168,23 @@
     .sec-head { margin-bottom: 24px; }
     .feature { gap: 28px; }
     .facts { margin: 22px 0 26px; }
-    .svc div { padding: 22px 20px 24px; }
     .steps { gap: 28px; }
-    .pgrid { grid-template-columns: 1fr; gap: 30px; }
+    .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+    .pcard .vid { border-radius: 10px; }
+    .pcard .row { margin-top: 9px; }
+    .pcard h4 { font-size: 16px; overflow-wrap: anywhere; }
+    .pcard .t { display: none; }
+    .pcard .badge { display: block; width: max-content; margin: 5px 0 0; font-size: 9px; }
+    .pcard .open { font-size: 13px; margin-top: 4px; }
     .pbox .in { padding: 20px; }
     .pbox h3 { font-size: 26px; }
-    .svc, .steps { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc div { padding: 18px 14px 20px; }
+    .svc h5 { font-size: 17px; margin: 8px 0 2px; }
+    .svc p { font-size: 13px; }
+    .steps { grid-template-columns: 1fr; gap: 18px; }
+    .steps div { padding-top: 12px; }
+    .steps h5 { font-size: 19px; margin: 6px 0 2px; }
     .facts { grid-template-columns: 1fr 1fr 1fr; }
     .contact { padding: 40px 24px; }
     section.wrap { padding: 56px 20px; }

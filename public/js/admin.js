@@ -1648,6 +1648,10 @@
               method: "PATCH",
               body: JSON.stringify({ managerNote, managerAssignee })
             });
+            // Saved: these fields are no longer drafts, so the re-render shows
+            // the text as the server stored it (trimmed, cleaned).
+            if (noteInput) noteInput.defaultValue = noteInput.value;
+            if (assigneeInput) assigneeInput.defaultValue = assigneeInput.value;
             if (!applyUpdatedOrder(response.order)) {
               await loadAdminData();
             }

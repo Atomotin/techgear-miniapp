@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asror-dev.vercel.app/">
 <meta property="og:title" content="Асрор Бекпулатов — сайты и магазины, которые принимают заказы">
-<meta property="og:description" content="Магазины в Telegram и сайты для бизнеса. Заказы приходят вам сразу — с телефоном и адресом. Демо на ваших товарах бесплатно.">
+<meta property="og:description" content="Магазины в Telegram и сайты для бизнеса. Заказы приходят вам сразу — с телефоном и адресом. Первая неделя бесплатно.">
 <meta property="og:image" content="https://asror-dev.vercel.app/media/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -249,7 +249,7 @@
   <div class="wrap hero">
     <div>
       <div class="mono" data-i="kicker">Веб-разработчик</div>
-      <h1 data-i="h1" data-html>Сайты и магазины, которые <em>принимают заказы</em> за вас</h1>
+      <h1 data-i="h1" data-html>Сайты и магазины, которые принимают заказы за вас</h1>
       <p class="lead" data-i="lead">Делаю сайты и магазины внутри Telegram. Клиент сам выбирает и оформляет заказ, а вам приходит готовая заявка — с телефоном и адресом.</p>
     </div>
     <div class="hero-side">
@@ -264,9 +264,23 @@
   </div>
   <div class="marquee"><div id="mq"></div></div>
 
+  <section class="wrap" id="free">
+    <div class="offer reveal">
+      <div>
+        <span class="tagf" data-i="of_tag">Неделя бесплатно</span>
+        <h2 data-i="of_h">Сайт для вашего магазина — неделю бесплатно</h2>
+        <p data-i="of_p">Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.</p>
+      </div>
+      <div>
+        <ol id="of-steps"></ol>
+        <a class="go" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="of_go">Хочу сайт на неделю</span>&nbsp;→</a>
+      </div>
+    </div>
+  </section>
+
   <!-- featured -->
   <section class="wrap" id="work">
-    <div class="sec-head"><h2 data-i="feat_h">Главный проект</h2><span class="mono">01 / TechGear.uz</span></div>
+    <div class="sec-head"><h2 data-i="feat_h">Главный проект</h2></div>
     <div class="feature reveal">
       <div class="phone"><video id="demo" src="media/demo-ru.mp4" poster="media/techgear-m.jpg" muted loop playsinline autoplay></video>
         <button class="sound" id="snd" data-i="sound">🔊 со звуком</button></div>
@@ -288,28 +302,10 @@
     <div class="pgrid" id="pgrid"></div>
   </section>
 
-  <section class="wrap" id="free" style="padding-top:0">
-    <div class="offer reveal">
-      <div>
-        <span class="tagf" data-i="of_tag">Неделя бесплатно</span>
-        <h2 data-i="of_h">Сайт для вашего магазина — неделю бесплатно</h2>
-        <p data-i="of_p">Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.</p>
-      </div>
-      <div>
-        <ol id="of-steps"></ol>
-        <a class="go" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="of_go">Хочу сайт на неделю</span>&nbsp;→</a>
-      </div>
-    </div>
-  </section>
 
   <section class="wrap" id="services">
     <div class="sec-head"><h2 data-i="svc_h">Что я делаю</h2></div>
     <div class="svc" id="svc"></div>
-  </section>
-
-  <section class="wrap" style="padding-top:0">
-    <div class="sec-head"><h2 data-i="how_h">Как работаем</h2></div>
-    <div class="steps" id="steps"></div>
   </section>
 
   <section class="wrap" id="price" style="padding-top:0">
@@ -333,7 +329,7 @@
 
   <section class="wrap" id="contact">
     <div class="contact reveal">
-      <h2 data-i="c_h" data-html>Покажу демо на ваших товарах — <em>бесплатно</em></h2>
+      <h2 data-i="c_h" data-html>Напишите мне — обсудим ваш сайт</h2>
       <div class="clinks">
         <a href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram <span>@atomotin ↗</span></a>
         <a href="tel:+998946411010"><span data-i="phone" style="font:inherit;color:inherit">Телефон</span> <span>+998 94 641 10 10</span></a>
@@ -359,101 +355,101 @@
 const T = {
  ru: {
   nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Веб-разработчик",
-  h1:"Сайты и магазины, которые <em>принимают заказы</em> за вас",
-  lead:"Клиент сам оформляет заказ — вам приходит готовая заявка в Telegram.",
+  h1:"Сайты и магазины, которые принимают заказы за вас",
+  lead:"Клиент сам выбирает и заказывает, а вам приходит заявка в Telegram.",
   status:"Беру новые проекты", listen:"Послушать обо мне · 24 сек", write:"Написать в Telegram",
   feat_h:"Главный проект", sound:"🔊 со звуком", tg_h:"TechGear.uz — мой магазин внутри Telegram",
-  tg_p:"Мой магазин аксессуаров прямо в Telegram: каталог, корзина, заказ за минуту. Заказы приходят мне сразу, все статусы — в админке.",
+  tg_p:"Мой магазин аксессуаров прямо в Telegram. Клиент выбирает товар и заказывает за минуту, заказ сразу приходит мне.",
   f1:"в Telegram", f2:"заказов в админке", f3:"интерфейс", try:"Открыть демо магазина",
-  work_h:"Другие работы", more_hint:"Нажмите — подробнее", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
-  c_h:"Покажу демо на ваших товарах — <em>бесплатно</em>", phone:"Телефон", made:"Сделано вручную",
+  work_h:"Другие работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
+  c_h:"Напишите мне — обсудим ваш сайт", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
-  of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.", of_go:"Хочу сайт на неделю",
+  of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
   of_steps:["Делаю сайт на ваших фото и ценах","Ставите ссылку в шапку Instagram — неделю сайт работает бесплатно","Понравится — договоримся о цене. Нет — просто уберёте ссылку"],
   mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём. Заявки приходят в Telegram, тексты клиника меняет сама." },
-   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Концепт для цветочного магазина: живая 3D-роза, каталог с ценами, допродажи и заказ в Telegram или Instagram Direct." },
-   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Концепт ювелирного магазина: 3D-кольцо с выбором камня, каталог с артикулами и весом, подбор размера кольца и заказ в Telegram." },
-   { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Барбершоп в Telegram: клиент выбирает мастера и время, владельцу приходит запись, клиенту — напоминание." },
-   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня, практика по темам и разбор каждого ответа." },
-   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов на чистом Node.js: аккаунты, загрузка и скачивание, у каждого только свои файлы." },
-   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Голосовой помощник для ноутбука: открывает программы, включает музыку, говорит погоду." }],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Сайт цветочного магазина: 3D-роза, букеты с ценами, заказ в Telegram или Direct." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Сайт магазина серебра: 3D-кольцо, каталог, подбор размера, заказ в Telegram." },
+   { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Бот для барбершопа: клиент выбирает мастера и время, потом получает напоминание." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня и разбор каждого ответа." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов: аккаунты, загрузка и скачивание." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Голосовой помощник для ноутбука: открывает программы, включает музыку." }],
   svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["AI-функции","чат-помощник, голос"]],
   steps:[["Созвон","15 минут о вашем бизнесе"],["Бесплатное демо","на ваших товарах"],["Запуск","подключаю и обучаю"]],
   calc_h:"Сколько стоит сайт", calc_hint:"3 клика — и цена", q1:"Что нужно?", q2:"Языки", q3:"Дополнительно",
-  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену назову после короткого звонка. Первая неделя — бесплатно.",
+  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену скажу после короткого разговора.",
   days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
   types:{ tg:["Магазин в Telegram","каталог, корзина, админка"], bot:["Telegram-бот","заявки и ответы"], landing:["Лендинг","одна продающая страница"], site:["Сайт для бизнеса","до 5 страниц"], shop:["Интернет-магазин","каталог, корзина, оплата"] },
   langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
   adds:{ admin:["Админка и CRM","статусы, ответственные"], pay:["Онлайн-оплата","Click, Payme"], ai:["AI-помощник","отвечает клиентам"] },
-  incl:["Заявки сразу в Telegram","Бесплатное демо до оплаты"],
+  incl:["Заявки сразу в Telegram","Первая неделя бесплатно"],
   msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно"
  },
  en: {
   nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Web developer",
-  h1:"Websites and stores that <em>take orders</em> for you",
-  lead:"Customers order on their own — you get a ready request in Telegram.",
+  h1:"Websites and stores that take orders for you",
+  lead:"Customers choose and order on their own, and the order comes to you in Telegram.",
   status:"Available for new projects", listen:"Listen about me · 22 sec", write:"Message on Telegram",
   feat_h:"Featured project", sound:"🔊 sound on", tg_h:"TechGear.uz — my own store inside Telegram",
-  tg_p:"My accessories store right inside Telegram: catalog, cart, checkout in a minute. Orders reach me instantly; every status lives in the admin.",
+  tg_p:"My accessories store right inside Telegram. Customers pick a product and order in a minute; the order reaches me instantly.",
   f1:"inside Telegram", f2:"orders in admin", f3:"interface", try:"Open the store demo",
-  work_h:"More work", more_hint:"Click for details", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
-  c_h:"I'll build a demo with your products — <em>for free</em>", phone:"Phone", made:"Handmade",
+  work_h:"More work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
+  c_h:"Message me — let’s talk about your website", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
-  of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works with your customers first, then decide.", of_go:"I want a free week",
+  of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works, then decide.", of_go:"I want a free week",
   of_steps:["I build the site with your photos and prices","You put the link in your Instagram bio — it runs free for a week","Like it — we agree on a price. If not, just remove the link"],
   mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments. Requests go to Telegram; the clinic edits content itself." },
-   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop concept: a live 3D rose, a catalog with prices, add-ons and ordering via Telegram or Instagram Direct." },
-   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Jewelry store concept: a 3D ring with a stone picker, a catalog with item codes and weights, a ring size finder and ordering via Telegram." },
-   { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"A barbershop in Telegram: customers pick the barber and time, the owner gets the booking, the customer gets a reminder." },
-   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test, topic practice and feedback on every answer." },
-   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud on pure Node.js: accounts, upload and download, everyone sees only their own files." },
-   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Voice assistant for a laptop: opens apps, plays music, tells the weather." }],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop website: a 3D rose, bouquets with prices, ordering via Telegram or Direct." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Silver jewelry store: a 3D ring, a catalog, a ring size finder, ordering via Telegram." },
+   { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop bot: customers pick a barber and time, then get a reminder." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test and feedback on every answer." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud: accounts, upload and download." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Voice assistant for a laptop: opens apps, plays music." }],
   svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["AI features","chat assistant, voice"]],
   steps:[["Quick call","15 minutes about your business"],["Free demo","with your products"],["Launch","I connect it and show you how"]],
   calc_h:"What a website costs", calc_hint:"3 clicks to a price", q1:"What do you need?", q2:"Languages", q3:"Extras",
-  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I'll confirm the exact price after a short call. The first week is free.",
+  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I’ll give you the exact price after a short chat.",
   days:n => `≈ ${n} days`,
   types:{ tg:["Telegram store","catalog, cart, admin"], bot:["Telegram bot","leads and answers"], landing:["Landing page","one page that sells"], site:["Business website","up to 5 pages"], shop:["Online store","catalog, cart, payments"] },
   langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
   adds:{ admin:["Admin & CRM","statuses, owners"], pay:["Online payments","Stripe, Click, Payme"], ai:["AI assistant","answers customers"] },
-  incl:["Orders straight to Telegram","Free demo before you pay"],
+  incl:["Orders straight to Telegram","First week free"],
   msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate"
  },
  uz: {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Veb-dasturchi",
-  h1:"Siz uchun <em>buyurtma qabul qiladigan</em> sayt va do‘konlar",
-  lead:"Mijoz o‘zi buyurtma beradi — sizga Telegramda tayyor ariza keladi.",
+  h1:"Siz uchun buyurtma qabul qiladigan sayt va do‘konlar",
+  lead:"Mijoz o‘zi tanlab buyurtma beradi, sizga esa Telegramda ariza keladi.",
   status:"Yangi loyihalarni olaman", listen:"Men haqimda tinglang · 27 soniya", write:"Telegramda yozish",
   feat_h:"Asosiy loyiha", sound:"🔊 ovoz bilan", tg_h:"TechGear.uz — Telegram ichidagi do‘konim",
-  tg_p:"Telegram ichidagi aksessuarlar do‘konim: katalog, savat, bir daqiqada buyurtma. Buyurtmalar menga darhol keladi, holatlar — admin panelda.",
+  tg_p:"Telegram ichidagi aksessuarlar do‘konim. Mijoz mahsulotni tanlab, bir daqiqada buyurtma beradi, buyurtma darhol menga keladi.",
   f1:"Telegramda", f2:"admin panelda buyurtmalar", f3:"interfeys", try:"Do‘kon demosini ochish",
-  work_h:"Boshqa ishlar", more_hint:"Batafsil uchun bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
-  c_h:"Mahsulotlaringiz bilan demo qilib beraman — <em>bepul</em>", phone:"Telefon", made:"Qo‘lda yasalgan",
+  work_h:"Boshqa ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
+  c_h:"Menga yozing — saytingizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
-  of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Avval mijozlaringiz bilan qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
+  of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
   of_steps:["Saytni sizning rasm va narxlaringiz bilan qilaman","Havolani Instagram profilingizga qo‘yasiz — sayt bir hafta bepul ishlaydi","Yoqsa — narxini kelishamiz. Yoqmasa — havolani olib tashlaysiz"],
   mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
-   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish. Arizalar Telegramga keladi, matnlarni klinika o‘zi o‘zgartiradi." },
-   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni konsepti: jonli 3D atirgul, narxli katalog, qo‘shimchalar va Telegram yoki Instagram Direct orqali buyurtma." },
-   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Zargarlik do‘koni konsepti: tosh rangini tanlash mumkin bo‘lgan 3D uzuk, artikul va vaznli katalog, uzuk o‘lchamini aniqlash va Telegram orqali buyurtma." },
-   { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Telegramdagi barbershop: mijoz ustani va vaqtni tanlaydi, egasiga yozuv keladi, mijozga — eslatma." },
-   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi, mavzular bo‘yicha mashq va har bir javob tahlili." },
-   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Toza Node.js’da fayllar buluti: akkauntlar, yuklash va yuklab olish, har kim faqat o‘z fayllarini ko‘radi." },
-   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi, ob-havoni aytadi." }],
+   { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish." },
+   { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni sayti: 3D atirgul, narxli guldastalar, Telegram yoki Direct orqali buyurtma." },
+   { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Kumush zargarlik do‘koni: 3D uzuk, katalog, uzuk o‘lchamini aniqlash, Telegram orqali buyurtma." },
+   { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop boti: mijoz ustani va vaqtni tanlaydi, keyin eslatma oladi." },
+   { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi va har bir javob tahlili." },
+   { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Fayllar buluti: akkauntlar, yuklash va yuklab olish." },
+   { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi." }],
   svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["AI funksiyalar","chat-yordamchi, ovoz"]],
   steps:[["Qo‘ng‘iroq","biznesingiz haqida 15 daqiqa"],["Bepul demo","mahsulotlaringiz bilan"],["Ishga tushirish","ulayman va o‘rgataman"]],
   calc_h:"Sayt qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q1:"Nima kerak?", q2:"Tillar", q3:"Qo‘shimcha",
-  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa qo‘ng‘iroqdan keyin aytaman. Birinchi hafta — bepul.",
+  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa suhbatdan keyin aytaman.",
   days:n => `≈ ${n} kun`,
   types:{ tg:["Telegram do‘kon","katalog, savat, admin"], bot:["Telegram-bot","arizalar va javoblar"], landing:["Lending","bitta sotuvchi sahifa"], site:["Biznes uchun sayt","5 sahifagacha"], shop:["Internet-do‘kon","katalog, savat, to‘lov"] },
   langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
   adds:{ admin:["Admin panel va CRM","holatlar, mas’ullar"], pay:["Onlayn to‘lov","Click, Payme"], ai:["AI-yordamchi","mijozlarga javob beradi"] },
-  incl:["Arizalar darhol Telegramga","To‘lovdan oldin bepul demo"],
+  incl:["Arizalar darhol Telegramga","Birinchi hafta bepul"],
   msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan"
  }
 };
@@ -475,7 +471,6 @@ function render() {
     </div>`).join("");
   document.querySelectorAll(".pcard.reveal").forEach(el => io.observe(el));
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
-  document.getElementById("steps").innerHTML = t.steps.map(s => `<div><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
   const v = document.getElementById("demo"); const cur = v.getAttribute("src"); const want = `media/demo-${lang}.mp4`;
   if (cur !== want) { v.src = want; v.play().catch(() => {}); }

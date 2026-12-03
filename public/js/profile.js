@@ -1,5 +1,14 @@
 // Profile, navigation state, event bindings, and app bootstrap
 
+// Bottom nav shows counts as a small badge on the icon, so labels stay one line.
+function setNavCount(buttonId, count) {
+      const badge = document.querySelector(`#${buttonId} .nav-badge`);
+      if (!badge) return;
+      const value = Number(count) || 0;
+      badge.textContent = value > 99 ? "99+" : String(value);
+      badge.hidden = value <= 0;
+    }
+
 function ensureProfileNavigation() {
       const nav = document.querySelector(".bottom-nav-inner");
       if (!nav) return;
@@ -8,8 +17,10 @@ function ensureProfileNavigation() {
       const favoritesLabel = nav.querySelector("#favoritesBtn .nav-label");
       const cartLabel = nav.querySelector("#cartBtn .nav-label");
       if (shopLabel) shopLabel.textContent = "Магазин";
-      if (favoritesLabel) favoritesLabel.textContent = `Избранное (${state.favorites.length})`;
-      if (cartLabel) cartLabel.textContent = `Корзина (${state.cart.reduce((sum, item) => sum + item.qty, 0)})`;
+      if (favoritesLabel) favoritesLabel.textContent = "Избранное";
+      if (cartLabel) cartLabel.textContent = "Корзина";
+      setNavCount("favoritesBtn", state.favorites.length);
+      setNavCount("cartBtn", state.cart.reduce((sum, item) => sum + item.qty, 0));
 
       const contactLink = nav.querySelector(".contact-btn");
       if (contactLink) contactLink.style.display = "none";
@@ -203,18 +214,12 @@ function ensureProfileNavigation() {
 
     function updateCartButton() {
       const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      const cartBtnLabel = document.querySelector("#cartBtn .nav-label");
-      if (cartBtnLabel) {
-        cartBtnLabel.textContent = `Корзина (${totalItems})`;
-      }
+      setNavCount("cartBtn", totalItems);
       renderProfile();
     }
 
     function updateFavoritesButton() {
-      const favoriteBtnLabel = document.querySelector("#favoritesBtn .nav-label");
-      if (favoriteBtnLabel) {
-        favoriteBtnLabel.textContent = `Избранное (${state.favorites.length})`;
-      }
+      setNavCount("favoritesBtn", state.favorites.length);
       renderProfile();
     }
 
@@ -264,8 +269,17 @@ function ensureProfileNavigation() {
       queueCatalogSearchRefresh();
     });
 
+    document.getElementById("filterToggle")?.addEventListener("click", function () {
+      const toolbar = document.querySelector("#shopView .toolbar");
+      if (!toolbar) return;
+      const open = !toolbar.classList.contains("filters-open");
+      toolbar.classList.toggle("filters-open", open);
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
     document.getElementById("availabilityFilter").addEventListener("change", function (e) {
       state.availability = e.target.value;
+      updateFilterToggleState();
       resetProductPage();
       if (catalogUsesServerFeed) {
         void refreshCatalogFeed();
@@ -276,6 +290,7 @@ function ensureProfileNavigation() {
 
     document.getElementById("sortSelect").addEventListener("change", function (e) {
       state.sort = e.target.value;
+      updateFilterToggleState();
       resetProductPage();
       if (catalogUsesServerFeed) {
         void refreshCatalogFeed();

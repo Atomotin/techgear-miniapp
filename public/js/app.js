@@ -42,6 +42,27 @@ const tg = window.Telegram?.WebApp || null;
     `);
     window.__TG_IMAGE_FALLBACK__ = IMAGE_FALLBACK_SRC;
 
+    // Photos in images.img have light WebP copies in images.img/opt, made by
+    // scripts/optimize-images.js (a.png -> opt/a.png.webp). Images load the
+    // copy first, then the original file, then the placeholder.
+    function getOptimizedImageSrc(src) {
+      const value = String(src || "");
+      const match = /^\/?images\.img\/([^/?#]+\.(?:png|jpe?g))$/i.exec(value);
+      return match ? `images.img/opt/${match[1]}.webp` : value;
+    }
+
+    window.__tgImageError = function handleImageError(img) {
+      const original = img.dataset.originalSrc;
+      if (original && !img.dataset.originalTried && img.getAttribute("src") !== original) {
+        img.dataset.originalTried = "1";
+        img.src = original;
+        return;
+      }
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.src = window.__TG_IMAGE_FALLBACK__;
+    };
+
     const DEFAULT_APP_SETTINGS = Object.freeze({
       music: {
         enabled: false,
@@ -383,6 +404,8 @@ const tg = window.Telegram?.WebApp || null;
     let toastIdCounter = 0;
     let lightboxState = {
       images: [],
+      originals: [],
+      caption: null,
       index: 0,
       touchStartX: 0,
     };
@@ -1427,6 +1450,17 @@ const tg = window.Telegram?.WebApp || null;
       if (sortSelect) {
         sortSelect.value = state.sort;
         sortSelect.disabled = catalogLoading;
+      }
+
+      updateFilterToggleState();
+    }
+
+    // On phones the selects are hidden behind the filter button; a dot on
+    // the button shows that a filter or sorting is active.
+    function updateFilterToggleState() {
+      const filterToggle = document.getElementById("filterToggle");
+      if (filterToggle) {
+        filterToggle.classList.toggle("has-active", state.availability !== "all" || state.sort !== "manual");
       }
     }
 

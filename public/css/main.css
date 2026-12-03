@@ -3009,3 +3009,252 @@
         margin-right: auto;
       }
     }
+
+    /* ---- Compact storefront ----------------------------------------------
+       Search and filter button share one row, stock label and favorite sit
+       on the product photo, nav counts are badges. On phones the filters
+       hide behind the button. */
+    .search-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .search-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .filter-toggle {
+      display: none;
+      position: relative;
+      flex: 0 0 auto;
+      width: 50px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: rgba(157, 78, 221, 0.08);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-toggle[aria-expanded="true"] {
+      border-color: rgba(198, 255, 51, 0.45);
+      color: var(--lime);
+    }
+
+    .filter-toggle.has-active::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px rgba(198, 255, 51, 0.6);
+    }
+
+    .media-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .media-overlay > * {
+      pointer-events: auto;
+    }
+
+    .media-overlay .stock {
+      max-width: calc(100% - 44px);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      line-height: 1.2;
+      background: rgba(10, 8, 16, 0.74);
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-overlay .favorite-btn {
+      width: 34px;
+      height: 34px;
+      margin-left: auto;
+      border-radius: 50%;
+      border-width: 1px;
+      font-size: 16px;
+      background: rgba(10, 8, 16, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    .media-overlay .favorite-btn.active {
+      background: linear-gradient(135deg, var(--lime), var(--lime-soft));
+    }
+
+    .card-title.is-clickable {
+      cursor: pointer;
+    }
+
+    .nav-icon {
+      position: relative;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -6px;
+      left: calc(100% - 4px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #151515;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 17px;
+      text-align: center;
+    }
+
+    .nav-badge[hidden] {
+      display: none;
+    }
+
+    .lightbox-media {
+      position: relative;
+    }
+
+    /* The close button comes before .lightbox-media in the markup. */
+    .lightbox-close {
+      z-index: 5;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(12, 12, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      max-height: 22vh;
+      overflow-y: auto;
+    }
+
+    .lightbox-caption[hidden] {
+      display: none;
+    }
+
+    .lightbox-caption strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .lightbox-caption p {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 759px) {
+      .filter-toggle {
+        display: inline-flex;
+      }
+
+      /* Only the category chips stay visible; the selects open from the
+         filter button next to the search field. */
+      #shopView .toolbar {
+        padding: 0;
+        gap: 10px;
+        margin-bottom: 12px;
+        border: none;
+        background: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      #shopView .toolbar::before {
+        display: none;
+      }
+
+      #shopView .toolbar-row {
+        display: none;
+      }
+
+      #shopView .toolbar.filters-open .toolbar-row {
+        display: grid;
+      }
+
+      .top-search {
+        margin-bottom: 10px;
+      }
+
+      .promo-shell {
+        margin-bottom: 12px;
+        border-radius: 20px;
+      }
+
+      .promo-slide {
+        min-height: 0;
+        aspect-ratio: 2.3 / 1;
+      }
+
+      .product-list {
+        gap: 10px;
+      }
+
+      .card-content {
+        gap: 6px;
+        padding: 10px;
+      }
+
+      .card h3 {
+        font-size: 14px;
+        margin-bottom: 0;
+        min-height: 0;
+      }
+
+      .meta-row {
+        padding-top: 2px;
+        gap: 6px;
+      }
+
+      .card-actions-row .btn-primary {
+        min-height: 38px;
+        padding: 8px 10px;
+      }
+
+      .bottom-nav button,
+      .bottom-nav a {
+        min-height: 52px;
+        padding: 7px 4px;
+      }
+
+      .nav-label {
+        white-space: nowrap;
+      }
+
+      /* Music: a small round button instead of a labelled pill. */
+      .music-fab {
+        width: 42px;
+        height: 42px;
+        min-height: 0;
+        padding: 0;
+        justify-content: center;
+        bottom: 84px;
+      }
+
+      .music-fab .nav-label {
+        display: none;
+      }
+    }

@@ -631,20 +631,27 @@ function buildPromoSlides() {
           card.className = "card";
           card.dataset.productId = String(product.id);
           const images = Array.isArray(product.images) ? product.images : [];
+          const favoriteActive = isFavorite(product.id);
+          const favoriteButtonHtml = `<button class="favorite-btn${favoriteActive ? " active" : ""}" type="button" aria-label="${favoriteActive ? "Убрать из избранного" : "Добавить в избранное"}">${favoriteActive ? "❤" : "♡"}</button>`;
+          const stockText = normalizeString(product.stock);
+          const stockHtml = stockText ? `<div class="stock">${escapeHtml(stockText)}</div>` : "";
+          // Stock label and favorite button sit on the photo to keep cards short.
+          const mediaOverlayHtml = `<div class="media-overlay">${stockHtml}${favoriteButtonHtml}</div>`;
           const mediaHtml = images.length > 1
             ? `
               <div class="product-media zoomable" data-carousel>
                 <div class="product-track">
-                  ${images.map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy" onerror="if(this.dataset.fallbackApplied)return;this.dataset.fallbackApplied='1';this.src=window.__TG_IMAGE_FALLBACK__;">`).join("")}
+                  ${images.map((src) => buildProductImageHtml(src, product.name)).join("")}
                 </div>
                 <button class="carousel-btn prev" type="button" aria-label="Предыдущее фото">‹</button>
                 <button class="carousel-btn next" type="button" aria-label="Следующее фото">›</button>
                 <div class="carousel-dots">
                   ${images.map((_, index) => `<button class="carousel-dot${index === 0 ? " active" : ""}" type="button" data-index="${index}" aria-label="Фото ${index + 1}"></button>`).join("")}
                 </div>
+                ${mediaOverlayHtml}
               </div>
             `
-            : (images[0] ? `<div class="product-media zoomable" data-single-image="${escapeHtml(images[0])}"><img src="${escapeHtml(images[0])}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy" onerror="if(this.dataset.fallbackApplied)return;this.dataset.fallbackApplied='1';this.src=window.__TG_IMAGE_FALLBACK__;"></div>` : "");
+            : (images[0] ? `<div class="product-media zoomable" data-single-image="${escapeHtml(images[0])}">${buildProductImageHtml(images[0], product.name)}${mediaOverlayHtml}</div>` : "");
 
           const variantOptions = product.variantOptions || parseProductVariantOptions(product.variants);
           const variants = Array.isArray(variantOptions.variants) ? variantOptions.variants : [];
@@ -669,27 +676,31 @@ function buildPromoSlides() {
               </div>
             `
             : "";
-          const favoriteActive = isFavorite(product.id);
-          const cardDescription = getCardDescription(product);
+          const hasMedia = Boolean(mediaHtml);
 
+          // The description is shown in the photo viewer (tap the photo or
+          // the name), so the card itself stays compact.
           card.innerHTML = `
             ${mediaHtml}
             <div class="card-content">
-              <h3>${escapeHtml(product.name)}</h3>
-              ${cardDescription ? `<div class="desc">${escapeHtml(cardDescription)}</div>` : ""}
-              <div class="stock">${escapeHtml(product.stock)}</div>
+              <h3 class="card-title">${escapeHtml(product.name)}</h3>
+              ${hasMedia ? "" : stockHtml}
               ${variantSelectHtml}
               <div class="meta-row">
                 ${renderProductPrice(product)}
                 <div class="card-actions-row">
-                  <button class="favorite-btn${favoriteActive ? " active" : ""}" type="button" aria-label="${favoriteActive ? "Убрать из избранного" : "Добавить в избранное"}">${favoriteActive ? "❤" : "♡"}</button>
+                  ${hasMedia ? "" : favoriteButtonHtml}
                   <button class="btn btn-primary" type="button">${product.isSoon ? "Предзаказ" : "В корзину"}</button>
                 </div>
               </div>
             </div>
           `;
 
-          card.querySelector(".favorite-btn").onclick = () => toggleFavorite(product.id);
+          card.querySelector(".favorite-btn").addEventListener("click", (event) => {
+            // The button sits on the photo: do not open the photo viewer.
+            event.stopPropagation();
+            toggleFavorite(product.id);
+          });
           card.querySelector(".btn-primary").onclick = () => {
             const selectedVariant = formatSelectedVariant({
               model: card.querySelector('[data-variant-kind="model"]')?.value || models[0] || "",
@@ -699,7 +710,12 @@ function buildPromoSlides() {
             addToCart(product.id, selectedVariant);
           };
 
-          initCardCarousel(card);
+          const openViewer = initCardCarousel(card, { title: product.name, text: normalizeString(product.desc) });
+          const title = card.querySelector(".card-title");
+          if (openViewer && title) {
+            title.classList.add("is-clickable");
+            title.addEventListener("click", () => openViewer());
+          }
           list.appendChild(card);
         } catch (error) {
           console.error("Failed to render product card", product, error);
@@ -742,7 +758,7 @@ function buildPromoSlides() {
         const cardDescription = getCardDescription(product);
 
         card.innerHTML = `
-          ${imageSrc ? `<div class="product-media zoomable" data-single-image="${imageSrc}"><img src="${imageSrc}" alt="${escapeHtml(product.name)}" class="product-image" loading="lazy" onerror="if(this.dataset.fallbackApplied)return;this.dataset.fallbackApplied='1';this.src=window.__TG_IMAGE_FALLBACK__;"></div>` : ""}
+          ${imageSrc ? `<div class="product-media zoomable" data-single-image="${imageSrc}">${buildProductImageHtml(images[0], product.name)}</div>` : ""}
           <div class="card-content">
             <h3>${escapeHtml(product.name)}</h3>
             ${cardDescription ? `<div class="desc">${escapeHtml(cardDescription)}</div>` : ""}
@@ -757,8 +773,7 @@ function buildPromoSlides() {
           </div>
         `;
 
-        const media = card.querySelector("[data-single-image]");
-        media?.addEventListener("click", () => openLightbox([media.dataset.singleImage], 0));
+        initCardCarousel(card, { title: product.name, text: normalizeString(product.desc) });
         card.querySelector(".favorite-btn").onclick = () => toggleFavorite(product.id);
         card.querySelector(".btn-primary").onclick = async () => {
           await openCatalogProduct(product.id);
@@ -769,22 +784,41 @@ function buildPromoSlides() {
       });
     }
 
-    function initCardCarousel(card) {
+    function buildProductImageHtml(src, alt) {
+      return `<img src="${escapeHtml(getOptimizedImageSrc(src))}" data-original-src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" class="product-image" loading="lazy" onerror="__tgImageError(this)">`;
+    }
+
+    // Wires the photo (or photo carousel) of a card. Returns a function that
+    // opens the photo viewer, or null when the card has no photo.
+    function initCardCarousel(card, caption = null) {
       const carousel = card.querySelector("[data-carousel]");
       const singleMedia = card.querySelector("[data-single-image]");
+      const media = carousel || singleMedia;
+      if (!media) return null;
+
+      const openViewer = (index = 0) => {
+        const imgs = Array.from(media.querySelectorAll(".product-image"));
+        openLightbox(
+          imgs.map((img) => img.getAttribute("src")),
+          index,
+          caption,
+          imgs.map((img) => img.dataset.originalSrc || "")
+        );
+      };
 
       if (singleMedia) {
-        singleMedia.addEventListener("click", () => openLightbox([singleMedia.dataset.singleImage], 0));
+        singleMedia.addEventListener("click", (e) => {
+          if (e.target.closest(".favorite-btn")) return;
+          openViewer(0);
+        });
+        return openViewer;
       }
-
-      if (!carousel) return;
 
       const track = carousel.querySelector(".product-track");
       const slides = carousel.querySelectorAll(".product-image");
       const dots = carousel.querySelectorAll(".carousel-dot");
       const prevBtn = carousel.querySelector(".carousel-btn.prev");
       const nextBtn = carousel.querySelector(".carousel-btn.next");
-      const imageSources = Array.from(slides).map((img) => img.getAttribute("src"));
       let currentIndex = 0;
       let autoplayId = null;
       let startX = 0;
@@ -854,22 +888,27 @@ function buildPromoSlides() {
       }, { passive: true });
 
       carousel.addEventListener("touchend", (e) => {
+        if (e.target.closest(".favorite-btn")) {
+          startAutoplay();
+          return;
+        }
         const endX = e.changedTouches[0].clientX;
         const deltaX = endX - startX;
         if (Math.abs(deltaX) > 40) {
           updateCarousel(currentIndex + (deltaX < 0 ? 1 : -1));
         } else if (!moved) {
-          openLightbox(imageSources, currentIndex);
+          openViewer(currentIndex);
         }
         startAutoplay();
       });
 
       carousel.addEventListener("click", (e) => {
-        if (e.target.closest(".carousel-btn") || e.target.closest(".carousel-dot")) return;
-        openLightbox(imageSources, currentIndex);
+        if (e.target.closest(".carousel-btn") || e.target.closest(".carousel-dot") || e.target.closest(".favorite-btn")) return;
+        openViewer(currentIndex);
       });
 
       startAutoplay();
+      return openViewer;
     }
 
     function renderLightbox() {
@@ -877,7 +916,19 @@ function buildPromoSlides() {
       const dots = document.getElementById("lightboxDots");
       if (!image || !dots || !lightboxState.images.length) return;
 
+      // Reset the per-image fallback flags: the element is reused.
+      delete image.dataset.originalTried;
+      delete image.dataset.fallbackApplied;
+      image.dataset.originalSrc = lightboxState.originals[lightboxState.index] || "";
       image.src = lightboxState.images[lightboxState.index];
+
+      const caption = document.getElementById("lightboxCaption");
+      if (caption) {
+        const title = lightboxState.caption?.title || "";
+        const text = lightboxState.caption?.text || "";
+        caption.hidden = !title && !text;
+        caption.innerHTML = `${title ? `<strong>${escapeHtml(title)}</strong>` : ""}${text ? `<p>${escapeHtml(text)}</p>` : ""}`;
+      }
       dots.innerHTML = lightboxState.images.map((_, index) =>
         `<button class="carousel-dot${index === lightboxState.index ? " active" : ""}" type="button" data-lightbox-index="${index}" aria-label="Фото ${index + 1}"></button>`
       ).join("");
@@ -890,11 +941,13 @@ function buildPromoSlides() {
       });
     }
 
-    function openLightbox(images, startIndex = 0) {
+    function openLightbox(images, startIndex = 0, caption = null, originals = []) {
       const lightbox = document.getElementById("imageLightbox");
       if (!lightbox || !images.length) return;
 
       lightboxState.images = images;
+      lightboxState.originals = originals;
+      lightboxState.caption = caption;
       lightboxState.index = startIndex;
       renderLightbox();
       lightbox.classList.remove("hidden");

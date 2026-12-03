@@ -68,8 +68,11 @@
     </div>
 
     <div id="shopView">
-      <div class="search-box top-search">
+      <div class="search-box top-search search-row">
         <input type="search" id="searchInput" placeholder="Поиск" />
+        <button type="button" id="filterToggle" class="filter-toggle" aria-expanded="false" aria-controls="filterPanel" aria-label="Фильтры и сортировка">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
       </div>
 
       <section class="promo-shell" id="promoBanner" aria-label="Promo banners">
@@ -80,7 +83,7 @@
       </section>
 
       <div class="toolbar">
-        <div class="toolbar-row">
+        <div class="toolbar-row" id="filterPanel">
           <select id="availabilityFilter">
             <option value="all">Все товары</option>
             <option value="available">В наличии</option>
@@ -302,17 +305,20 @@
 
   <audio id="bgm" crossorigin="anonymous"></audio>
   <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
-  <button id="muteBtn" class="music-fab" type="button" onclick="toggleMute()">
+  <button id="muteBtn" class="music-fab" type="button" onclick="toggleMute()" aria-label="Музыка">
     <span class="nav-icon">▶️</span>
     <span class="nav-label">Музыка</span>
   </button>
   <div id="imageLightbox" class="lightbox hidden" aria-hidden="true">
     <div class="lightbox-content">
       <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
-      <button id="lightboxPrev" class="carousel-btn prev" type="button" aria-label="Предыдущее фото">‹</button>
-      <img id="lightboxImage" class="lightbox-image" src="" alt="Фото товара">
-      <button id="lightboxNext" class="carousel-btn next" type="button" aria-label="Следующее фото">›</button>
-      <div id="lightboxDots" class="carousel-dots"></div>
+      <div class="lightbox-media">
+        <button id="lightboxPrev" class="carousel-btn prev" type="button" aria-label="Предыдущее фото">‹</button>
+        <img id="lightboxImage" class="lightbox-image" src="" alt="Фото товара" onerror="__tgImageError(this)">
+        <button id="lightboxNext" class="carousel-btn next" type="button" aria-label="Следующее фото">›</button>
+        <div id="lightboxDots" class="carousel-dots"></div>
+      </div>
+      <div id="lightboxCaption" class="lightbox-caption" hidden></div>
     </div>
   </div>
   <div id="locationPickerModal" class="location-picker hidden" aria-hidden="true">
@@ -338,8 +344,8 @@
   <div class="bottom-nav">
     <div class="bottom-nav-inner">
       <button id="shopBtn" class="active" onclick="switchView('shop')"><span class="nav-icon">🏪</span><span class="nav-label">Магазин</span></button>
-      <button id="favoritesBtn" onclick="switchView('favorites')"><span class="nav-icon">❤</span><span class="nav-label">Избранное (0)</span></button>
-      <button id="cartBtn" onclick="switchView('cart')"><span class="nav-icon">🛍</span><span class="nav-label">Корзина (0)</span></button>
+      <button id="favoritesBtn" onclick="switchView('favorites')"><span class="nav-icon">❤<span class="nav-badge" hidden>0</span></span><span class="nav-label">Избранное</span></button>
+      <button id="cartBtn" onclick="switchView('cart')"><span class="nav-icon">🛍<span class="nav-badge" hidden>0</span></span><span class="nav-label">Корзина</span></button>
       <button id="profileBtn" type="button" onclick="switchView('profile')"><span class="nav-icon">👤</span><span class="nav-label">Профиль</span></button>
     </div>
   </div>

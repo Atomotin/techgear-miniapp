@@ -211,31 +211,27 @@ function createTelegramService({
     return [
       `<b>${escapeHtml(telegramBotName)}</b>`,
       "",
-      "Добро пожаловать.",
+      "Аксессуары для сетапа: свет, клавиатуры, мыши, чехлы и подставки.",
       "",
-      "TechGear — это магазин аксессуаров, товаров для сетапа и стильных деталей для рабочего пространства.",
-      "",
-      "Открой Mini App ниже, чтобы посмотреть каталог, новинки и оформить заказ в несколько нажатий."
+      "Жми «🛍 Магазин», чтобы выбрать товар и оформить заказ."
     ].join("\n");
   }
 
   function buildTelegramStartKeyboard() {
     const rows = [
-      [{ text: "🛍 Открыть магазин", web_app: { url: `${publicBaseUrl}/` } }]
+      [{ text: "🛍 Магазин", web_app: { url: `${publicBaseUrl}/` } }]
     ];
 
     const linksRow = [];
     if (telegramChannelUrl) {
-      linksRow.push({ text: "📢 Наш канал", url: telegramChannelUrl });
+      linksRow.push({ text: "📢 Канал", url: telegramChannelUrl });
     }
     if (telegramManagerUrl) {
-      linksRow.push({ text: "💬 Написать менеджеру", url: telegramManagerUrl });
+      linksRow.push({ text: "💬 Менеджер", url: telegramManagerUrl });
     }
     if (linksRow.length) {
       rows.push(linksRow);
     }
-
-    rows.push([{ text: "🔥 Новинки и аксессуары", web_app: { url: `${publicBaseUrl}/` } }]);
 
     return { inline_keyboard: rows };
   }

@@ -245,7 +245,7 @@ function listDataArtifacts() {
   return fs.readdirSync(DATA_DIR).filter((name) => /\.corrupt-\d+$|\.tmp$/.test(name));
 }
 
-const IMAGES_DIR = path.join(ROOT_DIR, "images.img");
+const IMAGES_DIR = path.join(ROOT_DIR, "public", "images.img");
 function listSmokeUploads() {
   return fs.existsSync(IMAGES_DIR) ? fs.readdirSync(IMAGES_DIR).filter((name) => /^\d+-smoke-pixel\.png$/.test(name)) : [];
 }
@@ -703,7 +703,7 @@ async function main() {
       assert.equal(uploadedFileResponse.statusCode, 200, "Uploaded file should be served");
       assert.match(String(uploadedFileResponse.headers["content-security-policy"] || ""), /sandbox/, "Uploaded media should be served with a sandbox CSP");
     } finally {
-      if (uploadedPath.startsWith("images.img/")) fs.rmSync(path.join(ROOT_DIR, uploadedPath), { force: true });
+      if (uploadedPath.startsWith("images.img/")) fs.rmSync(path.join(ROOT_DIR, "public", uploadedPath), { force: true });
     }
 
     // --- Banner links and product IDs are sanitized ---

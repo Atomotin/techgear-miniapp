@@ -4,8 +4,9 @@ const path = require("path");
 function createStaticHandler({ rootDir, publicDir, mimeTypes, sendText }) {
   const publicRoot = path.resolve(publicDir);
   const allowedRootAssets = [
-    { prefix: "/images.img/", dir: path.resolve(rootDir, "images.img") },
-    { prefix: "/songs/", dir: path.resolve(rootDir, "songs") }
+    // Kept in public/ so a static host (Vercel) serves them too.
+    { prefix: "/images.img/", dir: path.resolve(publicDir, "images.img") },
+    { prefix: "/songs/", dir: path.resolve(publicDir, "songs") }
   ];
 
   function resolveInsideBase(baseDir, requestedPath) {

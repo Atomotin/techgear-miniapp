@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nafis — женская одежда в Ташкенте</title>
+<meta name="description" content="Пальто, костюмы, трикотаж и платья в размерах XS–XL. Заказ в Telegram или Instagram.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f6f3f0; --ink: #151515; --muted: #77716b; --line: #e9e4df;
+    --accent: #ff5a3c; --accent-soft: #ffe8e2; --ok: #1f9d5c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 "Golos Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, .logo { font-family: "Unbounded", sans-serif; letter-spacing: -.02em; }
+
+  .demo { padding: 7px 16px; background: var(--ink); color: #cfcac4; font-size: 12px; text-align: center; }
+  .demo a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .logo { font-size: 24px; font-weight: 700; text-decoration: none; }
+  .logo b { color: var(--accent); }
+  nav { display: flex; gap: 22px; margin-left: auto; }
+  nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav a:hover { color: var(--accent); }
+  .langs { display: flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+  .langs button { padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .langs button.on { background: var(--ink); color: #fff; }
+  .bagbtn { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; }
+  .bagbtn i { font-style: normal; min-width: 20px; height: 20px; border-radius: 99px; background: var(--accent); display: grid; place-items: center; font-size: 12px; padding: 0 5px; }
+  .bagbtn.bump { animation: bump .45s; }
+  @keyframes bump { 40% { transform: scale(1.12); } }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 440px; gap: 56px; align-items: center; padding: 56px 0 40px; }
+  .hero h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.02; font-weight: 700; }
+  .hero h1 span { color: var(--accent); }
+  .hero .lead { font-size: 19px; color: var(--muted); margin: 22px 0 30px; max-width: 520px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:active { transform: scale(.97); }
+  .btn.main { background: var(--accent); color: #fff; }
+  .btn.line { border: 1.5px solid var(--ink); }
+  .info { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; color: var(--muted); font-size: 14px; }
+  .info span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+
+  /* swipe deck */
+  .deckwrap { text-align: center; }
+  .deck { position: relative; height: 560px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .card { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; background: var(--soft) center/cover no-repeat; box-shadow: 0 24px 50px -24px rgba(0,0,0,.45); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; will-change: transform; cursor: grab; }
+  .card:active { cursor: grabbing; }
+  .card .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 20px; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+  .card .cap b { display: block; font-size: 20px; font-weight: 600; }
+  .card .cap span { font-size: 15px; opacity: .9; }
+  .stamp { position: absolute; top: 28px; padding: 6px 14px; border: 3px solid; border-radius: 10px; font: 700 20px "Unbounded"; text-transform: uppercase; opacity: 0; transform: rotate(-12deg); }
+  .stamp.like { left: 22px; color: #3ddc84; border-color: #3ddc84; }
+  .stamp.nope { right: 22px; color: #fff; border-color: #fff; transform: rotate(12deg); }
+  .deck-end { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: 26px; background: var(--soft); padding: 30px; }
+  .deck-end.on { display: flex; }
+  .deck-end p { font-size: 18px; font-weight: 600; }
+  .deck-btns { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 20px; }
+  .round { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 8px 24px -8px rgba(0,0,0,.3); transition: transform .15s; }
+  .round:active { transform: scale(.9); }
+  .round svg { width: 26px; height: 26px; }
+  .round.like { background: var(--accent); color: #fff; }
+  .deck-hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .favs-link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* category circles */
+  .cats { display: flex; gap: 22px; overflow-x: auto; padding: 18px 2px 26px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; width: 92px; text-align: center; scroll-snap-align: start; }
+  .cat .ring { width: 84px; height: 84px; margin: 0 auto 8px; border-radius: 50%; padding: 3px; background: var(--line); transition: background .2s; }
+  .cat .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+  .cat .ring.txt { display: grid; place-items: center; }
+  .cat .ring.txt span { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #fff; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 700 18px "Unbounded"; }
+  .cat small { font-size: 13px; font-weight: 500; line-height: 1.2; display: block; }
+  .cat.on .ring { background: linear-gradient(45deg, #ffb340, var(--accent), #e8317f); }
+  .cat.on small { font-weight: 700; }
+
+  /* catalog */
+  section { padding: 40px 0; }
+  .sec-h { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 8px; flex-wrap: wrap; }
+  .sec-h h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; }
+  .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .tools .lbl { font-size: 14px; color: var(--muted); margin-right: 2px; }
+  .chip { height: 38px; min-width: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tools select { height: 38px; border-radius: 99px; border: 1px solid var(--line); padding: 0 14px; font: 600 14px "Golos Text"; background: #fff; margin-left: auto; color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 18px; }
+  .item { cursor: pointer; min-width: 0; }
+  .ph { position: relative; display: block; padding-bottom: 133%; border-radius: 18px; overflow: hidden; background: var(--soft); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .6s; }
+  .ph img.alt { opacity: 0; }
+  .item:hover .ph img.alt { opacity: 1; }
+  .item:hover .ph img:only-of-type { transform: scale(1.04); }
+  .badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #fff; }
+  .badge.sale { background: var(--accent); color: #fff; }
+  .heart { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; }
+  .heart svg { width: 19px; height: 19px; fill: none; stroke: var(--ink); stroke-width: 2; }
+  .heart.on svg { fill: var(--accent); stroke: var(--accent); }
+  .heart.pop { animation: bump .4s; }
+  .item h3 { font-size: 16px; font-weight: 500; margin: 12px 0 2px; line-height: 1.3; }
+  .price { font-weight: 700; font-size: 17px; }
+  .price s { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+  .price.sale { color: var(--accent); }
+  .meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .empty { grid-column: 1 / -1; padding: 50px 0; text-align: center; color: var(--muted); }
+
+  /* sizes */
+  .sizes { background: var(--soft); border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  .sizes p { color: var(--muted); margin: 14px 0 24px; max-width: 460px; }
+  .calc { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+  .calc label { font-size: 14px; font-weight: 600; display: grid; gap: 6px; }
+  .calc input { width: 130px; height: 52px; border-radius: 14px; border: 1.5px solid var(--line); padding: 0 16px; font: 600 18px "Golos Text"; background: #fff; }
+  .calc input:focus { outline: none; border-color: var(--ink); }
+  .res { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 600; }
+  .res b { font: 700 22px "Unbounded"; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; font-size: 15px; }
+  th, td { padding: 13px 14px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td:first-child { font-weight: 700; }
+  tr.hit td { background: var(--accent-soft); }
+  tr:last-child td { border-bottom: 0; }
+
+  /* delivery */
+  .deliv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .deliv div { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .deliv b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .deliv span { color: var(--muted); }
+
+  /* instagram */
+  .ig { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 22px; }
+  .ig a { position: relative; display: block; padding-bottom: 100%; border-radius: 12px; overflow: hidden; background: var(--soft); }
+  .ig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .ig a:hover img { transform: scale(1.06); }
+
+  footer { margin-top: 30px; background: var(--ink); color: #d8d3cd; padding: 48px 0 110px; }
+  footer .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 30px; }
+  footer .logo { color: #fff; font-size: 28px; }
+  footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+  footer p, footer a { font-size: 15px; line-height: 1.8; text-decoration: none; display: block; }
+  footer a:hover { color: #fff; }
+
+  /* product sheet */
+  .veil { position: fixed; inset: 0; z-index: 60; background: rgba(15,12,10,.5); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .veil.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; z-index: 70; left: 50%; top: 50%; width: min(960px, calc(100% - 40px)); max-height: calc(100svh - 40px); overflow: auto; background: #fff; border-radius: 26px; display: grid; grid-template-columns: 1fr 1fr; opacity: 0; pointer-events: none; transform: translate(-50%, -46%) scale(.97); transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .sheet.on { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+  .sheet .gal { position: relative; background: var(--soft); min-height: 520px; }
+  .sheet .gal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumbs { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; }
+  .thumbs button { width: 54px; height: 70px; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; }
+  .thumbs button.on { border-color: #fff; }
+  .thumbs img { position: static !important; width: 100%; height: 100%; object-fit: cover; }
+  .sheet .in { padding: 34px 32px 30px; display: flex; flex-direction: column; }
+  .sheet h3 { font: 700 26px/1.15 "Unbounded"; letter-spacing: -.02em; margin: 6px 0 10px; }
+  .sheet .art { font-size: 13px; color: var(--muted); }
+  .sheet .price { font-size: 24px; }
+  .sheet .desc { color: var(--muted); margin: 14px 0 6px; }
+  .opt-h { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; margin: 18px 0 10px; font-size: 15px; }
+  .opt-h a { font-weight: 500; font-size: 14px; color: var(--muted); }
+  .colors, .szs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .colors button { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 8px; border: 1.5px solid var(--line); border-radius: 99px; font-size: 14px; font-weight: 500; }
+  .colors button.on { border-color: var(--ink); }
+  .colors .dot { width: 22px; height: 22px; }
+  .szs button { min-width: 54px; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 600; }
+  .szs button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .szs button:disabled { color: #c3bdb7; text-decoration: line-through; cursor: not-allowed; }
+  .szs.shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .add { margin-top: auto; padding-top: 24px; }
+  .add .btn { width: 100%; }
+  .x { position: fixed; z-index: 80; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 26px; line-height: 1; opacity: 0; pointer-events: none; transition: opacity .3s; box-shadow: 0 6px 20px -8px rgba(0,0,0,.4); }
+  .x.on { opacity: 1; pointer-events: auto; }
+
+  /* bag drawer */
+  .bag { position: fixed; z-index: 70; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: #fff; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .bag.on { transform: none; }
+  .bag-h { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+  .bag-h h3 { font: 700 20px "Unbounded"; }
+  .bag-h button { font-size: 28px; line-height: 1; width: 40px; height: 40px; }
+  .bag-list { flex: 1; overflow: auto; padding: 8px 22px; }
+  .bag-empty { padding: 60px 0; text-align: center; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row img { width: 76px; height: 100px; object-fit: cover; border-radius: 10px; }
+  .row b { font-weight: 600; display: block; }
+  .row small { color: var(--muted); font-size: 13px; }
+  .row .ctl { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 99px; }
+  .qty button { width: 32px; height: 32px; font-size: 18px; }
+  .qty span { min-width: 18px; text-align: center; font-weight: 600; }
+  .row .rm { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: underline; }
+  .bag-f { padding: 18px 22px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .bag-f .note { font-size: 13px; color: var(--muted); text-align: center; }
+
+  .toast { position: fixed; z-index: 90; left: 50%; bottom: 28px; transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 99px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: .3s; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr 380px; gap: 32px; }
+    .deck { height: 500px; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    nav { display: none; }
+    .langs { margin-left: auto; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    .bar { gap: 12px; height: 58px; }
+    .logo { font-size: 21px; }
+    .bagbtn { padding: 8px 12px; }
+    .bagbtn .t { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 26px 0 10px; gap: 26px; }
+    .hero .lead { font-size: 17px; margin: 14px 0 22px; }
+    .btns .btn { flex: 1; padding: 0 14px; }
+    .info { margin-top: 22px; font-size: 13px; }
+    .deck { height: min(122vw, 520px); max-width: 400px; margin: 0 auto; }
+    .round { width: 58px; height: 58px; }
+    .cats { gap: 14px; padding-bottom: 18px; }
+    .cat { width: 76px; }
+    .cat .ring { width: 70px; height: 70px; }
+    section { padding: 28px 0; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+    .item h3 { font-size: 14px; }
+    .price { font-size: 15px; }
+    .tools select { margin-left: 0; }
+    .sizes { grid-template-columns: 1fr; padding: 26px 18px; gap: 26px; border-radius: 22px; }
+    .calc input { width: calc(50% - 6px); }
+    .res { width: 100%; justify-content: center; }
+    th, td { padding: 10px 6px; font-size: 14px; }
+    .deliv { grid-template-columns: 1fr; gap: 14px; }
+    .ig { grid-template-columns: repeat(3, 1fr); }
+    footer .wrap { grid-template-columns: 1fr; }
+    /* product sheet becomes a bottom sheet */
+    .sheet { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 94svh; max-height: 94dvh; display: block; border-radius: 24px 24px 0 0; transform: translateY(100%); opacity: 1; -webkit-overflow-scrolling: touch; }
+    .sheet.on { transform: none; }
+    .sheet .gal { min-height: 0; height: min(110vw, 56svh); margin: 10px 10px 0; border-radius: 18px; overflow: hidden; }
+    .sheet .in { padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); }
+    .sheet h3 { font-size: 22px; }
+    .x { top: auto; bottom: calc(94svh - 58px); right: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="demo"><span data-i="demo">Демо-сайт для магазина одежды.</span><a href="https://asror-dev.vercel.app/" target="_blank" rel="noopener" data-i="demo_link">Хотите такой же?</a></div>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#top">nafis<b>.</b></a>
+  <nav>
+    <a href="#catalog" data-i="nav_cat">Каталог</a>
+    <a href="#sizes" data-i="nav_size">Размеры</a>
+    <a href="#delivery" data-i="nav_deliv">Доставка</a>
+    <a href="#contacts" data-i="nav_cont">Контакты</a>
+  </nav>
+  <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
+  <button class="bagbtn" id="bagbtn" aria-label="Bag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="t" data-i="bag">Корзина</span><i id="bagn">0</i></button>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1 data-i="h1" data-html>Женская одежда <span>в Ташкенте</span></h1>
+      <p class="lead" data-i="lead">Пальто, костюмы, трикотаж и платья в размерах XS–XL. Выберите вещи на сайте и отправьте заказ в Telegram.</p>
+      <div class="btns">
+        <a class="btn main" href="#catalog" data-i="btn_cat">Смотреть каталог</a>
+        <a class="btn line tg-link" href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <div class="info"><span data-i="i1">Шоурум в Ташкенте</span><span data-i="i2">Каждый день 10:00–21:00</span><span data-i="i3">Доставка по Узбекистану</span></div>
+    </div>
+    <div class="deckwrap">
+      <div class="deck" id="deck">
+        <div class="deck-end" id="deck-end"><p data-i="deck_end">Вы посмотрели все образы</p><button class="btn line" id="deck-again" data-i="deck_again">Смотреть сначала</button></div>
+      </div>
+      <div class="deck-btns">
+        <button class="round" id="nope" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="round like" id="like" aria-label="Like"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+      </div>
+      <div class="deck-hint" data-i="deck_hint">Листайте образы: вправо — нравится, влево — дальше</div>
+      <a class="favs-link" id="favs-link" href="#catalog" hidden></a>
+    </div>
+  </div>
+
+  <section class="wrap" id="catalog" style="padding-top:20px">
+    <div class="cats" id="cats"></div>
+    <div class="sec-h"><h2 data-i="cat_h">Каталог</h2></div>
+    <div class="tools" id="tools"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap" id="sizes">
+    <div class="sizes">
+      <div>
+        <h2 data-i="sz_h">Как выбрать размер</h2>
+        <p data-i="sz_p">Измерьте обхват груди и бёдер сантиметровой лентой и введите цифры. Если вы между двумя размерами, берите больший или напишите нам.</p>
+        <div class="calc">
+          <label><span data-i="chest">Грудь, см</span><input id="in-chest" type="number" inputmode="numeric" min="70" max="120" placeholder="88"></label>
+          <label><span data-i="hips">Бёдра, см</span><input id="in-hips" type="number" inputmode="numeric" min="80" max="130" placeholder="96"></label>
+          <div class="res"><span data-i="your">Ваш размер</span> <b id="res">—</b></div>
+        </div>
+      </div>
+      <table id="sztable"></table>
+    </div>
+  </section>
+
+  <section class="wrap" id="delivery">
+    <div class="sec-h"><h2 data-i="dl_h">Доставка и оплата</h2></div>
+    <div class="deliv" id="deliv" style="margin-top:18px"></div>
+  </section>
+
+  <section class="wrap" id="insta">
+    <div class="sec-h"><h2 data-i="ig_h">Мы в Instagram</h2><a class="btn line ig-link" href="#" target="_blank" rel="noopener" data-i="ig_go">Подписаться</a></div>
+    <div class="ig" id="ig"></div>
+  </section>
+</main>
+
+<footer id="contacts"><div class="wrap">
+  <div><div class="logo">nafis<b style="color:var(--accent)">.</b></div><p data-i="f_about" style="margin-top:10px">Женская одежда в Ташкенте</p></div>
+  <div><h4 data-i="f_contacts">Контакты</h4><p data-i="f_addr">Ташкент, точный адрес пришлём в Telegram</p><p data-i="i2">Каждый день 10:00–21:00</p></div>
+  <div><h4 data-i="f_social">Соцсети</h4><a class="tg-link" href="#" target="_blank" rel="noopener">Telegram</a><a class="ig-link" href="#" target="_blank" rel="noopener">Instagram</a></div>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<button class="x" id="x" aria-label="Close">×</button>
+
+<aside class="bag" id="bag" aria-label="Bag">
+  <div class="bag-h"><h3 data-i="bag">Корзина</h3><button id="bag-x" aria-label="Close">×</button></div>
+  <div class="bag-list" id="bag-list"></div>
+  <div class="bag-f" id="bag-f"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const SHOP = { telegram: "atomotin", instagram: "_asror_b" };
+const img = (id, w, h) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=72`;
+
+const C = { // colours
+  camel: ["#c49a6c", "бежевый", "bej", "camel"], black: ["#1d1d1d", "чёрный", "qora", "black"], red: ["#c8202f", "красный", "qizil", "red"],
+  white: ["#f4f1ea", "молочный", "sutrang", "ivory"], mustard: ["#d9a21b", "горчичный", "xantal", "mustard"], pink: ["#e9a6c0", "розовый", "pushti", "pink"],
+  grey: ["#8b8f96", "серый", "kulrang", "grey"], sand: ["#d8c3a5", "песочный", "qum rang", "sand"], yellow: ["#f2c230", "жёлтый", "sariq", "yellow"],
+  brown: ["#8a5a33", "коричневый", "jigarrang", "brown"], navy: ["#26324f", "тёмно-синий", "to‘q ko‘k", "navy"]
+};
+const ALL = ["XS", "S", "M", "L", "XL"];
+// cat: coat suit knit dress pants bag
+const ITEMS = [
+  { id: "1539533018447-63fcce2678e3", alt: "1539533113208-f6df8cc8b543", cat: "coat", art: "P-114", price: 1190000, isNew: true, colors: ["camel", "black"], out: ["XS"],
+    n: ["Пальто с поясом", "Kamarli palto", "Belted wool coat"], d: ["Шерсть с кашемиром, длина ниже колена. Пояс можно завязать или убрать.", "Kashmirli jun, tizzadan past. Kamarni bog‘lash yoki olib qo‘yish mumkin.", "Wool and cashmere, below the knee. Wear it with or without the belt."] },
+  { id: "1685571310105-73020ae623cd", cat: "coat", art: "P-121", price: 1090000, old: 1290000, colors: ["red"], out: ["XL"],
+    n: ["Красное пальто", "Qizil palto", "Red coat"], d: ["Прямой крой, плотная шерсть. Хорошо смотрится и с платьем, и с джинсами.", "To‘g‘ri bichim, qalin jun. Ko‘ylak bilan ham, jinsi bilan ham chiroyli.", "Straight cut, dense wool. Works with a dress or with jeans."] },
+  { id: "1760551937537-a29dbbfab30b", cat: "coat", art: "P-130", price: 990000, colors: ["black", "camel"], out: [],
+    n: ["Тренч", "Trench", "Trench coat"], d: ["Лёгкий тренч на осень и весну, с поясом и погонами.", "Kuz va bahor uchun yengil trench, kamar bilan.", "A light trench for autumn and spring, with a belt."] },
+  { id: "1632149877166-f75d49000351", cat: "coat", art: "P-137", price: 890000, isNew: true, colors: ["white"], out: ["XS", "XL"],
+    n: ["Короткое пальто оверсайз", "Kalta oversize palto", "Short oversized coat"], d: ["Свободный силуэт, длина до середины бедра.", "Erkin bichim, son o‘rtasigacha.", "Relaxed fit, mid-thigh length."] },
+  { id: "1571513722275-4b41940f54b8", cat: "suit", art: "K-205", price: 1150000, colors: ["white"], out: [],
+    n: ["Костюм с жакетом", "Jaketli kostyum", "Blazer suit"], d: ["Жакет и прямые брюки. Можно купить вместе или по отдельности — напишите нам.", "Jaket va to‘g‘ri shim. Birga yoki alohida olish mumkin — yozing.", "Blazer and straight trousers. Buy together or separately — just ask."] },
+  { id: "1584273143981-41c073dfe8f8", cat: "suit", art: "K-211", price: 1190000, colors: ["black"], out: ["XS"],
+    n: ["Чёрный костюм", "Qora kostyum", "Black suit"], d: ["Приталенный жакет и брюки со стрелками. На работу и на вечер.", "Belga mos jaket va strelkali shim. Ish va kechki tadbir uchun.", "A fitted blazer and pressed trousers. For work and evenings."] },
+  { id: "1590873802674-55bb8f947bc5", cat: "suit", art: "K-218", price: 990000, old: 1190000, colors: ["sand"], out: ["L"],
+    n: ["Бежевый костюм", "Bej kostyum", "Beige suit"], d: ["Удлинённый жакет и широкие брюки из мягкой ткани.", "Uzun jaket va keng shim, yumshoq matodan.", "A long blazer and wide trousers in a soft fabric."] },
+  { id: "1574201635302-388dd92a4c3f", cat: "knit", art: "T-302", price: 420000, colors: ["white", "grey"], out: [],
+    n: ["Свитер крупной вязки", "Yirik to‘qilgan sviter", "Chunky knit sweater"], d: ["Тёплый, мягкий, не колется. Шерсть с акрилом.", "Issiq, yumshoq, sanchmaydi. Jun va akril.", "Warm and soft, not itchy. Wool blend."] },
+  { id: "1638620265195-e6bc32e8f320", cat: "knit", art: "T-309", price: 390000, colors: ["mustard"], out: ["XL"],
+    n: ["Горчичный свитер", "Xantal rang sviter", "Mustard sweater"], d: ["Свободный крой, можно носить со спущенным плечом.", "Erkin bichim, yelkadan tushirib kiysa ham bo‘ladi.", "Relaxed fit, can be worn off the shoulder."] },
+  { id: "1622925492162-98c3760a7080", cat: "knit", art: "T-315", price: 390000, isNew: true, colors: ["pink"], out: [],
+    n: ["Розовый свитер", "Pushti sviter", "Pink sweater"], d: ["Объёмная вязка, высокий ворот.", "Hajmli to‘quv, baland yoqa.", "Chunky knit with a high neck."] },
+  { id: "1617019114583-affb34d1b3cd", cat: "dress", art: "D-402", price: 520000, colors: ["white"], out: ["XS"],
+    n: ["Платье-рубашка", "Ko‘ylak-ruboshka", "Shirt dress"], d: ["Хлопок, свободный крой, на пуговицах. Носится с поясом и без.", "Paxta, erkin bichim, tugmali. Kamar bilan ham, kamarsiz ham.", "Cotton, relaxed fit, buttoned. With or without a belt."] },
+  { id: "1542295669297-4d352b042bca", cat: "dress", art: "D-410", price: 290000, colors: ["white"], out: [],
+    n: ["Блузка с воланами", "Volanli bluzka", "Ruffle blouse"], d: ["Открытые плечи, лёгкая ткань.", "Ochiq yelka, yengil mato.", "Off the shoulder, light fabric."] },
+  { id: "1612336307429-8a898d10e223", cat: "dress", art: "D-417", price: 790000, isNew: true, colors: ["red"], out: ["XL"],
+    n: ["Вечернее платье", "Kechki ko‘ylak", "Evening dress"], d: ["Длинный рукав и шлейф. Для свадьбы, выпускного, праздника.", "Uzun yeng va shleyf. To‘y, bitiruv va bayram uchun.", "Long sleeves and a train. For weddings and celebrations."] },
+  { id: "1517445312882-bc9910d016b7", cat: "pants", art: "B-503", price: 340000, colors: ["sand", "black"], out: [],
+    n: ["Широкие брюки", "Keng shim", "Wide-leg trousers"], d: ["Высокая посадка, мягкие складки спереди.", "Baland bel, oldida yumshoq burmalar.", "High waist with soft pleats."] },
+  { id: "1598532163257-ae3c6b2524b6", cat: "bag", art: "S-601", price: 460000, colors: ["brown"], one: true,
+    n: ["Плетёная сумка", "To‘qilgan sumka", "Woven bag"], d: ["Экокожа, на цепочке. Влезает телефон, кошелёк и косметичка.", "Ekocharm, zanjirli. Telefon, hamyon va kosmetichka sig‘adi.", "Faux leather on a chain. Fits a phone, wallet and makeup bag."] },
+  { id: "1640901555365-cbbb76b0009b", cat: "bag", art: "S-608", price: 390000, old: 450000, colors: ["yellow", "black"], one: true,
+    n: ["Сумка с ручкой", "Dastali sumka", "Top-handle bag"], d: ["Небольшая каркасная сумка, тиснение под крокодила.", "Kichik karkasli sumka, timsoh terisi naqshi.", "A small structured bag with a croc finish."] }
+];
+const DECK = [0, 4, 8, 1, 10, 6, 12, 5];
+const IG = ["1595777457583-95e059d581b8", "1609505848912-b7c3b8b4beda", "1685703206731-0bcd26546754", "1779150182406-accea37308c8", "1627577279497-4b24bf1021b6", "1539533113208-f6df8cc8b543"];
+const SIZE_TABLE = [["XS", 42, "80–84", "62–66", "88–92"], ["S", 44, "84–88", "66–70", "92–96"], ["M", 46, "88–92", "70–74", "96–100"], ["L", 48, "92–96", "74–78", "100–104"], ["XL", 50, "96–100", "78–82", "104–108"]];
+
+const T = {
+ ru: {
+  demo: "Демо-сайт для магазина одежды.", demo_link: "Хотите такой же?", nav_cat: "Каталог", nav_size: "Размеры", nav_deliv: "Доставка", nav_cont: "Контакты", bag: "Корзина",
+  h1: "Женская одежда <span>в Ташкенте</span>", lead: "Пальто, костюмы, трикотаж и платья в размерах XS–XL. Выберите вещи на сайте и отправьте заказ в Telegram.",
+  btn_cat: "Смотреть каталог", i1: "Шоурум в Ташкенте", i2: "Каждый день 10:00–21:00", i3: "Доставка по Узбекистану",
+  deck_hint: "Листайте образы: вправо — нравится, влево — дальше", deck_end: "Вы посмотрели все образы", deck_again: "Смотреть сначала", like: "Нравится", nope: "Дальше",
+  favs: n => `Понравилось: ${n} — показать`,
+  cats: { all: "Все", new: "Новинки", coat: "Пальто", suit: "Костюмы", knit: "Трикотаж", dress: "Платья и блузки", pants: "Брюки", bag: "Сумки", sale: "Скидки", fav: "Понравилось" },
+  cat_h: "Каталог", size_l: "Размер:", sort: ["По умолчанию", "Сначала дешевле", "Сначала дороже"], empty: "Ничего не нашлось. Попробуйте другой размер или раздел.",
+  isNew: "Новинка", one: "один размер", color: "Цвет", size: "Размер", size_link: "Таблица размеров", add: "В корзину", added: "Добавлено в корзину", pick: "Выберите размер", art: "Артикул",
+  sz_h: "Как выбрать размер", sz_p: "Измерьте обхват груди и бёдер сантиметровой лентой и введите цифры. Если вы между двумя размерами, берите больший или напишите нам.",
+  chest: "Грудь, см", hips: "Бёдра, см", your: "Ваш размер", th: ["Размер", "RU", "Грудь", "Талия", "Бёдра"],
+  dl_h: "Доставка и оплата", deliv: [["По Ташкенту", "курьером или самовывоз из шоурума"], ["По Узбекистану", "через BTS или почтой"], ["Оплата", "наличные, карта, Click, Payme"]],
+  ig_h: "Мы в Instagram", ig_go: "Подписаться", f_about: "Женская одежда в Ташкенте", f_contacts: "Контакты", f_addr: "Ташкент, точный адрес пришлём в Telegram", f_social: "Соцсети",
+  bag_empty: "Корзина пока пустая. Добавьте что-нибудь из каталога.", total: "Итого", send_tg: "Отправить заказ в Telegram", send_ig: "Отправить в Instagram",
+  note: "Текст заказа скопируется — вставьте его в чат.", copied: "Заказ скопирован — вставьте его в чат", rm: "Убрать",
+  msg_hi: "Здравствуйте! Хочу заказать:", msg_total: "Итого:", sum: "сум"
+ },
+ uz: {
+  demo: "Kiyim do‘koni uchun demo-sayt.", demo_link: "Sizga ham kerakmi?", nav_cat: "Katalog", nav_size: "O‘lchamlar", nav_deliv: "Yetkazib berish", nav_cont: "Aloqa", bag: "Savat",
+  h1: "Toshkentda <span>ayollar kiyimi</span>", lead: "Palto, kostyum, triko va ko‘ylaklar XS–XL o‘lchamlarda. Saytda tanlang va buyurtmani Telegramga yuboring.",
+  btn_cat: "Katalogni ko‘rish", i1: "Toshkentda shourum", i2: "Har kuni 10:00–21:00", i3: "O‘zbekiston bo‘ylab yetkazib berish",
+  deck_hint: "Obrazlarni suring: o‘ngga — yoqdi, chapga — keyingisi", deck_end: "Barcha obrazlarni ko‘rib chiqdingiz", deck_again: "Boshidan ko‘rish", like: "Yoqdi", nope: "Keyingi",
+  favs: n => `Yoqqanlar: ${n} — ko‘rsatish`,
+  cats: { all: "Hammasi", new: "Yangilar", coat: "Palto", suit: "Kostyumlar", knit: "Triko", dress: "Ko‘ylak va bluzkalar", pants: "Shimlar", bag: "Sumkalar", sale: "Chegirmalar", fav: "Yoqqanlar" },
+  cat_h: "Katalog", size_l: "O‘lcham:", sort: ["Odatiy", "Avval arzonlari", "Avval qimmatlari"], empty: "Hech narsa topilmadi. Boshqa o‘lcham yoki bo‘limni tanlang.",
+  isNew: "Yangi", one: "bitta o‘lcham", color: "Rang", size: "O‘lcham", size_link: "O‘lchamlar jadvali", add: "Savatga", added: "Savatga qo‘shildi", pick: "O‘lchamni tanlang", art: "Artikul",
+  sz_h: "O‘lchamni qanday tanlash kerak", sz_p: "Santimetr lenta bilan ko‘krak va son aylanasini o‘lchang va raqamlarni kiriting. Ikki o‘lcham orasida bo‘lsangiz, kattasini oling yoki bizga yozing.",
+  chest: "Ko‘krak, sm", hips: "Son, sm", your: "Sizning o‘lchamingiz", th: ["O‘lcham", "RU", "Ko‘krak", "Bel", "Son"],
+  dl_h: "Yetkazib berish va to‘lov", deliv: [["Toshkent bo‘ylab", "kuryer yoki shourumdan olib ketish"], ["O‘zbekiston bo‘ylab", "BTS yoki pochta orqali"], ["To‘lov", "naqd, karta, Click, Payme"]],
+  ig_h: "Biz Instagramda", ig_go: "Obuna bo‘lish", f_about: "Toshkentda ayollar kiyimi", f_contacts: "Aloqa", f_addr: "Toshkent, aniq manzilni Telegramda yuboramiz", f_social: "Ijtimoiy tarmoqlar",
+  bag_empty: "Savat hozircha bo‘sh. Katalogdan biror narsa qo‘shing.", total: "Jami", send_tg: "Buyurtmani Telegramga yuborish", send_ig: "Instagramga yuborish",
+  note: "Buyurtma matni nusxalanadi — uni chatga qo‘ying.", copied: "Buyurtma nusxalandi — chatga qo‘ying", rm: "Olib tashlash",
+  msg_hi: "Assalomu alaykum! Buyurtma bermoqchiman:", msg_total: "Jami:", sum: "so‘m"
+ },
+ en: {
+  demo: "Demo website for a clothing store.", demo_link: "Want one like this?", nav_cat: "Catalog", nav_size: "Sizes", nav_deliv: "Delivery", nav_cont: "Contacts", bag: "Bag",
+  h1: "Women’s clothing <span>in Tashkent</span>", lead: "Coats, suits, knitwear and dresses in sizes XS–XL. Pick what you like and send the order on Telegram.",
+  btn_cat: "Browse the catalog", i1: "Showroom in Tashkent", i2: "Daily 10:00–21:00", i3: "Delivery across Uzbekistan",
+  deck_hint: "Swipe the looks: right to like, left to skip", deck_end: "You’ve seen all the looks", deck_again: "Start over", like: "Like", nope: "Skip",
+  favs: n => `Liked: ${n} — show`,
+  cats: { all: "All", new: "New in", coat: "Coats", suit: "Suits", knit: "Knitwear", dress: "Dresses & blouses", pants: "Trousers", bag: "Bags", sale: "Sale", fav: "Liked" },
+  cat_h: "Catalog", size_l: "Size:", sort: ["Default", "Price: low to high", "Price: high to low"], empty: "Nothing found. Try another size or section.",
+  isNew: "New", one: "one size", color: "Colour", size: "Size", size_link: "Size chart", add: "Add to bag", added: "Added to bag", pick: "Choose a size", art: "Item",
+  sz_h: "Find your size", sz_p: "Measure your bust and hips with a tape and enter the numbers. If you’re between two sizes, take the larger one or message us.",
+  chest: "Bust, cm", hips: "Hips, cm", your: "Your size", th: ["Size", "RU", "Bust", "Waist", "Hips"],
+  dl_h: "Delivery & payment", deliv: [["In Tashkent", "by courier or pick up at the showroom"], ["Across Uzbekistan", "via BTS or post"], ["Payment", "cash, card, Click, Payme"]],
+  ig_h: "Follow us on Instagram", ig_go: "Follow", f_about: "Women’s clothing in Tashkent", f_contacts: "Contacts", f_addr: "Tashkent, we’ll send the exact address on Telegram", f_social: "Social",
+  bag_empty: "Your bag is empty. Add something from the catalog.", total: "Total", send_tg: "Send order on Telegram", send_ig: "Send on Instagram",
+  note: "The order text will be copied — just paste it into the chat.", copied: "Order copied — paste it into the chat", rm: "Remove",
+  msg_hi: "Hello! I’d like to order:", msg_total: "Total:", sum: "UZS"
+ }
+};
+const LI = { ru: 0, uz: 1, en: 2 };
+const CI = { ru: 1, uz: 2, en: 3 };
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("nafis_lang") || "ru";
+if (!T[lang]) lang = "ru";
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("ru-RU").replace(/,/g, " ") + " " + T[lang].sum;
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let favs = new Set(load("nafis_favs", []));
+let bag = load("nafis_bag", []);
+let filter = { cat: "all", size: null, sort: 0 };
+
+function toast(text) { const el = $("toast"); el.textContent = text; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+
+/* ---------- texts ---------- */
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (typeof v !== "string") return; el.hasAttribute("data-html") ? el.innerHTML = v : el.textContent = v; });
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  document.querySelectorAll(".tg-link").forEach(a => a.href = "https://t.me/" + SHOP.telegram);
+  document.querySelectorAll(".ig-link").forEach(a => a.href = "https://instagram.com/" + SHOP.instagram);
+  $("deliv").innerHTML = t.deliv.map(d => `<div><b>${d[0]}</b><span>${d[1]}</span></div>`).join("");
+  renderTable(); renderCats(); renderTools(); renderGrid(); renderDeck(true); renderBag(); updateFavLink();
+  if (cur !== null) fillSheet();
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; localStorage.setItem("nafis_lang", lang); applyLang(); }));
+
+/* ---------- catalog ---------- */
+function renderCats() {
+  const t = T[lang], first = c => ITEMS.find(i => i.cat === c);
+  const list = [["all", ITEMS[7].id], ["new", ITEMS[3].id], ["coat", first("coat").id], ["suit", first("suit").id], ["knit", first("knit").id], ["dress", first("dress").id], ["pants", first("pants").id], ["bag", first("bag").id], ["sale", null]];
+  if (favs.size) list.splice(1, 0, ["fav", null]);
+  $("cats").innerHTML = list.map(([k, ph]) => `<button class="cat${filter.cat === k ? " on" : ""}" data-c="${k}"><div class="ring${ph ? "" : " txt"}">${ph ? `<img src="${img(ph, 180, 180)}" alt="" loading="lazy">` : `<span>${k === "sale" ? "%" : "♥"}</span>`}</div><small>${t.cats[k]}</small></button>`).join("");
+}
+$("cats").addEventListener("click", e => { const b = e.target.closest(".cat"); if (!b) return; filter.cat = b.dataset.c; renderCats(); renderGrid(); });
+function renderTools() {
+  const t = T[lang];
+  $("tools").innerHTML = `<span class="lbl">${t.size_l}</span>` + ALL.map(s => `<button class="chip${filter.size === s ? " on" : ""}" data-s="${s}">${s}</button>`).join("") +
+    `<select id="sort" aria-label="Sort">${t.sort.map((o, i) => `<option value="${i}"${filter.sort === i ? " selected" : ""}>${o}</option>`).join("")}</select>`;
+}
+$("tools").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter.size = filter.size === b.dataset.s ? null : b.dataset.s; renderTools(); renderGrid(); });
+$("tools").addEventListener("change", e => { if (e.target.id === "sort") { filter.sort = +e.target.value; renderGrid(); } });
+const heartSvg = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.6C1.6 8.2 3.6 4.8 7 4.8c2 0 3.4 1 5 2.9 1.6-1.9 3-2.9 5-2.9 3.4 0 5.4 3.4 4 6.6C19 15.7 12 20 12 20z"/></svg>`;
+function renderGrid() {
+  const t = T[lang], li = LI[lang];
+  let list = ITEMS.map((it, i) => ({ it, i })).filter(({ it, i }) => {
+    const f = filter.cat;
+    if (f === "new" && !it.isNew) return false;
+    if (f === "sale" && !it.old) return false;
+    if (f === "fav" && !favs.has(i)) return false;
+    if (!["all", "new", "sale", "fav"].includes(f) && it.cat !== f) return false;
+    if (filter.size && !it.one && it.out.includes(filter.size)) return false;
+    if (filter.size && it.one) return false;
+    return true;
+  });
+  if (filter.sort === 1) list.sort((a, b) => a.it.price - b.it.price);
+  if (filter.sort === 2) list.sort((a, b) => b.it.price - a.it.price);
+  $("grid").innerHTML = list.length ? list.map(({ it, i }) => `
+    <article class="item" data-i="${i}">
+      <div class="ph"><img src="${img(it.id, 600, 800)}" alt="${it.n[li]}" loading="lazy">${it.alt ? `<img class="alt" src="${img(it.alt, 600, 800)}" alt="" loading="lazy">` : ""}
+        ${it.old ? `<span class="badge sale">−${Math.round((1 - it.price / it.old) * 100)}%</span>` : it.isNew ? `<span class="badge">${t.isNew}</span>` : ""}
+        <button class="heart${favs.has(i) ? " on" : ""}" data-h="${i}" aria-label="Like">${heartSvg}</button></div>
+      <h3>${it.n[li]}</h3>
+      <div class="price${it.old ? " sale" : ""}">${fmt(it.price)}${it.old ? `<s>${fmt(it.old)}</s>` : ""}</div>
+      <div class="meta">${it.colors.map(c => `<span class="dot" style="background:${C[c][0]}"></span>`).join("")}<span>${it.one ? t.one : ALL.filter(s => !it.out.includes(s)).join(" · ")}</span></div>
+    </article>`).join("") : `<div class="empty">${t.empty}</div>`;
+}
+$("grid").addEventListener("click", e => {
+  const h = e.target.closest(".heart");
+  if (h) { e.stopPropagation(); toggleFav(+h.dataset.h); h.classList.toggle("on", favs.has(+h.dataset.h)); h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop"); return; }
+  const it = e.target.closest(".item"); if (it) openSheet(+it.dataset.i);
+});
+function toggleFav(i, on) {
+  const want = on ?? !favs.has(i);
+  want ? favs.add(i) : favs.delete(i);
+  store("nafis_favs", [...favs]); updateFavLink();
+  const hadFav = !!document.querySelector('.cat[data-c="fav"]');
+  if (hadFav !== favs.size > 0) renderCats();
+  if (filter.cat === "fav") renderGrid();
+}
+function updateFavLink() { const a = $("favs-link"); a.hidden = !favs.size; a.textContent = T[lang].favs(favs.size); }
+$("favs-link").addEventListener("click", () => { filter.cat = "fav"; renderCats(); renderGrid(); });
+
+/* ---------- swipe deck (the "wow" on the first screen) ---------- */
+let deckPos = 0;
+function renderDeck(keep) {
+  const deck = $("deck"), li = LI[lang];
+  deck.querySelectorAll(".card").forEach(c => c.remove());
+  if (!keep) deckPos = 0;
+  const left = DECK.slice(deckPos);
+  $("deck-end").classList.toggle("on", !left.length);
+  left.slice(0, 3).reverse().forEach((idx, k, arr) => {
+    const depth = arr.length - 1 - k, it = ITEMS[idx];
+    const c = document.createElement("div");
+    c.className = "card"; c.dataset.i = idx;
+    c.style.backgroundImage = `url(${img(it.id, 880, 1120)})`;
+    c.style.transform = `translateY(${depth * 14}px) scale(${1 - depth * .05})`;
+    c.style.zIndex = 10 - depth;
+    c.innerHTML = `<span class="stamp like">${T[lang].like}</span><span class="stamp nope">${T[lang].nope}</span><div class="cap"><b>${it.n[li]}</b><span>${fmt(it.price)}</span></div>`;
+    deck.appendChild(c);
+  });
+  bindTop();
+}
+function topCard() { const cs = $("deck").querySelectorAll(".card"); return cs[cs.length - 1]; }
+function fly(dir) {
+  const c = topCard(); if (!c || c.dataset.gone) return;
+  c.dataset.gone = 1;
+  const idx = +c.dataset.i;
+  if (dir > 0) { toggleFav(idx, true); const g = document.querySelector(`.heart[data-h="${idx}"]`); if (g) g.classList.add("on"); }
+  c.style.transition = "transform .5s cubic-bezier(.3,.6,.3,1), opacity .5s";
+  c.style.transform = `translate(${dir * 140}%, -40px) rotate(${dir * 28}deg)`;
+  c.style.opacity = 0;
+  c.querySelector(dir > 0 ? ".stamp.like" : ".stamp.nope").style.opacity = 1;
+  deckPos++;
+  setTimeout(() => renderDeck(true), 330);
+}
+function bindTop() {
+  const c = topCard(); if (!c) return;
+  let sx = 0, sy = 0, dx = 0, drag = false, moved = false;
+  const like = c.querySelector(".stamp.like"), nope = c.querySelector(".stamp.nope");
+  c.addEventListener("pointerdown", e => { drag = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; c.style.transition = "none"; c.setPointerCapture(e.pointerId); });
+  c.addEventListener("pointermove", e => {
+    if (!drag) return;
+    dx = e.clientX - sx; const dy = e.clientY - sy;
+    if (Math.abs(dx) > 6) moved = true;
+    c.style.transform = `translate(${dx}px, ${dy * .3}px) rotate(${dx / 18}deg)`;
+    like.style.opacity = Math.max(0, Math.min(1, dx / 90));
+    nope.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  });
+  const end = () => {
+    if (!drag) return; drag = false;
+    if (Math.abs(dx) > 100) return fly(dx > 0 ? 1 : -1);
+    c.style.transition = ""; c.style.transform = ""; like.style.opacity = nope.style.opacity = 0;
+    if (!moved) openSheet(+c.dataset.i);
+  };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+}
+$("like").addEventListener("click", () => fly(1));
+$("nope").addEventListener("click", () => fly(-1));
+$("deck-again").addEventListener("click", () => renderDeck(false));
+
+/* ---------- product sheet ---------- */
+let cur = null, pick = { color: null, size: null, ph: 0 };
+function openSheet(i) {
+  cur = i; const it = ITEMS[i];
+  pick = { color: it.colors[0], size: it.one ? "—" : null, ph: 0 };
+  fillSheet(); $("sheet").scrollTop = 0;
+  ["sheet", "veil", "x"].forEach(id => $(id).classList.add("on")); document.body.style.overflow = "hidden";
+  if (!(history.state && history.state.card)) history.pushState({ card: 1 }, "");
+}
+function hideSheet() { ["sheet", "veil", "x"].forEach(id => $(id).classList.remove("on")); document.body.style.overflow = ""; cur = null; }
+function closeSheet() { if (cur === null) return; hideSheet(); if (history.state && history.state.card) history.back(); }
+addEventListener("popstate", () => { if (cur !== null) hideSheet(); });
+function fillSheet() {
+  const it = ITEMS[cur], t = T[lang], li = LI[lang], phs = [it.id, it.alt].filter(Boolean);
+  $("sheet").innerHTML = `
+    <div class="gal"><img src="${img(phs[pick.ph], 900, 1200)}" alt="${it.n[li]}">
+      ${phs.length > 1 ? `<div class="thumbs">${phs.map((p, k) => `<button data-ph="${k}" class="${k === pick.ph ? "on" : ""}"><img src="${img(p, 120, 160)}" alt=""></button>`).join("")}</div>` : ""}</div>
+    <div class="in">
+      <span class="art">${t.art} ${it.art}</span>
+      <h3>${it.n[li]}</h3>
+      <div class="price${it.old ? " sale" : ""}">${fmt(it.price)}${it.old ? `<s>${fmt(it.old)}</s>` : ""}</div>
+      <p class="desc">${it.d[li]}</p>
+      <div class="opt-h"><span>${t.color}: ${C[pick.color][CI[lang]]}</span></div>
+      <div class="colors">${it.colors.map(c => `<button data-c="${c}" class="${c === pick.color ? "on" : ""}"><span class="dot" style="background:${C[c][0]}"></span>${C[c][CI[lang]]}</button>`).join("")}</div>
+      ${it.one ? "" : `<div class="opt-h"><span>${t.size}</span><a href="#sizes" id="to-sizes">${t.size_link}</a></div>
+      <div class="szs" id="szs">${ALL.map(s => `<button data-s="${s}" class="${s === pick.size ? "on" : ""}" ${it.out.includes(s) ? "disabled" : ""}>${s}</button>`).join("")}</div>`}
+      <div class="add"><button class="btn main" id="add">${t.add} · ${fmt(it.price)}</button></div>
+    </div>`;
+}
+$("sheet").addEventListener("click", e => {
+  const it = ITEMS[cur]; if (!it) return;
+  const ph = e.target.closest("[data-ph]"); if (ph) { pick.ph = +ph.dataset.ph; fillSheet(); return; }
+  const c = e.target.closest(".colors button"); if (c) { pick.color = c.dataset.c; fillSheet(); return; }
+  const s = e.target.closest(".szs button"); if (s && !s.disabled) { pick.size = s.dataset.s; fillSheet(); return; }
+  if (e.target.id === "to-sizes") { e.preventDefault(); closeSheet(); setTimeout(() => $("sizes").scrollIntoView({ behavior: "smooth" }), 350); return; }
+  if (e.target.closest("#add")) {
+    if (!pick.size) { const z = $("szs"); z.classList.remove("shake"); void z.offsetWidth; z.classList.add("shake"); toast(T[lang].pick); return; }
+    const key = `${cur}|${pick.color}|${pick.size}`, row = bag.find(r => r.k === key);
+    row ? row.q++ : bag.push({ k: key, i: cur, c: pick.color, s: pick.size, q: 1 });
+    store("nafis_bag", bag); renderBag(); closeSheet(); toast(T[lang].added);
+    const b = $("bagbtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  }
+});
+$("veil").addEventListener("click", () => { closeSheet(); closeBag(); });
+$("x").addEventListener("click", closeSheet);
+addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeBag(); } });
+// swipe the open card left or right to close it (phones)
+(() => {
+  const d = $("sheet"), veil = $("veil");
+  let sx = 0, sy = 0, dx = 0, horiz = null;
+  d.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; horiz = null; }, { passive: true });
+  d.addEventListener("touchmove", e => {
+    const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if (horiz === null && (Math.abs(mx) > 10 || Math.abs(my) > 10)) { horiz = Math.abs(mx) > Math.abs(my) * 1.2; if (horiz) d.style.transition = veil.style.transition = "none"; }
+    if (!horiz) return;
+    e.preventDefault(); dx = mx;
+    d.style.transform = matchMedia("(max-width: 720px)").matches ? `translateX(${dx}px)` : `translate(calc(-50% + ${dx}px), -50%)`;
+    veil.style.opacity = Math.max(0, 1 - Math.abs(dx) / d.offsetWidth);
+  }, { passive: false });
+  d.addEventListener("touchend", () => {
+    if (!horiz) return;
+    d.style.transition = veil.style.transition = ""; veil.style.opacity = "";
+    if (Math.abs(dx) > Math.min(110, d.offsetWidth * .25)) {
+      d.style.transform = matchMedia("(max-width: 720px)").matches ? `translateX(${dx > 0 ? 100 : -100}%)` : `translate(${dx > 0 ? 60 : -160}%, -50%)`;
+      closeSheet();
+      setTimeout(() => { d.style.transition = "none"; d.style.transform = ""; void d.offsetWidth; d.style.transition = ""; }, 460);
+    } else d.style.transform = "";
+    horiz = null;
+  });
+})();
+
+/* ---------- bag ---------- */
+function openBag() { $("bag").classList.add("on"); $("veil").classList.add("on"); document.body.style.overflow = "hidden"; }
+function closeBag() { if (!$("bag").classList.contains("on")) return; $("bag").classList.remove("on"); if (cur === null) { $("veil").classList.remove("on"); document.body.style.overflow = ""; } }
+$("bagbtn").addEventListener("click", openBag);
+$("bag-x").addEventListener("click", closeBag);
+const bagTotal = () => bag.reduce((s, r) => s + ITEMS[r.i].price * r.q, 0);
+function renderBag() {
+  const t = T[lang], li = LI[lang];
+  $("bagn").textContent = bag.reduce((s, r) => s + r.q, 0);
+  if (!bag.length) { $("bag-list").innerHTML = `<div class="bag-empty">${t.bag_empty}</div>`; $("bag-f").innerHTML = ""; return; }
+  $("bag-list").innerHTML = bag.map((r, k) => { const it = ITEMS[r.i]; return `
+    <div class="row"><img src="${img(it.id, 160, 210)}" alt="">
+      <div><b>${it.n[li]}</b><small>${C[r.c][CI[lang]]}${it.one ? "" : " · " + r.s} · ${t.art} ${it.art}</small>
+        <div class="price" style="font-size:15px;margin-top:4px">${fmt(it.price * r.q)}</div>
+        <div class="ctl"><div class="qty"><button data-q="${k}" data-d="-1">−</button><span>${r.q}</span><button data-q="${k}" data-d="1">+</button></div><button class="rm" data-rm="${k}">${t.rm}</button></div></div></div>`; }).join("");
+  $("bag-f").innerHTML = `<div class="total"><span>${t.total}</span><span>${fmt(bagTotal())}</span></div>
+    <button class="btn main" id="send-tg">${t.send_tg}</button><button class="btn line" id="send-ig">${t.send_ig}</button><div class="note">${t.note}</div>`;
+}
+$("bag-list").addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"), rm = e.target.closest("[data-rm]");
+  if (q) { const r = bag[+q.dataset.q]; r.q += +q.dataset.d; if (r.q < 1) bag.splice(+q.dataset.q, 1); }
+  else if (rm) bag.splice(+rm.dataset.rm, 1); else return;
+  store("nafis_bag", bag); renderBag();
+});
+function orderText() {
+  const t = T[lang], li = LI[lang];
+  return [t.msg_hi, ...bag.map((r, k) => { const it = ITEMS[r.i]; return `${k + 1}. ${it.n[li]} (${it.art}) — ${C[r.c][CI[lang]]}${it.one ? "" : ", " + r.s} × ${r.q} — ${fmt(it.price * r.q)}`; }), `${t.msg_total} ${fmt(bagTotal())}`].join("\n");
+}
+$("bag-f").addEventListener("click", e => {
+  const tg = e.target.closest("#send-tg"), ig = e.target.closest("#send-ig"); if (!tg && !ig) return;
+  navigator.clipboard?.writeText(orderText()).then(() => toast(T[lang].copied)).catch(() => {});
+  window.open(tg ? "https://t.me/" + SHOP.telegram : "https://ig.me/m/" + SHOP.instagram, "_blank", "noopener");
+});
+
+/* ---------- sizes ---------- */
+function renderTable() {
+  const t = T[lang];
+  $("sztable").innerHTML = `<tr>${t.th.map(h => `<th>${h}</th>`).join("")}</tr>` + SIZE_TABLE.map(r => `<tr data-s="${r[0]}">${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+  calcSize();
+}
+function calcSize() {
+  const ch = +$("in-chest").value, hp = +$("in-hips").value;
+  const idx = (v, col) => { if (!v) return -1; const k = SIZE_TABLE.findIndex(r => v <= +r[col].split("–")[1]); return k < 0 ? 4 : k; };
+  const k = Math.max(idx(ch, 2), idx(hp, 4));
+  $("res").textContent = k < 0 ? "—" : SIZE_TABLE[k][0];
+  document.querySelectorAll("#sztable tr[data-s]").forEach((tr, j) => tr.classList.toggle("hit", j === k));
+}
+$("in-chest").addEventListener("input", calcSize); $("in-hips").addEventListener("input", calcSize);
+
+/* ---------- instagram strip ---------- */
+$("ig").innerHTML = IG.map(id => `<a class="ig-link" href="https://instagram.com/${SHOP.instagram}" target="_blank" rel="noopener"><img src="${img(id, 400, 400)}" alt="" loading="lazy"></a>`).join("");
+
+applyLang();
+</script>
+</body>
+</html>

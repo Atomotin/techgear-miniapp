@@ -209,8 +209,8 @@
     h1 { font-size: clamp(44px, 13vw, 64px); }
     .hint { display: none; }
     .sheet-wrap { align-items: end; padding: 0; }
-    .sheet { grid-template-columns: minmax(0, 1fr); border-radius: 24px 24px 0 0; max-height: 94svh; transform: translateY(100%); }
-    .sheet .big { min-height: 0; aspect-ratio: 4 / 3; margin: 12px 12px 0; border-radius: 18px; }
+    .sheet { display: block; border-radius: 24px 24px 0 0; max-height: 94svh; max-height: 94dvh; transform: translateY(100%); -webkit-overflow-scrolling: touch; }
+    .sheet .big { display: block; min-height: 0; height: min(68vw, 42svh); margin: 12px 12px 0; border-radius: 18px; }
     .sheet .sizes { margin-top: 18px; }
     .sheet .total { margin: 16px 0; }
     .sheet .body { padding: 24px 20px 22px; }

@@ -41,10 +41,13 @@ const SUPABASE_STORAGE_URL = SUPABASE_ENABLED ? `${SUPABASE_URL}/storage/v1` : "
 const SUPABASE_UPLOAD_BUCKET = normalizeString(process.env.SUPABASE_STORAGE_BUCKET || "techgear-assets") || "techgear-assets";
 const PUBLIC_BASE_URL = String(process.env.PUBLIC_BASE_URL || "").trim().replace(/\/+$/, "");
 const RAILWAY_DEPLOYMENT = Boolean(process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID || process.env.RAILWAY_SERVICE_ID);
-const TRUST_PROXY = parseBooleanEnv(process.env.TRUST_PROXY, RAILWAY_DEPLOYMENT);
+// Vercel runs server.js as a serverless function (api/index.js) instead of a
+// long-lived process: see handleServerlessRequest at the bottom.
+const VERCEL_DEPLOYMENT = Boolean(process.env.VERCEL);
+const TRUST_PROXY = parseBooleanEnv(process.env.TRUST_PROXY, RAILWAY_DEPLOYMENT || VERCEL_DEPLOYMENT);
 const REQUIRE_PERSISTENT_ADMIN_STORAGE = parseBooleanEnv(
   process.env.REQUIRE_PERSISTENT_ADMIN_STORAGE,
-  RAILWAY_DEPLOYMENT || process.env.NODE_ENV === "production"
+  RAILWAY_DEPLOYMENT || VERCEL_DEPLOYMENT || process.env.NODE_ENV === "production"
 );
 const TELEGRAM_BOT_TOKEN = String(process.env.TELEGRAM_BOT_TOKEN || "").trim();
 const CONFIGURED_TELEGRAM_WEBHOOK_SECRET = String(process.env.TELEGRAM_WEBHOOK_SECRET || "").trim();
@@ -666,7 +669,8 @@ const handleApi = createApiHandler({
   telegramWebhookSecret: TELEGRAM_WEBHOOK_SECRET,
   handleTelegramUpdate: telegramService.handleTelegramUpdate,
   notifyOrderCreated: telegramService.notifyOrderCreated,
-  notifyOrderStatusUpdate: telegramService.notifyOrderStatusUpdate
+  notifyOrderStatusUpdate: telegramService.notifyOrderStatusUpdate,
+  runInBackground
 });
 
 const { serveStatic } = createStaticHandler({
@@ -700,17 +704,69 @@ async function requestListener(req, res) {
   }
 }
 
+const WEBHOOK_SECRET_IS_CONFIGURED = TELEGRAM_WEBHOOK_SECRET === CONFIGURED_TELEGRAM_WEBHOOK_SECRET;
+
+function configureTelegramBot() {
+  if (CONFIGURED_TELEGRAM_WEBHOOK_SECRET && !WEBHOOK_SECRET_IS_CONFIGURED) {
+    console.warn("TELEGRAM_WEBHOOK_SECRET contains characters Telegram does not allow; using a generated secret instead");
+  }
+  // Serverless instances run side by side: a secret generated per instance
+  // would reject updates signed with another instance's secret.
+  if (VERCEL_DEPLOYMENT && TELEGRAM_BOT_ENABLED && !WEBHOOK_SECRET_IS_CONFIGURED) {
+    console.error("TELEGRAM_WEBHOOK_SECRET must be set on Vercel (A-Z, a-z, 0-9, _ and -); the webhook is not registered");
+    return Promise.resolve();
+  }
+  return telegramService.configureTelegramBot({ telegramWebhookSecret: TELEGRAM_WEBHOOK_SECRET })
+    .catch((error) => console.error("Failed to configure Telegram bot:", error));
+}
+
+// Keeps a serverless function alive until a background promise settles.
+// Vercel exposes waitUntil through this request context (the same one
+// @vercel/functions reads); elsewhere the process lives on anyway.
+function runInBackground(promise) {
+  const context = globalThis[Symbol.for("@vercel/request-context")]?.get?.();
+  if (typeof context?.waitUntil === "function") {
+    context.waitUntil(Promise.resolve(promise).catch(() => {}));
+  }
+}
+
+let serverlessReady = null;
+
+async function handleServerlessRequest(req, res) {
+  // Without Supabase there is nowhere to keep data on Vercel (read-only disk).
+  // Answer 404 like a static site, so the storefront falls back to demo mode.
+  if (!SUPABASE_ENABLED) {
+    sendJson(res, 404, { error: "Not found" });
+    return;
+  }
+
+  if (!serverlessReady) {
+    serverlessReady = storage.init().catch((error) => {
+      serverlessReady = null;
+      throw error;
+    });
+    // Once per cold start; setWebhook with the same URL and secret is harmless.
+    runInBackground(configureTelegramBot());
+  }
+
+  try {
+    await serverlessReady;
+  } catch (error) {
+    console.error("Failed to initialize storage:", error);
+    sendJson(res, 502, { error: "Ошибка хранилища данных. Попробуйте позже." });
+    return;
+  }
+
+  await requestListener(req, res);
+}
+
 async function main() {
   ensureDataFiles();
   await storage.init();
   http.createServer(requestListener).listen(PORT, HOST, () => {
     // Configure the bot after listening, so a slow Telegram API cannot
     // delay startup or fail the deploy health check.
-    telegramService.configureTelegramBot({ telegramWebhookSecret: TELEGRAM_WEBHOOK_SECRET })
-      .catch((error) => console.error("Failed to configure Telegram bot:", error));
-    if (CONFIGURED_TELEGRAM_WEBHOOK_SECRET && CONFIGURED_TELEGRAM_WEBHOOK_SECRET !== TELEGRAM_WEBHOOK_SECRET) {
-      console.warn("TELEGRAM_WEBHOOK_SECRET contains characters Telegram does not allow; using a generated secret instead");
-    }
+    configureTelegramBot();
     console.log(`TechGear server running at http://localhost:${PORT}`);
     console.log(`Admin panel: http://localhost:${PORT}/admin`);
     console.log(`Storage mode: ${storage.mode}`);
@@ -718,7 +774,11 @@ async function main() {
   });
 }
 
-main().catch((error) => {
-  console.error("Failed to start server:", error);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  });
+}
+
+module.exports = { handleServerlessRequest };

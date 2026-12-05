@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Асрор Бекпулатов — веб-разработчик</title>
-<meta name="description" content="Сайты и магазины в Telegram для бизнеса.">
+<title>asror.dev — сайты, монтаж, боты</title>
+<meta name="description" content="Сайты, магазины в Telegram, боты и видеомонтаж для бизнеса.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asror-dev.vercel.app/">
-<meta property="og:title" content="Асрор Бекпулатов — сайты и магазины, которые принимают заказы">
-<meta property="og:description" content="Магазины в Telegram и сайты для бизнеса. Заказы приходят вам сразу — с телефоном и адресом. Первая неделя бесплатно.">
+<meta property="og:title" content="asror.dev — сайты, монтаж, боты">
+<meta property="og:description" content="Сайты и магазины в Telegram, боты, монтаж видео: интервью, Reels, реклама. Первая неделя сайта — бесплатно.">
 <meta property="og:image" content="https://asror-dev.vercel.app/media/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,22 +47,18 @@
   .hero { padding: 72px 28px 40px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: end; }
   .hero h1 { font-size: clamp(44px, 7.4vw, 104px); line-height: .95; letter-spacing: -.045em; font-weight: 800; }
   .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero .lead { font-size: 20px; max-width: 34ch; color: #2e2640; margin-top: 26px; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin-bottom: -.1em; }
+  .hero h1 .w > span { display: inline-block; transform: translateY(110%) rotate(4deg); animation: rise 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(var(--i) * 75ms + 120ms); }
+  @keyframes rise { to { transform: none; } }
+  .hero-side, .hero .mono { opacity: 0; animation: fadeup .8s ease forwards .9s; }
+  @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .hero-side { display: grid; gap: 18px; justify-items: start; }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 4px #2fb34422; }
-  .listen { display: flex; align-items: center; gap: 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 999px; padding: 10px 20px 10px 10px; cursor: pointer; font: 600 15px "Onest"; transition: transform .15s; }
-  .listen:hover { transform: translateY(-2px); }
-  .listen .play { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-  .wave { display: flex; gap: 3px; align-items: center; height: 18px; }
-  .wave b { width: 3px; height: 4px; background: currentColor; border-radius: 2px; opacity: .6; }
-  .listen.playing .wave b { animation: w 0.9s ease-in-out infinite; }
-  .wave b:nth-child(2){animation-delay:.1s}.wave b:nth-child(3){animation-delay:.25s}.wave b:nth-child(4){animation-delay:.05s}.wave b:nth-child(5){animation-delay:.3s}.wave b:nth-child(6){animation-delay:.15s}.wave b:nth-child(7){animation-delay:.2s}
-  @keyframes w { 0%,100%{height:4px} 50%{height:18px;opacity:1} }
   .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
   .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; padding: 14px 0; margin-top: 36px; }
-  .marquee div { display: inline-block; animation: mq 32s linear infinite; }
+  .marquee div { display: inline-block; will-change: transform; }
   .marquee span { font: 500 14px "JetBrains Mono", monospace; margin-right: 38px; color: var(--muted); }
   .marquee span::before { content: "✳ "; color: var(--accent); }
   @keyframes mq { to { transform: translateX(-50%); } }
@@ -86,6 +82,21 @@
   /* project grid: live previews, details on click */
   .pgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
   .pgrid > .pcard { width: calc((100% - 44px) / 3); min-width: 0; }
+  /* category tabs */
+  .ptabs { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin: -14px 0 36px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px #2a1f3d66; }
+  .ptabs button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; font: 600 16px "Onest"; color: var(--muted); padding: 12px 22px; border-radius: 999px; display: flex; align-items: center; gap: 10px; transition: color .3s; }
+  .ptabs button.on { color: #fff; }
+  .ptabs button sup { font: 500 11px "JetBrains Mono"; opacity: .7; }
+  .ptabs .pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 10px 26px -10px var(--accent); transition: transform .55s cubic-bezier(.3,1.35,.4,1), width .55s cubic-bezier(.3,1.35,.4,1); }
+  /* video tab: justified rows, each card as wide as its video is */
+  .pgrid.vids { --b: 260px; justify-content: flex-start; }
+  .pgrid.vids > .pcard { width: auto; flex: var(--r) 1 calc(var(--r) * var(--b)); }
+  .pgrid.vids .vid { aspect-ratio: var(--r); background-color: #111; }
+  .pgrid.vids .row { flex-wrap: wrap; row-gap: 4px; }
+  .pgrid.vids h4 { white-space: nowrap; }
+  .pcard .vid .ply { position: absolute; left: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; background: #fffe; display: grid; place-items: center; box-shadow: 0 8px 20px -8px #0008; transition: transform .3s cubic-bezier(.3,1.5,.4,1); }
+  .pcard:hover .vid .ply { transform: scale(1.15); }
+  .pcard .vid .ply svg { margin-left: 3px; }
   .pcard { display: block; text-align: left; cursor: pointer; outline: none; }
   .pcard .vid { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #ddd5ea center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
   .pcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -101,6 +112,7 @@
   .pmodal.on { opacity: 1; pointer-events: auto; }
   .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: var(--card); border-radius: 20px; box-shadow: 0 40px 100px -30px #000a; transform: translateY(24px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.15); }
   .pmodal.on .pbox { transform: none; }
+  .pmodal.tall .pbox { width: min(430px, 100%); }
   .pbox video { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #ddd5ea; }
   .pbox .in { padding: 26px 30px 30px; }
   .pbox h3 { font-size: 32px; letter-spacing: -.03em; }
@@ -121,6 +133,19 @@
   .offer .go:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px #7a52e0; }
 
   /* services */
+  .svc-tog { width: 100%; display: flex; align-items: center; gap: 18px; background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; cursor: pointer; text-align: left; color: var(--ink); font: 700 clamp(28px, 4vw, 48px) "Onest"; letter-spacing: -.035em; line-height: 1; }
+  .svc-tog .mono { margin-left: auto; }
+  .svc-tog i { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--ink); position: relative; color: var(--ink); transition: transform .5s cubic-bezier(.16,1,.3,1), background .2s, color .2s, border-color .2s; }
+  .svc-tog i::before, .svc-tog i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+  .svc-tog i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-tog:hover i { background: var(--ink); color: var(--bg); }
+  .svc-tog[aria-expanded="true"] i { transform: rotate(135deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+  .svc-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.16,1,.3,1); }
+  .svc-wrap > div { overflow: hidden; min-height: 0; }
+  .svc-wrap.open { grid-template-rows: 1fr; }
+  .svc-wrap .svc div { opacity: 0; transform: translateY(16px); transition: opacity .4s, transform .5s cubic-bezier(.16,1,.3,1), background .2s; }
+  .svc-wrap.open .svc div { opacity: 1; transform: none; }
+  .svc-wrap.open .svc div:nth-child(2) { transition-delay: .05s; } .svc-wrap.open .svc div:nth-child(3) { transition-delay: .1s; } .svc-wrap.open .svc div:nth-child(4) { transition-delay: .15s; } .svc-wrap.open .svc div:nth-child(5) { transition-delay: .2s; } .svc-wrap.open .svc div:nth-child(6) { transition-delay: .25s; }
   .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .svc div { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
   .svc div:hover { background: var(--card); }
@@ -187,6 +212,10 @@
     .pgrid { gap: 22px 12px; }
     .pgrid > .pcard { width: calc((100% - 12px) / 2); }
     .pcard .vid { border-radius: 10px; }
+    .pgrid.vids > .pcard { flex: none; width: 100%; }
+    .pgrid.vids > .pcard.vert { width: calc(50% - 6px); order: 1; }
+    .pcard .vid .ply { width: 34px; height: 34px; left: 10px; bottom: 10px; }
+    .ptabs { margin: -6px 0 24px; } .ptabs button { font-size: 14px; padding: 10px 14px; gap: 6px; }
     .pcard .row { margin-top: 9px; }
     .pcard h4 { font-size: 16px; overflow-wrap: anywhere; }
     .pcard .t { display: none; }
@@ -218,8 +247,8 @@
   @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
     html.has-cur, html.has-cur * { cursor: none !important; }
     .cur, .cur-dot { display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); }
-    .cur-dot { width: 5px; height: 5px; background: var(--accent); }
-    .cur { width: 22px; height: 22px; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: width .25s, height .25s, background .25s, border-color .25s, opacity .2s; font: 600 11px "Onest"; color: #fff; white-space: nowrap; }
+    .cur-dot { width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 0 1.5px #fff; }
+    .cur { width: 18px; height: 18px; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: width .25s, height .25s, background .25s, border-color .25s, opacity .2s; font: 600 11px "Onest"; color: #fff; white-space: nowrap; }
     .cur span { opacity: 0; transition: opacity .15s; }
     .cur.link { width: 36px; height: 36px; border-color: var(--accent); background: #7a52e01a; }
     .cur.label { width: 74px; height: 74px; background: var(--accent); border-color: var(--accent); }
@@ -229,7 +258,7 @@
     .mag { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); will-change: transform; }
     .mag.pull { transition: transform .12s linear; }
   }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .cur { transition: width .25s, height .25s, background .25s !important; } .mag { transition: transform .3s ease !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .hero h1 .w > span { transform: none; } .hero-side, .hero .mono { opacity: 1; } .cur { transition: width .25s, height .25s, background .25s !important; } .mag { transition: transform .3s ease !important; } }
 </style>
 </head>
 <body>
@@ -248,17 +277,11 @@
 <main id="top">
   <div class="wrap hero">
     <div>
-      <div class="mono" data-i="kicker">Веб-разработчик</div>
-      <h1 data-i="h1" data-html>Сайты и магазины, которые принимают заказы за вас</h1>
-      <p class="lead" data-i="lead">Заказы приходят вам прямо в Telegram.</p>
+      <div class="mono" data-i="kicker">Сайты · Монтаж · Боты</div>
+      <h1 data-i="h1" data-html>Сайты, монтаж и всё, что нужно вашему бизнесу</h1>
     </div>
     <div class="hero-side">
       <div class="status"><i></i><span data-i="status">Беру новые проекты</span></div>
-      <button class="listen" id="listen" aria-label="Play intro">
-        <span class="play"><svg width="12" height="14" viewBox="0 0 12 14"><path id="pi" d="M0 0l12 7-12 7z" fill="#fff"/></svg></span>
-        <span data-i="listen">Послушать обо мне · 24 сек</span>
-        <span class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
-      </button>
       <a class="btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
     </div>
   </div>
@@ -278,41 +301,24 @@
     </div>
   </section>
 
-  <!-- featured -->
   <section class="wrap" id="work">
-    <div class="sec-head"><h2 data-i="feat_h">Главный проект</h2></div>
-    <div class="feature reveal">
-      <div class="phone"><video id="demo" src="media/demo-ru.mp4" poster="media/techgear-m.jpg" muted loop playsinline autoplay></video>
-        <button class="sound" id="snd" data-i="sound">🔊 со звуком</button></div>
-      <div>
-        <h3 data-i="tg_h">TechGear.uz — мой магазин внутри Telegram</h3>
-        <p data-i="tg_p">Магазин аксессуаров для компьютера. Открывается прямо в Telegram — скачивать ничего не нужно. Клиент выбирает товар и цвет, оформляет заказ, а мне сразу приходит уведомление. В админке видно все заказы и их статус. Магазин принимает реальные заказы.</p>
-        <div class="facts">
-          <div><b>Mini App</b><span data-i="f1">в Telegram</span></div>
-          <div><b>CRM</b><span data-i="f2">заказов в админке</span></div>
-          <div><b>RU / UZ</b><span data-i="f3">интерфейс</span></div>
-        </div>
-        <a class="btn" href="https://techgear-miniapp.vercel.app" target="_blank" rel="noopener"><span data-i="try">Открыть демо магазина</span> ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-top:0">
     <div class="sec-head"><h2 data-i="work_h">Другие работы</h2><span class="mono" data-i="more_hint">Нажмите — подробнее</span></div>
+    <div class="ptabs" id="ptabs"><span class="pill"></span><button data-c="web" class="on"><span data-i="tab_web">Сайты и боты</span><sup></sup></button><button data-c="video"><span data-i="tab_video">Видео и монтаж</span><sup></sup></button></div>
     <div class="pgrid" id="pgrid"></div>
   </section>
 
 
   <section class="wrap" id="services">
-    <div class="sec-head"><h2 data-i="svc_h">Что я делаю</h2></div>
-    <div class="svc" id="svc"></div>
+    <button class="svc-tog" id="svc-tog" type="button" aria-expanded="false" aria-controls="svc-wrap"><span data-i="svc_h">Что я делаю</span><span class="mono" id="svc-n"></span><i></i></button>
+    <div class="svc-wrap" id="svc-wrap"><div><div class="svc" id="svc"></div></div></div>
   </section>
 
   <section class="wrap" id="price" style="padding-top:0">
-    <div class="sec-head"><h2 data-i="calc_h">Сколько стоит сайт</h2><span class="mono" data-i="calc_hint">3 клика — и цена</span></div>
+    <div class="sec-head"><h2 data-i="calc_h">Сколько это стоит</h2><span class="mono" data-i="calc_hint">3 клика — и цена</span></div>
     <div class="calc reveal">
       <div>
-        <fieldset><legend data-i="q1">Что нужно?</legend><div class="opts" id="q-type"></div></fieldset>
+        <fieldset><legend data-i="q0">Что нужно?</legend><div class="opts" id="q-kind"></div></fieldset>
+        <fieldset><legend data-i="q1">Тип</legend><div class="opts" id="q-type"></div></fieldset>
         <fieldset><legend data-i="q2">Языки</legend><div class="opts" id="q-lang"></div></fieldset>
         <fieldset><legend data-i="q3">Дополнительно</legend><div class="opts" id="q-add"></div></fieldset>
       </div>
@@ -329,7 +335,7 @@
 
   <section class="wrap" id="contact">
     <div class="contact reveal">
-      <h2 data-i="c_h" data-html>Напишите мне — обсудим ваш сайт</h2>
+      <h2 data-i="c_h" data-html>Напишите мне — обсудим ваш проект</h2>
       <div class="clinks">
         <a href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram <span>@atomotin ↗</span></a>
         <a href="tel:+998946411010"><span data-i="phone" style="font:inherit;color:inherit">Телефон</span> <span>+998 94 641 10 10</span></a>
@@ -340,7 +346,7 @@
     </div>
   </section>
 </main>
-<footer class="wrap mono"><span>© 2026 Asror Bekpulatov</span><a href="https://www.instagram.com/_asror_b/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @_asror_b ↗</a><span data-i="made">Сделано вручную</span></footer>
+<footer class="wrap mono"><span>© 2026 asror.dev</span><a href="https://www.instagram.com/_asror_b/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @_asror_b ↗</a><span data-i="made">Сделано вручную</span></footer>
 
 <div class="pmodal" id="pmodal" role="dialog" aria-modal="true"><div class="pbox">
   <button class="x" id="pm-x" aria-label="Close">×</button>
@@ -350,25 +356,23 @@
 </div></div>
 <div class="cur" id="cur"><span></span></div><div class="cur-dot" id="cur-dot"></div>
 <a class="mcta" id="mcta" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
-<audio id="intro" preload="none"></audio>
 
 <script>
 const T = {
  ru: {
-  nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Веб-разработчик",
-  h1:"Сайты и магазины, которые принимают заказы за вас",
-  lead:"Заказы приходят вам прямо в Telegram.",
-  status:"Беру новые проекты", listen:"Послушать обо мне · 24 сек", write:"Написать в Telegram",
-  feat_h:"Главный проект", sound:"🔊 со звуком", tg_h:"TechGear.uz — мой магазин внутри Telegram",
-  tg_p:"Мой магазин аксессуаров прямо в Telegram. Клиент выбирает товар и заказывает за минуту, заказ сразу приходит мне.",
-  f1:"в Telegram", f2:"заказов в админке", f3:"интерфейс", try:"Открыть демо магазина",
-  work_h:"Другие работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", how_h:"Как работаем",
-  c_h:"Напишите мне — обсудим ваш сайт", phone:"Телефон", made:"Сделано вручную",
+  nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
+  h1:"<em>Сайты</em>, <em>монтаж</em> и всё, что нужно вашему бизнесу",
+  status:"Беру новые проекты", write:"Написать в Telegram",
+  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", svc_n:"услуг", how_h:"Как работаем",
+  c_h:"Напишите мне — обсудим ваш проект", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
   of_steps:["Делаю сайт на ваших фото и ценах","Ставите ссылку в шапку Instagram — неделю сайт работает бесплатно","Понравится — договоримся о цене. Нет — просто уберёте ссылку"],
-  mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Монтаж видео","Reels","Интервью","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
+   { name:"Kóz Tiymesin", key:"interview", cat:"video", r:1.778, tag:"Монтаж интервью", client:true, url:"https://www.youtube.com/@KózTiymesin", full:"media/interview.mp4", go:"Канал на YouTube", code:false, desc:"Интервью на час для YouTube-канала: монтаж с 3 камер, чистый звук, анимированное интро, плашки с именами, кнопка подписки. Это первые 75 секунд, со звуком." },
+   { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Рекламный ролик", client:false, url:"", full:"media/demo-ru.mp4", code:false, desc:"Вертикальный ролик для моего магазина: запись экрана, анимированные титры, озвучка." },
+   { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Мой магазин аксессуаров внутри Telegram: каталог, корзина, заказ за минуту, админка со всеми заказами. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Сайт цветочного магазина: 3D-роза, букеты с ценами, заказ в Telegram или Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Сайт магазина серебра: 3D-кольцо, каталог, подбор размера, заказ в Telegram." },
@@ -377,32 +381,34 @@ const T = {
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня и разбор каждого ответа." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов: аккаунты, загрузка и скачивание." },
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Голосовой помощник для ноутбука: открывает программы, включает музыку." }],
-  svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["AI-функции","чат-помощник, голос"]],
+  svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["Видеомонтаж","интервью, Reels, реклама"]],
   steps:[["Созвон","15 минут о вашем бизнесе"],["Бесплатное демо","на ваших товарах"],["Запуск","подключаю и обучаю"]],
-  calc_h:"Сколько стоит сайт", calc_hint:"3 клика — и цена", q1:"Что нужно?", q2:"Языки", q3:"Дополнительно",
+  calc_h:"Сколько это стоит", calc_hint:"3 клика — и цена", q0:"Что нужно?", q1:"Тип", q2:"Языки", q3:"Дополнительно",
   r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену скажу после короткого разговора.",
   days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
   types:{ tg:["Магазин в Telegram","каталог, корзина, админка"], bot:["Telegram-бот","заявки и ответы"], landing:["Лендинг","одна продающая страница"], site:["Сайт для бизнеса","до 5 страниц"], shop:["Интернет-магазин","каталог, корзина, оплата"] },
   langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
   adds:{ admin:["Админка и CRM","статусы, ответственные"], pay:["Онлайн-оплата","Click, Payme"], ai:["AI-помощник","отвечает клиентам"] },
   incl:["Заявки сразу в Telegram","Первая неделя бесплатно"],
+  kinds:{ web:["Сайт или бот",""], video:["Монтаж видео",""] },
+  vtypes:{ reel:["Reels до 60 сек","один ролик"], ad:["Рекламный ролик","титры, музыка, озвучка"], interview:["Интервью / подкаст","до 1 часа, несколько камер"], pack:["10 Reels в месяц","$12 за ролик"] },
+  incl_v:["Музыка и титры","Готовый файл в Telegram"], monthly:"каждый месяц",
   msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно"
  },
  en: {
-  nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Web developer",
-  h1:"Websites and stores that take orders for you",
-  lead:"Orders come straight to your Telegram.",
-  status:"Available for new projects", listen:"Listen about me · 22 sec", write:"Message on Telegram",
-  feat_h:"Featured project", sound:"🔊 sound on", tg_h:"TechGear.uz — my own store inside Telegram",
-  tg_p:"My accessories store right inside Telegram. Customers pick a product and order in a minute; the order reaches me instantly.",
-  f1:"inside Telegram", f2:"orders in admin", f3:"interface", try:"Open the store demo",
-  work_h:"More work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", how_h:"How we work",
-  c_h:"Message me — let’s talk about your website", phone:"Phone", made:"Handmade",
+  nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
+  h1:"<em>Websites</em>, <em>video</em> editing and everything your business needs",
+  status:"Available for new projects", write:"Message on Telegram",
+  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", svc_n:"services", how_h:"How we work",
+  c_h:"Message me — let’s talk about your project", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works, then decide.", of_go:"I want a free week",
   of_steps:["I build the site with your photos and prices","You put the link in your Instagram bio — it runs free for a week","Like it — we agree on a price. If not, just remove the link"],
-  mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Video editing","Reels","Interviews","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
+   { name:"Kóz Tiymesin", key:"interview", cat:"video", r:1.778, tag:"Interview edit", client:true, url:"https://www.youtube.com/@KózTiymesin", full:"media/interview.mp4", go:"YouTube channel", code:false, desc:"A one-hour interview for a YouTube channel: 3-camera edit, clean audio, animated intro, name plates, subscribe card. These are the first 75 seconds, with sound." },
+   { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Ad video", client:false, url:"", full:"media/demo-en.mp4", code:false, desc:"A vertical video for my store: screen recording, animated titles, voiceover." },
+   { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"My accessories store inside Telegram: catalog, cart, order in a minute, admin panel with all orders. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop website: a 3D rose, bouquets with prices, ordering via Telegram or Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Silver jewelry store: a 3D ring, a catalog, a ring size finder, ordering via Telegram." },
@@ -411,32 +417,34 @@ const T = {
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test and feedback on every answer." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud: accounts, upload and download." },
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Voice assistant for a laptop: opens apps, plays music." }],
-  svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["AI features","chat assistant, voice"]],
+  svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["Video editing","interviews, Reels, ads"]],
   steps:[["Quick call","15 minutes about your business"],["Free demo","with your products"],["Launch","I connect it and show you how"]],
-  calc_h:"What a website costs", calc_hint:"3 clicks to a price", q1:"What do you need?", q2:"Languages", q3:"Extras",
+  calc_h:"What it costs", calc_hint:"3 clicks to a price", q0:"What do you need?", q1:"Type", q2:"Languages", q3:"Extras",
   r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I’ll give you the exact price after a short chat.",
   days:n => `≈ ${n} days`,
   types:{ tg:["Telegram store","catalog, cart, admin"], bot:["Telegram bot","leads and answers"], landing:["Landing page","one page that sells"], site:["Business website","up to 5 pages"], shop:["Online store","catalog, cart, payments"] },
   langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
   adds:{ admin:["Admin & CRM","statuses, owners"], pay:["Online payments","Stripe, Click, Payme"], ai:["AI assistant","answers customers"] },
   incl:["Orders straight to Telegram","First week free"],
+  kinds:{ web:["Website or bot",""], video:["Video editing",""] },
+  vtypes:{ reel:["Reels up to 60 s","one video"], ad:["Promo video","titles, music, voice-over"], interview:["Interview / podcast","up to 1 hour, multi-cam"], pack:["10 Reels a month","$12 per video"] },
+  incl_v:["Music and titles","Final file sent in Telegram"], monthly:"every month",
   msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate"
  },
  uz: {
-  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Veb-dasturchi",
-  h1:"Siz uchun buyurtma qabul qiladigan sayt va do‘konlar",
-  lead:"Buyurtmalar to‘g‘ridan-to‘g‘ri Telegramingizga keladi.",
-  status:"Yangi loyihalarni olaman", listen:"Men haqimda tinglang · 27 soniya", write:"Telegramda yozish",
-  feat_h:"Asosiy loyiha", sound:"🔊 ovoz bilan", tg_h:"TechGear.uz — Telegram ichidagi do‘konim",
-  tg_p:"Telegram ichidagi aksessuarlar do‘konim. Mijoz mahsulotni tanlab, bir daqiqada buyurtma beradi, buyurtma darhol menga keladi.",
-  f1:"Telegramda", f2:"admin panelda buyurtmalar", f3:"interfeys", try:"Do‘kon demosini ochish",
-  work_h:"Boshqa ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", how_h:"Qanday ishlaymiz",
-  c_h:"Menga yozing — saytingizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
+  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
+  h1:"<em>Saytlar</em>, <em>montaj</em> va biznesingizga kerak bo‘lgan hamma narsa",
+  status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
+  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
+  c_h:"Menga yozing — loyihangizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
   of_steps:["Saytni sizning rasm va narxlaringiz bilan qilaman","Havolani Instagram profilingizga qo‘yasiz — sayt bir hafta bepul ishlaydi","Yoqsa — narxini kelishamiz. Yoqmasa — havolani olib tashlaysiz"],
-  mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
+  mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Videomontaj","Reels","Intervyu","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
+   { name:"Kóz Tiymesin", key:"interview", cat:"video", r:1.778, tag:"Intervyu montaji", client:true, url:"https://www.youtube.com/@KózTiymesin", full:"media/interview.mp4", go:"YouTube kanali", code:false, desc:"YouTube kanal uchun bir soatlik intervyu: 3 kameradan montaj, toza ovoz, animatsion intro, ism plashkalari, obuna tugmasi. Bu birinchi 75 soniya, ovoz bilan." },
+   { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Reklama roligi", client:false, url:"", full:"media/demo-uz.mp4", code:false, desc:"Do‘konim uchun vertikal rolik: ekran yozuvi, animatsion yozuvlar, ovoz." },
+   { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Telegram ichidagi aksessuarlar do‘konim: katalog, savat, bir daqiqada buyurtma, barcha buyurtmalar admin panelda. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni sayti: 3D atirgul, narxli guldastalar, Telegram yoki Direct orqali buyurtma." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Kumush zargarlik do‘koni: 3D uzuk, katalog, uzuk o‘lchamini aniqlash, Telegram orqali buyurtma." },
@@ -445,15 +453,18 @@ const T = {
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi va har bir javob tahlili." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Fayllar buluti: akkauntlar, yuklash va yuklab olish." },
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi." }],
-  svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["AI funksiyalar","chat-yordamchi, ovoz"]],
+  svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["Videomontaj","intervyu, Reels, reklama"]],
   steps:[["Qo‘ng‘iroq","biznesingiz haqida 15 daqiqa"],["Bepul demo","mahsulotlaringiz bilan"],["Ishga tushirish","ulayman va o‘rgataman"]],
-  calc_h:"Sayt qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q1:"Nima kerak?", q2:"Tillar", q3:"Qo‘shimcha",
+  calc_h:"Qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q0:"Nima kerak?", q1:"Turi", q2:"Tillar", q3:"Qo‘shimcha",
   r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa suhbatdan keyin aytaman.",
   days:n => `≈ ${n} kun`,
   types:{ tg:["Telegram do‘kon","katalog, savat, admin"], bot:["Telegram-bot","arizalar va javoblar"], landing:["Lending","bitta sotuvchi sahifa"], site:["Biznes uchun sayt","5 sahifagacha"], shop:["Internet-do‘kon","katalog, savat, to‘lov"] },
   langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
   adds:{ admin:["Admin panel va CRM","holatlar, mas’ullar"], pay:["Onlayn to‘lov","Click, Payme"], ai:["AI-yordamchi","mijozlarga javob beradi"] },
   incl:["Arizalar darhol Telegramga","Birinchi hafta bepul"],
+  kinds:{ web:["Sayt yoki bot",""], video:["Videomontaj",""] },
+  vtypes:{ reel:["Reels 60 soniyagacha","bitta rolik"], ad:["Reklama roligi","titrlar, musiqa, ovoz"], interview:["Intervyu / podkast","1 soatgacha, bir nechta kamera"], pack:["Oyiga 10 ta Reels","rolik uchun $12"] },
+  incl_v:["Musiqa va titrlar","Tayyor fayl Telegramda"], monthly:"har oy",
   msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan"
  }
 };
@@ -465,98 +476,144 @@ function render() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v == null) return; el.hasAttribute("data-html") ? (el.innerHTML = v) : (el.textContent = v); });
+  const h1 = document.querySelector(".hero h1"); h1.innerHTML = h1.innerHTML.split(" ").map((w, k) => `<span class="w"><span style="--i:${k}">${w}</span></span>`).join(" ");
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   const m = t.mq.map(x => `<span>${x}</span>`).join(""); document.getElementById("mq").innerHTML = m + m;
-  document.getElementById("pgrid").innerHTML = t.projects.map((p, i) => `
-    <div class="pcard reveal" data-i="${i}" role="button" tabindex="0" style="transition-delay:${(i % 3) * .08}s">
-      <div class="vid" style="background-image:url(media/prev-${p.key}.jpg)"><video src="media/prev-${p.key}.mp4" poster="media/prev-${p.key}.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="row"><h4>${p.name}${p.client ? `<span class="badge">${t.client}</span>` : ""}</h4><span class="t">${p.tag}</span></div>
-      <a class="open" href="${p.url}" target="_blank" rel="noopener">${p.code ? t.code : t.demo} ↗</a>
-    </div>`).join("");
-  document.querySelectorAll(".pcard.reveal").forEach(el => io.observe(el));
+  mqX = 0;
+  renderGrid(false);
+  document.getElementById("svc-n").textContent = `${t.svc.length} ${t.svc_n}`;
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
-  const v = document.getElementById("demo"); const cur = v.getAttribute("src"); const want = `media/demo-${lang}.mp4`;
-  if (cur !== want) { v.src = want; v.play().catch(() => {}); }
   renderCalc();
-  stopIntro(); bindCards();
+  moveTabPill(); tabCounts();
   try { localStorage.setItem("lang", lang); } catch(e) {}
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
+
+// projects grid with category tabs (sites / video)
+let ptab = "web";
+const PLAY = `<span class="ply"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="#211a2e"/></svg></span>`;
+function cardHTML(p, i, t) {
+  const vid = p.cat === "video";
+  const link = p.url ? `<a class="open" href="${p.url}" target="_blank" rel="noopener">${p.go || (p.code ? t.code : t.demo)} ↗</a>`
+                     : `<a class="open" href="#${p.key}">${t.watch} ▸</a>`;
+  return `<div class="pcard${vid && p.r < 1 ? " vert" : ""}" data-i="${i}" role="button" tabindex="0"${vid ? ` style="--r:${p.r}"` : ""}>
+      <div class="vid" style="background-image:url(media/prev-${p.key}.jpg)"><video src="media/prev-${p.key}.mp4" poster="media/prev-${p.key}.jpg" muted loop playsinline preload="none"></video>${vid ? PLAY : ""}</div>
+      <div class="row"><h4>${p.name}${p.client ? `<span class="badge">${t.client}</span>` : ""}</h4><span class="t">${p.tag}</span></div>
+      ${link}
+    </div>`;
+}
+function renderGrid(animate) {
+  const t = T[lang], g = document.getElementById("pgrid");
+  g.classList.toggle("vids", ptab === "video");
+  g.innerHTML = t.projects.map((p, i) => ((p.cat || "web") === ptab ? cardHTML(p, i, t) : "")).join("");
+  bindCards();
+  const cards = [...g.children];
+  if (animate) cards.forEach((c, k) => c.animate(
+    [{ opacity: 0, transform: "translateY(46px) scale(.94) rotate(" + (k % 2 ? 1.5 : -1.5) + "deg)", filter: "blur(8px)" },
+     { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 650, delay: k * 70, easing: "cubic-bezier(.2,.9,.3,1.15)", fill: "backwards" }));
+  else cards.forEach(c => { c.classList.add("reveal"); io.observe(c); });
+}
+function moveTabPill() {
+  const tabs = document.getElementById("ptabs"), on = tabs.querySelector("button.on"), pill = tabs.querySelector(".pill");
+  pill.style.width = on.offsetWidth + "px"; pill.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+function tabCounts() {
+  document.querySelectorAll("#ptabs button").forEach(b => b.querySelector("sup").textContent = T[lang].projects.filter(p => (p.cat || "web") === b.dataset.c).length);
+}
+function setTab(c) {
+  if (c === ptab) return;
+  ptab = c;
+  document.querySelectorAll("#ptabs button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+  moveTabPill();
+  const g = document.getElementById("pgrid"), old = [...g.children];
+  const outs = old.map((el, k) => el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.96)", filter: "blur(6px)" }],
+    { duration: 260, delay: k * 25, easing: "ease-in", fill: "forwards" }).finished);
+  g.style.minHeight = g.offsetHeight + "px";
+  Promise.all(outs).then(() => { renderGrid(true); requestAnimationFrame(() => g.style.minHeight = ""); });
+}
+document.querySelectorAll("#ptabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.c)));
+addEventListener("resize", moveTabPill);
 
 // project cards: previews play only while visible; details in a modal
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
 function bindCards() {
   document.querySelectorAll(".pcard").forEach(c => {
     vio.observe(c.querySelector("video"));
-    c.addEventListener("click", e => { if (e.target.closest(".open")) return; openProject(+c.dataset.i); });
+    c.addEventListener("click", e => { const a = e.target.closest(".open"); if (a && !a.getAttribute("href").startsWith("#")) return; if (a) e.preventDefault(); openProject(+c.dataset.i); });
     c.addEventListener("keydown", e => { if (e.key === "Enter" && !e.target.closest(".open")) openProject(+c.dataset.i); });
   });
 }
 const pm = document.getElementById("pmodal"), pmv = document.getElementById("pm-v");
 function openProject(i) {
   const t = T[lang], p = t.projects[i];
-  pmv.poster = `media/prev-${p.key}.jpg`; pmv.src = `media/prev-${p.key}.mp4`; pmv.play().catch(() => {});
+  pmv.poster = `media/prev-${p.key}.jpg`; pmv.src = p.full || `media/prev-${p.key}.mp4`;
+  pmv.style.aspectRatio = p.full ? (p.r < 1 ? "9 / 16" : "16 / 9") : ""; pmv.style.maxHeight = p.r < 1 ? "64svh" : ""; pmv.style.background = p.full ? "#000" : ""; pmv.style.objectFit = p.full ? "contain" : "";
+  pmv.muted = !p.full; pmv.controls = !!p.full; pmv.loop = !p.full; pmv.play().catch(() => { pmv.muted = true; pmv.play().catch(() => {}); });
   document.getElementById("pm-t").textContent = p.tag;
   document.getElementById("pm-h").innerHTML = p.name + (p.client ? `<span class="badge">${t.client}</span>` : "");
   document.getElementById("pm-p").textContent = p.desc;
-  const go = document.getElementById("pm-go"); go.href = p.url; go.textContent = (p.code ? t.code : t.demo) + " ↗";
+  const go = document.getElementById("pm-go"); go.style.display = p.url ? "" : "none"; go.href = p.url; go.textContent = (p.go || (p.code ? t.code : t.demo)) + " ↗";
+  pm.classList.toggle("tall", p.r < 1);
   pm.classList.add("on"); document.body.style.overflow = "hidden";
 }
-function closeProject() { pm.classList.remove("on"); pmv.pause(); document.body.style.overflow = ""; }
+function closeProject() { pm.classList.remove("on"); pmv.pause(); document.body.style.overflow = ""; if (location.hash.length > 1 && location.hash !== "#work") history.replaceState(null, "", location.pathname + location.search); }
 document.getElementById("pm-x").addEventListener("click", closeProject);
+// a link like asror-dev.vercel.app/#interview opens that project right away
+function openFromHash() { const k = location.hash.slice(1); const i = T[lang].projects.findIndex(p => p.key === k); if (i >= 0) { const p = T[lang].projects[i]; if ((p.cat || "web") !== ptab) setTab(p.cat || "web"); openProject(i); } }
 pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
-
-// voice intro
-const au = document.getElementById("intro"), lb = document.getElementById("listen"), pi = document.getElementById("pi");
-function stopIntro(){ au.pause(); lb.classList.remove("playing"); pi.setAttribute("d","M0 0l12 7-12 7z"); }
-lb.onclick = () => {
-  if (!au.paused) return stopIntro();
-  au.src = `media/intro-${lang}.mp3`; au.play().catch(() => {});
-  lb.classList.add("playing"); pi.setAttribute("d","M0 0h4v14H0zM8 0h4v14H8z");
-};
-au.onended = stopIntro;
-
-// demo sound toggle
-const dv = document.getElementById("demo"), sb = document.getElementById("snd");
-sb.onclick = () => { dv.muted = !dv.muted; if (!dv.muted) { dv.currentTime = 0; dv.play(); } sb.style.opacity = dv.muted ? 1 : .6; };
 
 // price calculator (~30% below the Fiverr packages: no platform fee on direct work)
 const PRICE = {
   types: { tg:[100,10], bot:[15,4], landing:[60,5], site:[100,7], shop:[170,14] },
   langs: { l1:[0,0], l2:[15,1], l3:[25,2] },
-  adds:  { admin:[30,2], pay:[35,3], ai:[40,3] }
+  adds:  { admin:[30,2], pay:[35,3], ai:[40,3] },
+  kinds: { web:[0,0], video:[0,0] },
+  vtypes:{ reel:[15,1], ad:[25,2], interview:[40,4], pack:[120,30] }
 };
-const calc = { type:"tg", lang:"l2", adds:new Set() };
+const calc = { kind:"web", type:"tg", vtype:"reel", lang:"l2", adds:new Set() };
 function optBtns(group, cur, multi) {
   const t = T[lang][group];
   return Object.keys(PRICE[group]).map(k => {
     const on = multi ? cur.has(k) : cur === k;
     const [c] = PRICE[group][k];
-    const extra = group === "types" ? "" : (c ? ` · +$${c}` : "");
+    const extra = group === "types" || group === "vtypes" || group === "kinds" ? "" : (c ? ` · +$${c}` : "");
     return `<button type="button" class="opt${on ? " on" : ""}" data-g="${group}" data-k="${k}" aria-pressed="${on}">${t[k][0]}${t[k][1] || extra ? `<small>${t[k][1]}${extra}</small>` : ""}</button>`;
   }).join("");
 }
 function renderCalc() {
   const t = T[lang];
-  document.getElementById("q-type").innerHTML = optBtns("types", calc.type);
+  const vid = calc.kind === "video";
+  document.getElementById("q-kind").innerHTML = optBtns("kinds", calc.kind);
+  document.getElementById("q-type").innerHTML = vid ? optBtns("vtypes", calc.vtype) : optBtns("types", calc.type);
   document.getElementById("q-lang").innerHTML = optBtns("langs", calc.lang);
   document.getElementById("q-add").innerHTML = optBtns("adds", calc.adds, true);
-  let [cost, days] = PRICE.types[calc.type];
-  cost += PRICE.langs[calc.lang][0]; days += PRICE.langs[calc.lang][1];
-  calc.adds.forEach(k => { cost += PRICE.adds[k][0]; days += PRICE.adds[k][1]; });
+  document.getElementById("q-lang").parentElement.hidden = vid;
+  document.getElementById("q-add").parentElement.hidden = vid;
+  let cost, days, picked, when;
+  if (vid) {
+    [cost, days] = PRICE.vtypes[calc.vtype];
+    picked = [t.vtypes[calc.vtype][0]];
+    when = calc.vtype === "pack" ? t.monthly : t.days(days);
+  } else {
+    [cost, days] = PRICE.types[calc.type];
+    cost += PRICE.langs[calc.lang][0]; days += PRICE.langs[calc.lang][1];
+    calc.adds.forEach(k => { cost += PRICE.adds[k][0]; days += PRICE.adds[k][1]; });
+    picked = [t.types[calc.type][0], t.langs[calc.lang][0], ...[...calc.adds].map(k => t.adds[k][0])];
+    when = t.days(days);
+  }
   document.getElementById("r-price").textContent = "$" + cost;
-  document.getElementById("r-days").textContent = t.days(days);
-  const picked = [t.types[calc.type][0], t.langs[calc.lang][0], ...[...calc.adds].map(k => t.adds[k][0])];
-  document.getElementById("r-list").innerHTML = [...picked, ...t.incl].map(x => `<li>${x}</li>`).join("");
-  const msg = `${t.msg}${picked.join(", ")}. ${t.msg_est} $${cost} / ${t.days(days).replace("≈ ", "")}.`;
+  document.getElementById("r-days").textContent = when;
+  document.getElementById("r-list").innerHTML = [...picked, ...(vid ? t.incl_v : t.incl)].map(x => `<li>${x}</li>`).join("");
+  const msg = `${t.msg}${picked.join(", ")}. ${t.msg_est} $${cost} / ${when.replace("≈ ", "")}.`;
   document.getElementById("r-go").href = "https://t.me/atomotin?text=" + encodeURIComponent(msg);
 }
 document.getElementById("price").addEventListener("click", e => {
   const b = e.target.closest(".opt"); if (!b) return;
   const { g, k } = b.dataset;
-  if (g === "types") calc.type = k; else if (g === "langs") calc.lang = k;
+  if (g === "types") calc.type = k; else if (g === "vtypes") calc.vtype = k; else if (g === "kinds") calc.kind = k; else if (g === "langs") calc.lang = k;
   else calc.adds.has(k) ? calc.adds.delete(k) : calc.adds.add(k);
   renderCalc();
 });
@@ -568,7 +625,6 @@ addEventListener("scroll", () => {
   const busy = ctaZones.some(el => { const c = el.getBoundingClientRect(); return c.top < innerHeight && c.bottom > 0; });
   mcta.classList.toggle("on", !busy);
 }, { passive: true });
-document.querySelector(".phone").addEventListener("click", e => { if (e.target !== sb && matchMedia("(max-width: 900px)").matches) sb.click(); });
 
 // custom cursor + magnetic buttons (desktop only)
 if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) {
@@ -576,7 +632,7 @@ if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matc
   const cur = document.getElementById("cur"), dot = document.getElementById("cur-dot"), lab = cur.firstElementChild;
   let mx = -100, my = -100, cx = -100, cy = -100;
   addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; }, { passive: true });
-  (function follow(){ cx += (mx - cx) * .2; cy += (my - cy) * .2; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
+  (function follow(){ cx += (mx - cx) * .5; cy += (my - cy) * .5; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
   document.addEventListener("mouseover", e => {
     const t = T[lang], el = e.target;
     let text = "";
@@ -592,7 +648,7 @@ if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matc
   document.addEventListener("mouseleave", () => { cur.classList.add("hide"); dot.classList.add("hide"); });
   document.addEventListener("mouseenter", () => { cur.classList.remove("hide"); dot.classList.remove("hide"); });
   // magnetic: the element leans toward the cursor, springs back on leave
-  document.querySelectorAll(".listen, .hero .btn, #r-go, .feature .btn, .langs").forEach(el => {
+  document.querySelectorAll(".hero .btn, #r-go, .langs").forEach(el => {
     el.classList.add("mag");
     el.addEventListener("mousemove", e => {
       const r = el.getBoundingClientRect();
@@ -603,11 +659,26 @@ if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matc
   });
 }
 
+// marquee: driven by JS so it moves on every phone, whatever the motion settings
+let mqX = 0, mqT = 0;
+(function mqTick(ts) {
+  const el = document.getElementById("mq"), dt = mqT ? Math.min(ts - mqT, 50) : 0; mqT = ts;
+  const half = el.scrollWidth / 2;
+  if (half) { mqX -= dt * (innerWidth < 900 ? .045 : .06); if (-mqX >= half) mqX += half; el.style.transform = `translate3d(${mqX}px,0,0)`; }
+  requestAnimationFrame(mqTick);
+})(0);
+
+// services: collapsible list
+const svcTog = document.getElementById("svc-tog"), svcWrap = document.getElementById("svc-wrap");
+const setSvc = open => { svcWrap.classList.toggle("open", open); svcTog.setAttribute("aria-expanded", open); };
+svcTog.addEventListener("click", () => setSvc(!svcWrap.classList.contains("open")));
+document.querySelectorAll('a[href="#services"]').forEach(a => a.addEventListener("click", () => setSvc(true)));
+
 // header + reveal
 addEventListener("scroll", () => document.getElementById("hdr").classList.toggle("scrolled", scrollY > 10));
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-render();
+render(); openFromHash(); addEventListener("hashchange", openFromHash);
 </script>
 </body>
 </html>

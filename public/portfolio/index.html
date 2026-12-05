@@ -169,25 +169,7 @@
   .clinks a span { font: 500 12px "JetBrains Mono"; color: #ffffff88; align-self: center; }
   footer { padding: 30px 0 50px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 
-  /* price calculator */
-  .calc { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: start; }
-  .calc fieldset { border: 0; margin-bottom: 26px; }
-  .calc legend { font: 500 12px "JetBrains Mono"; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
-  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .opt { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 16px; cursor: pointer; font: 500 15px "Onest"; color: var(--ink); text-align: left; transition: border-color .15s, background .15s, transform .15s; }
   .opt:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .opt small { display: block; font: 400 12px "Onest"; color: var(--muted); margin-top: 2px; }
-  .opt.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .opt.on small { color: #ffffffaa; }
-  .result { position: sticky; top: 88px; background: linear-gradient(135deg,#2a1f3d,#1d1629); color: var(--bg); border-radius: 20px; padding: 30px 28px; }
-  .result .mono { color: #ffffff88; }
-  .result .price { font-size: clamp(44px, 5vw, 64px); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin: 10px 0 6px; }
-  .result .days { color: #c3adff; font-weight: 600; }
-  .result ul { list-style: none; margin: 18px 0 22px; font-size: 14px; color: #ffffffcc; display: grid; gap: 6px; }
-  .result ul li::before { content: "✓ "; color: #c3adff; }
-  .result a { display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-weight: 600; border-radius: 12px; padding: 14px; transition: transform .15s; }
-  .result a:hover { transform: translateY(-2px); }
-  .result .note { font-size: 12px; color: #ffffff77; margin-top: 12px; }
 
   /* mobile sticky CTA */
   .mcta { display: none; }
@@ -234,10 +216,7 @@
     .contact { padding: 40px 24px; }
     section.wrap { padding: 56px 20px; }
     section.wrap[style] { padding-top: 0 !important; }
-    .calc { grid-template-columns: 1fr; }
-    .opt { flex: 1 1 calc(50% - 10px); }
-    .result { position: static; }
-    .phone { cursor: pointer; }
+          .phone { cursor: pointer; }
     .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: center; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: 14px; padding: 15px; box-shadow: 0 14px 30px -12px #000a; transform: translateY(150%); transition: transform .3s; }
     .mcta.on { transform: none; }
     footer { padding-bottom: 96px; }
@@ -268,7 +247,6 @@
   <nav>
     <a href="#work" data-i="nav_work">Проекты</a>
     <a href="#services" data-i="nav_services">Услуги</a>
-    <a href="#price" data-i="nav_price">Цена</a>
     <a href="#contact" data-i="nav_contact">Контакты</a>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
   </nav>
@@ -313,26 +291,6 @@
     <div class="svc-wrap" id="svc-wrap"><div><div class="svc" id="svc"></div></div></div>
   </section>
 
-  <section class="wrap" id="price" style="padding-top:0">
-    <div class="sec-head"><h2 data-i="calc_h">Сколько это стоит</h2><span class="mono" data-i="calc_hint">3 клика — и цена</span></div>
-    <div class="calc reveal">
-      <div>
-        <fieldset><legend data-i="q0">Что нужно?</legend><div class="opts" id="q-kind"></div></fieldset>
-        <fieldset><legend data-i="q1">Тип</legend><div class="opts" id="q-type"></div></fieldset>
-        <fieldset><legend data-i="q2">Языки</legend><div class="opts" id="q-lang"></div></fieldset>
-        <fieldset><legend data-i="q3">Дополнительно</legend><div class="opts" id="q-add"></div></fieldset>
-      </div>
-      <div class="result">
-        <div class="mono" data-i="r_from">Примерная цена</div>
-        <div class="price" id="r-price">$100</div>
-        <div class="days" id="r-days"></div>
-        <ul id="r-list"></ul>
-        <a id="r-go" href="https://t.me/atomotin" target="_blank" rel="noopener" data-i="r_go">Обсудить в Telegram →</a>
-        <div class="note" data-i="r_note">Точную цену назову после короткого звонка. Демо — бесплатно.</div>
-      </div>
-    </div>
-  </section>
-
   <section class="wrap" id="contact">
     <div class="contact reveal">
       <h2 data-i="c_h" data-html>Напишите мне — обсудим ваш проект</h2>
@@ -360,14 +318,14 @@
 <script>
 const T = {
  ru: {
-  nav_work:"Проекты", nav_services:"Услуги", nav_price:"Цена", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
+  nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
   h1:"<em>Сайты</em>, <em>монтаж</em> и всё, что нужно вашему бизнесу",
   status:"Беру новые проекты", write:"Написать в Telegram",
   tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", svc_n:"услуг", how_h:"Как работаем",
   c_h:"Напишите мне — обсудим ваш проект", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
-  of_steps:["Делаю сайт на ваших фото и ценах","Ставите ссылку в шапку Instagram — неделю сайт работает бесплатно","Понравится — договоримся о цене. Нет — просто уберёте ссылку"],
+  of_steps:["Делаю сайт на ваших фото и ценах","Ставите ссылку в шапку Instagram — неделю сайт работает бесплатно","Понравится — продолжаем работать. Нет — просто уберёте ссылку"],
   mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Монтаж видео","Reels","Интервью","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Reels для кофейни", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Reels для кофейни (бренд придуман для примера): склейки точно под бит, тёплая цветокоррекция, титры с ценами и финальный экран с брендом." },
@@ -383,27 +341,18 @@ const T = {
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Голосовой помощник для ноутбука: открывает программы, включает музыку." }],
   svc:[["Магазин в Telegram","каталог, корзина, админка"],["Сайт для бизнеса","заявки сразу в Telegram"],["Интернет-магазин","фильтры, корзина, оплата"],["Telegram-боты","заявки и ответы клиентам"],["Админки и CRM","все заказы и статусы"],["Видеомонтаж","интервью, Reels, реклама"]],
   steps:[["Созвон","15 минут о вашем бизнесе"],["Бесплатное демо","на ваших товарах"],["Запуск","подключаю и обучаю"]],
-  calc_h:"Сколько это стоит", calc_hint:"3 клика — и цена", q0:"Что нужно?", q1:"Тип", q2:"Языки", q3:"Дополнительно",
-  r_from:"Примерная цена", r_go:"Обсудить в Telegram →", r_note:"Точную цену скажу после короткого разговора.",
-  days:n => `≈ ${n} ${n % 10 === 1 && n % 100 !== 11 ? "день" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "дня" : "дней"}`,
-  types:{ tg:["Магазин в Telegram","каталог, корзина, админка"], bot:["Telegram-бот","заявки и ответы"], landing:["Лендинг","одна продающая страница"], site:["Сайт для бизнеса","до 5 страниц"], shop:["Интернет-магазин","каталог, корзина, оплата"] },
-  langs:{ l1:["1 язык",""], l2:["2 языка","RU + UZ"], l3:["3 языка","RU + UZ + EN"] },
-  adds:{ admin:["Админка и CRM","статусы, ответственные"], pay:["Онлайн-оплата","Click, Payme"], ai:["AI-помощник","отвечает клиентам"] },
-  incl:["Заявки сразу в Telegram","Первая неделя бесплатно"],
-  kinds:{ web:["Сайт или бот",""], video:["Монтаж видео",""] },
-  vtypes:{ reel:["Reels до 60 сек","один ролик"], ad:["Рекламный ролик","титры, музыка, озвучка"], interview:["Интервью / подкаст","до 1 часа, несколько камер"], pack:["10 Reels в месяц","$12 за ролик"] },
-  incl_v:["Музыка и титры","Готовый файл в Telegram"], monthly:"каждый месяц",
-  msg:"Здравствуйте! Пишу с сайта asror.dev. Хочу: ", msg_est:"По калькулятору примерно"
+ 
+ 
  },
  en: {
-  nav_work:"Work", nav_services:"Services", nav_price:"Pricing", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
+  nav_work:"Work", nav_services:"Services", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
   h1:"<em>Websites</em>, <em>video</em> editing and everything your business needs",
   status:"Available for new projects", write:"Message on Telegram",
   tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", svc_n:"services", how_h:"How we work",
   c_h:"Message me — let’s talk about your project", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works, then decide.", of_go:"I want a free week",
-  of_steps:["I build the site with your photos and prices","You put the link in your Instagram bio — it runs free for a week","Like it — we agree on a price. If not, just remove the link"],
+  of_steps:["I build the site with your photos and prices","You put the link in your Instagram bio — it runs free for a week","Like it — we keep working together. If not, just remove the link"],
   mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Video editing","Reels","Interviews","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Café Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"A Reels ad for a café (a made-up brand for this sample): cuts on the beat, warm colour grade, menu titles with prices and a brand end screen." },
@@ -419,27 +368,18 @@ const T = {
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Voice assistant for a laptop: opens apps, plays music." }],
   svc:[["Telegram store","catalog, cart, admin"],["Business website","leads straight to Telegram"],["Online store","filters, cart, payments"],["Telegram bots","leads and answers"],["Admin & CRM","every order and status"],["Video editing","interviews, Reels, ads"]],
   steps:[["Quick call","15 minutes about your business"],["Free demo","with your products"],["Launch","I connect it and show you how"]],
-  calc_h:"What it costs", calc_hint:"3 clicks to a price", q0:"What do you need?", q1:"Type", q2:"Languages", q3:"Extras",
-  r_from:"Estimated price", r_go:"Discuss on Telegram →", r_note:"I’ll give you the exact price after a short chat.",
-  days:n => `≈ ${n} days`,
-  types:{ tg:["Telegram store","catalog, cart, admin"], bot:["Telegram bot","leads and answers"], landing:["Landing page","one page that sells"], site:["Business website","up to 5 pages"], shop:["Online store","catalog, cart, payments"] },
-  langs:{ l1:["1 language",""], l2:["2 languages","e.g. EN + RU"], l3:["3 languages","EN + RU + UZ"] },
-  adds:{ admin:["Admin & CRM","statuses, owners"], pay:["Online payments","Stripe, Click, Payme"], ai:["AI assistant","answers customers"] },
-  incl:["Orders straight to Telegram","First week free"],
-  kinds:{ web:["Website or bot",""], video:["Video editing",""] },
-  vtypes:{ reel:["Reels up to 60 s","one video"], ad:["Promo video","titles, music, voice-over"], interview:["Interview / podcast","up to 1 hour, multi-cam"], pack:["10 Reels a month","$12 per video"] },
-  incl_v:["Music and titles","Final file sent in Telegram"], monthly:"every month",
-  msg:"Hi! Found you on asror.dev. I need: ", msg_est:"Calculator estimate"
+ 
+ 
  },
  uz: {
-  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_price:"Narx", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
+  nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
   h1:"<em>Saytlar</em>, <em>montaj</em> va biznesingizga kerak bo‘lgan hamma narsa",
   status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
   tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
   c_h:"Menga yozing — loyihangizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
-  of_steps:["Saytni sizning rasm va narxlaringiz bilan qilaman","Havolani Instagram profilingizga qo‘yasiz — sayt bir hafta bepul ishlaydi","Yoqsa — narxini kelishamiz. Yoqmasa — havolani olib tashlaysiz"],
+  of_steps:["Saytni sizning rasm va narxlaringiz bilan qilaman","Havolani Instagram profilingizga qo‘yasiz — sayt bir hafta bepul ishlaydi","Yoqsa — ishni davom ettiramiz. Yoqmasa — havolani olib tashlaysiz"],
   mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Videomontaj","Reels","Intervyu","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Kofexona uchun Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Kofexona uchun Reels (brend namuna uchun o‘ylab topilgan): kadrlar ritmga mos, iliq rang, narxli yozuvlar va brendli yakuniy ekran." },
@@ -455,17 +395,8 @@ const T = {
    { name:"Jarvis", key:"jarvis", tag:"Python · Whisper", client:false, url:"https://github.com/Atomotin/jarvis-voice-assistant", code:true, desc:"Noutbuk uchun ovozli yordamchi: dasturlarni ochadi, musiqa qo‘yadi." }],
   svc:[["Telegram do‘kon","katalog, savat, admin"],["Biznes uchun sayt","arizalar darhol Telegramga"],["Internet-do‘kon","filtr, savat, to‘lov"],["Telegram-botlar","arizalar va javoblar"],["Admin panel va CRM","barcha buyurtmalar va holatlar"],["Videomontaj","intervyu, Reels, reklama"]],
   steps:[["Qo‘ng‘iroq","biznesingiz haqida 15 daqiqa"],["Bepul demo","mahsulotlaringiz bilan"],["Ishga tushirish","ulayman va o‘rgataman"]],
-  calc_h:"Qancha turadi", calc_hint:"3 ta bosish — narx tayyor", q0:"Nima kerak?", q1:"Turi", q2:"Tillar", q3:"Qo‘shimcha",
-  r_from:"Taxminiy narx", r_go:"Telegramda gaplashamiz →", r_note:"Aniq narxni qisqa suhbatdan keyin aytaman.",
-  days:n => `≈ ${n} kun`,
-  types:{ tg:["Telegram do‘kon","katalog, savat, admin"], bot:["Telegram-bot","arizalar va javoblar"], landing:["Lending","bitta sotuvchi sahifa"], site:["Biznes uchun sayt","5 sahifagacha"], shop:["Internet-do‘kon","katalog, savat, to‘lov"] },
-  langs:{ l1:["1 til",""], l2:["2 til","UZ + RU"], l3:["3 til","UZ + RU + EN"] },
-  adds:{ admin:["Admin panel va CRM","holatlar, mas’ullar"], pay:["Onlayn to‘lov","Click, Payme"], ai:["AI-yordamchi","mijozlarga javob beradi"] },
-  incl:["Arizalar darhol Telegramga","Birinchi hafta bepul"],
-  kinds:{ web:["Sayt yoki bot",""], video:["Videomontaj",""] },
-  vtypes:{ reel:["Reels 60 soniyagacha","bitta rolik"], ad:["Reklama roligi","titrlar, musiqa, ovoz"], interview:["Intervyu / podkast","1 soatgacha, bir nechta kamera"], pack:["Oyiga 10 ta Reels","rolik uchun $12"] },
-  incl_v:["Musiqa va titrlar","Tayyor fayl Telegramda"], monthly:"har oy",
-  msg:"Assalomu alaykum! Sizni asror.dev saytida topdim. Menga kerak: ", msg_est:"Kalkulyator bo‘yicha taxminan"
+ 
+ 
  }
 };
 let lang = "ru";
@@ -484,7 +415,6 @@ function render() {
   document.getElementById("svc-n").textContent = `${t.svc.length} ${t.svc_n}`;
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
-  renderCalc();
   moveTabPill(); tabCounts();
   try { localStorage.setItem("lang", lang); } catch(e) {}
 }
@@ -565,62 +495,9 @@ function openFromHash() { const k = location.hash.slice(1); const i = T[lang].pr
 pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
 
-// price calculator (~30% below the Fiverr packages: no platform fee on direct work)
-const PRICE = {
-  types: { tg:[100,10], bot:[15,4], landing:[60,5], site:[100,7], shop:[170,14] },
-  langs: { l1:[0,0], l2:[15,1], l3:[25,2] },
-  adds:  { admin:[30,2], pay:[35,3], ai:[40,3] },
-  kinds: { web:[0,0], video:[0,0] },
-  vtypes:{ reel:[15,1], ad:[25,2], interview:[40,4], pack:[120,30] }
-};
-const calc = { kind:"web", type:"tg", vtype:"reel", lang:"l2", adds:new Set() };
-function optBtns(group, cur, multi) {
-  const t = T[lang][group];
-  return Object.keys(PRICE[group]).map(k => {
-    const on = multi ? cur.has(k) : cur === k;
-    const [c] = PRICE[group][k];
-    const extra = group === "types" || group === "vtypes" || group === "kinds" ? "" : (c ? ` · +$${c}` : "");
-    return `<button type="button" class="opt${on ? " on" : ""}" data-g="${group}" data-k="${k}" aria-pressed="${on}">${t[k][0]}${t[k][1] || extra ? `<small>${t[k][1]}${extra}</small>` : ""}</button>`;
-  }).join("");
-}
-function renderCalc() {
-  const t = T[lang];
-  const vid = calc.kind === "video";
-  document.getElementById("q-kind").innerHTML = optBtns("kinds", calc.kind);
-  document.getElementById("q-type").innerHTML = vid ? optBtns("vtypes", calc.vtype) : optBtns("types", calc.type);
-  document.getElementById("q-lang").innerHTML = optBtns("langs", calc.lang);
-  document.getElementById("q-add").innerHTML = optBtns("adds", calc.adds, true);
-  document.getElementById("q-lang").parentElement.hidden = vid;
-  document.getElementById("q-add").parentElement.hidden = vid;
-  let cost, days, picked, when;
-  if (vid) {
-    [cost, days] = PRICE.vtypes[calc.vtype];
-    picked = [t.vtypes[calc.vtype][0]];
-    when = calc.vtype === "pack" ? t.monthly : t.days(days);
-  } else {
-    [cost, days] = PRICE.types[calc.type];
-    cost += PRICE.langs[calc.lang][0]; days += PRICE.langs[calc.lang][1];
-    calc.adds.forEach(k => { cost += PRICE.adds[k][0]; days += PRICE.adds[k][1]; });
-    picked = [t.types[calc.type][0], t.langs[calc.lang][0], ...[...calc.adds].map(k => t.adds[k][0])];
-    when = t.days(days);
-  }
-  document.getElementById("r-price").textContent = "$" + cost;
-  document.getElementById("r-days").textContent = when;
-  document.getElementById("r-list").innerHTML = [...picked, ...(vid ? t.incl_v : t.incl)].map(x => `<li>${x}</li>`).join("");
-  const msg = `${t.msg}${picked.join(", ")}. ${t.msg_est} $${cost} / ${when.replace("≈ ", "")}.`;
-  document.getElementById("r-go").href = "https://t.me/atomotin?text=" + encodeURIComponent(msg);
-}
-document.getElementById("price").addEventListener("click", e => {
-  const b = e.target.closest(".opt"); if (!b) return;
-  const { g, k } = b.dataset;
-  if (g === "types") calc.type = k; else if (g === "vtypes") calc.vtype = k; else if (g === "kinds") calc.kind = k; else if (g === "langs") calc.lang = k;
-  else calc.adds.has(k) ? calc.adds.delete(k) : calc.adds.add(k);
-  renderCalc();
-});
-
 // mobile: sticky CTA after the hero, tap the phone video to toggle sound
 const mcta = document.getElementById("mcta");
-const ctaZones = [document.querySelector(".result"), document.getElementById("contact"), document.querySelector(".hero")];
+const ctaZones = [document.getElementById("contact"), document.querySelector(".hero")];
 addEventListener("scroll", () => {
   const busy = ctaZones.some(el => { const c = el.getBoundingClientRect(); return c.top < innerHeight && c.bottom > 0; });
   mcta.classList.toggle("on", !busy);

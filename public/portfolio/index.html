@@ -103,7 +103,7 @@
   .s-studio .sign { background: #1c1018; } .s-studio .sign b { color: #ffcf7a; letter-spacing: .12em; }
   .s-studio .sign::before { content: ""; position: absolute; inset: calc(-1 * var(--u)); border-radius: calc(1 * var(--u)); background: radial-gradient(circle, #ffd27a 0 calc(.45 * var(--u)), transparent calc(.55 * var(--u))) 0 0 / calc(2.4 * var(--u)) calc(2.4 * var(--u)); -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); z-index: -1; opacity: .9; }
   .s-studio .floor { height: calc(22 * var(--u)); } .s-studio .awn { display: none; } .s-studio .sign { bottom: calc(25 * var(--u)); }
-  .s-studio .win { flex: none; width: calc(11.5 * var(--u)); height: calc(20.5 * var(--u)); border-color: #c9a25a; }
+  .s-studio .win { flex: none; width: calc(11 * var(--u)); height: calc(20.5 * var(--u)); border-color: #c9a25a; }
   .s-wear { --wall: #d9cfc0; --trim: #bfb3a1; }
   .s-wear .sign { background: #17161a; } .s-wear .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f1e9dc; font-size: calc(4 * var(--u)); letter-spacing: .08em; }
   .s-wear .awn { background: #17161a; } .s-wear .ups i { background: #7d7466; border-color: #bfb3a1; }
@@ -411,6 +411,7 @@ const T = {
   mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Монтаж видео","Reels","Интервью","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Reels для кофейни", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Reels для кофейни (бренд придуман для примера): склейки точно под бит, тёплая цветокоррекция, титры с ценами и финальный экран с брендом." },
+   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Reels для магазина одежды", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"Reels для магазина одежды (бренд придуман для примера): склейки под бит, «удары» зумом, анимированные титры, вспышки и финальный экран с брендом." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Рекламный ролик", client:false, url:"", full:"media/demo-ru.mp4", code:false, desc:"Вертикальный ролик для моего магазина: запись экрана, анимированные титры, озвучка." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Мой магазин аксессуаров внутри Telegram: каталог, корзина, заказ за минуту, админка со всеми заказами. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём." },
@@ -438,6 +439,7 @@ const T = {
   mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Video editing","Reels","Interviews","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Café Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"A Reels ad for a café (a made-up brand for this sample): cuts on the beat, warm colour grade, menu titles with prices and a brand end screen." },
+   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Fashion Reels", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"A Reels ad for a clothing store (a made-up brand for this sample): cuts on the beat, zoom punches, animated titles, flashes and a brand end screen." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Ad video", client:false, url:"", full:"media/demo-en.mp4", code:false, desc:"A vertical video for my store: screen recording, animated titles, voiceover." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"My accessories store inside Telegram: catalog, cart, order in a minute, admin panel with all orders. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments." },
@@ -465,6 +467,7 @@ const T = {
   mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Videomontaj","Reels","Intervyu","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Kofexona uchun Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Kofexona uchun Reels (brend namuna uchun o‘ylab topilgan): kadrlar ritmga mos, iliq rang, narxli yozuvlar va brendli yakuniy ekran." },
+   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Kiyim do‘koni uchun Reels", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"Kiyim do‘koni uchun Reels (brend namuna uchun o‘ylab topilgan): kadrlar ritmga mos, zum zarbalari, animatsion yozuvlar, chaqnashlar va brendli yakuniy ekran." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Reklama roligi", client:false, url:"", full:"media/demo-uz.mp4", code:false, desc:"Do‘konim uchun vertikal rolik: ekran yozuvi, animatsion yozuvlar, ovoz." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Telegram ichidagi aksessuarlar do‘konim: katalog, savat, bir daqiqada buyurtma, barcha buyurtmalar admin panelda. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish." },
@@ -640,7 +643,7 @@ const SHOPS = [
     extra: () => '<div class="cross"></div>', front: () => deco(SV.plant, `right:${U(-1)};bottom:0;width:${U(3.4)}`) + deco(SV.bin, `left:${U(-2)};bottom:0;width:${U(2.4)}`) },
   { cls: "silver wood", w: 44, h: 52, ups: [0, "cur"], wins: ["silver"], kana: "クムシュ", lan: "#e9e4d8", roof: "gable", balc: 1, laundry: 1, sign: () => "Kumush", sub: () => proj("silver").tag,
     front: () => deco(SV.plant, `left:${U(1)};bottom:0;width:${U(3.6)}`) + deco(SV.plant, `right:${U(-1.5)};bottom:0;width:${U(3)}`) + deco(SV.plant, `right:${U(1.2)};bottom:0;width:${U(2.6)}`) },
-  { cls: "studio wood", w: 46, h: 58, ups: ["sil", 0], wins: ["coffee", "promo"], nodoor: 1, kana: "映像スタジオ", lan: "#d9342b", roof: "hip", sign: () => UI[lang].studio, sub: () => UI[lang].studio_s,
+  { cls: "studio wood", w: 46, h: 58, ups: ["sil", 0], wins: ["coffee", "fashion", "promo"], nodoor: 1, kana: "映像スタジオ", lan: "#d9342b", roof: "hip", sign: () => UI[lang].studio, sub: () => UI[lang].studio_s,
     extra: () => bulbs(), front: () => deco(SV.board(UI[lang].board), `left:${U(-4)};bottom:0;width:${U(6)}`) },
   { cls: "wear plaster", w: 48, h: 56, ups: ["cur", 1], wins: ["wear"], kana: "ナフィス", lan: 0, roof: "hip", sign: () => "Nafis", sub: () => proj("wear").tag,
     front: () => deco(SV.plant, `right:${U(1.5)};bottom:0;width:${U(3.6)}`) },

@@ -418,7 +418,7 @@
   .nobori::after { content: ""; position: absolute; left: -40%; width: 180%; bottom: calc(-2 * var(--u)); height: calc(3.4 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, #c8323c40, #0000); mix-blend-mode: screen; pointer-events: none; }
   @keyframes flutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 30% { transform: skewY(-2.2deg) scaleX(.95); } 65% { transform: skewY(1.2deg) scaleX(.98); } }
   @keyframes ripple { to { background-position: -200% 0, 0 0; } }
-  @media (max-width: 760px) { .nobori { left: 9vw; height: calc(29 * var(--u)); } }
+  @media (max-width: 760px) { .nobori { --u: min(.95svh, 2vw); left: 8vw; } .pill.free { display: none; } }
   @media (prefers-reduced-motion: reduce) { .nobori .cloth { animation: none; } }
 </style>
 </head>

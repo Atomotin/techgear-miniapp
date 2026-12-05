@@ -211,7 +211,8 @@
   .shop .sign::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 100%; height: calc(1.6 * var(--u)); background: radial-gradient(circle calc(.7 * var(--u)) at 15% 100%, #2a2c3d 98%, #0000), radial-gradient(circle calc(.7 * var(--u)) at 85% 100%, #2a2c3d 98%, #0000); }
   .shop .sign b { text-shadow: 0 0 calc(1.2 * var(--u)) currentColor; }
   .s-medsite .sign b, .s-flowers .sign b, .s-wear .sign b { text-shadow: none; }
-  .s-studio .sign::after { display: none; }
+  .s-studio .sign::after, .s-studio .sign::before { display: none; }
+  .s-studio .sign { box-shadow: 0 0 0 calc(.35 * var(--u)) #ffcf7a, 0 0 calc(3 * var(--u)) #ffcf7a66, 0 calc(1.2 * var(--u)) calc(2.5 * var(--u)) #0006; }
 
   /* awnings: shading and scalloped edge */
   .shop .awn { box-shadow: inset 0 calc(1.6 * var(--u)) calc(1.4 * var(--u)) calc(-.4 * var(--u)) #0007; -webkit-mask: radial-gradient(circle calc(1.25 * var(--u)) at 50% calc(100% + .35 * var(--u)), #0000 97%, #000) 0 0 / calc(2.5 * var(--u)) 100%; mask: radial-gradient(circle calc(1.25 * var(--u)) at 50% calc(100% + .35 * var(--u)), #0000 97%, #000) 0 0 / calc(2.5 * var(--u)) 100%; }
@@ -320,6 +321,27 @@
   .bill .cap { position: absolute; left: calc(1 * var(--u)); bottom: calc(1 * var(--u)); z-index: 2; font: 600 calc(1.6 * var(--u)) "Geologica"; color: #fff; background: #000a; padding: calc(.3 * var(--u)) calc(.9 * var(--u)); border-radius: calc(.4 * var(--u)); }
   .bill .legs { height: calc(3.6 * var(--u)); margin: 0 calc(4 * var(--u)); background: linear-gradient(90deg, #3a3d4c 0 calc(1 * var(--u)), #0000 calc(1 * var(--u)) calc(50% - .5 * var(--u)), #3a3d4c calc(50% - .5 * var(--u)) calc(50% + .5 * var(--u)), #0000 calc(50% + .5 * var(--u)) calc(100% - 1 * var(--u)), #3a3d4c calc(100% - 1 * var(--u))); }
   .bill:hover .scr { box-shadow: 0 0 0 calc(.3 * var(--u)) #3a3d4c, 0 0 calc(14 * var(--u)) #9fd0ffaa; }
+
+  /* ---------- perspective: side walls follow the camera ---------- */
+  .side { display: none; }
+  .sd { position: absolute; bottom: 0; top: calc(-3 * var(--u)); background: var(--wall); filter: brightness(.5) saturate(.9); pointer-events: none; }
+  .sd::after { content: ""; position: absolute; inset: calc(6 * var(--u)) 22% calc(24 * var(--u)); background: repeating-linear-gradient(#0000 0 calc(5 * var(--u)), #ffd89c55 calc(5 * var(--u)) calc(8 * var(--u)), #0000 calc(8 * var(--u)) calc(12 * var(--u))); opacity: .6; }
+  .sd.r { left: 100%; width: calc(max(0, -1 * var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 calc(3 * var(--u)), 100% 0, 100% calc(100% - 2.2 * var(--u)), 0 100%); }
+  .sd.l { right: 100%; width: calc(max(0, var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 0, 100% calc(3 * var(--u)), 100% 100%, 0 calc(100% - 2.2 * var(--u))); }
+  .roofj, .hisashi, .balc, .tate, .bill, .chochin, .laundry { translate: calc(var(--dx, 0) * 1.6 * var(--u)) 0; }
+  .bill { translate: calc(var(--dx, 0) * 2.4 * var(--u)) calc(-3.4 * var(--u)); }
+  .sign { translate: calc(var(--dx, 0) * .7 * var(--u)) 0; }
+  .moon, .city.far { transition: translate .6s ease-out; }
+
+  /* sliding lattice doors */
+  .door { width: calc(8 * var(--u)); background: linear-gradient(90deg, #0000 calc(50% - .3 * var(--u)), #4a2f1e calc(50% - .3 * var(--u)) calc(50% + .3 * var(--u)), #0000 calc(50% + .3 * var(--u))), repeating-linear-gradient(90deg, #5a3a24 0 calc(.32 * var(--u)), #0000 calc(.32 * var(--u)) calc(1.05 * var(--u))), linear-gradient(#0000 calc(100% - 3 * var(--u)), #5a3a24 calc(100% - 3 * var(--u))), linear-gradient(#ffdca6, #eaa868); border-color: #4a2f1e; box-shadow: 0 0 calc(4 * var(--u)) #ffc98a40; }
+  .door::after { display: none; }
+
+  /* pavement details */
+  .puddle { position: absolute; top: calc(1.6 * var(--u)); height: calc(2.2 * var(--u)); border-radius: 50%; background: linear-gradient(#8e9ad04d, #ffd89c2e); box-shadow: inset 0 0 calc(.6 * var(--u)) #ffffff22; transform: translateX(-50%); z-index: 1; }
+  .manhole { position: absolute; top: calc(3.4 * var(--u)); width: calc(6 * var(--u)); height: calc(1.8 * var(--u)); border-radius: 50%; transform: translateX(-50%); background: repeating-radial-gradient(#2b2d3b 0 2px, #3a3c4d 2px 4px); box-shadow: 0 0 0 1px #22243266; z-index: 1; }
+  .petals-g { position: absolute; bottom: calc(-1.2 * var(--u)); height: calc(2.4 * var(--u)); transform: translateX(-50%); background: radial-gradient(#f6b9cb 0 1.4px, #0000 2px) 0 0 / 11px 7px, radial-gradient(#e79bb3 0 1.2px, #0000 1.8px) 5px 3px / 13px 8px; -webkit-mask: radial-gradient(closest-side, #000 40%, #0000); mask: radial-gradient(closest-side, #000 40%, #0000); }
+  .gap .ground-i { position: absolute; left: 0; right: 0; top: 0; }
 
   @media (max-width: 760px) {
     :root { --u: min(.92svh, 1.65vw); --walk: calc(26 * var(--u)); }
@@ -477,6 +499,21 @@ const SV = {
   ramp: '<svg viewBox="0 0 80 14"><path d="M0 14 L80 2 V14 Z" fill="#b9b4aa"/><path d="M0 4 L80 -8" stroke="#8a857c" stroke-width="2"/></svg>',
   forrent: t => `<svg viewBox="0 0 70 40"><rect x="1" y="1" width="68" height="38" rx="2" fill="#f6f1e6" transform="rotate(-4 35 20)"/><text x="35" y="18" font-family="Geologica" font-weight="700" font-size="10" fill="#c8434a" text-anchor="middle" transform="rotate(-4 35 20)">${t[0]}</text><text x="35" y="31" font-family="Geologica" font-size="7" fill="#444" text-anchor="middle" transform="rotate(-4 35 20)">${t[1]}</text></svg>`
 };
+function sakura(seed) {
+  let x = seed * 9301 + 49297; const r = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  const tips = [[30, 66], [50, 44], [74, 40], [94, 62], [62, 30], [40, 52], [84, 52], [20, 84], [102, 86]];
+  let br = `<path d="M60 190 C60 160 58 140 56 118 C54 104 46 92 34 80 M57 126 C66 110 76 98 92 88 M56 112 C56 92 58 70 62 48 M60 74 C70 64 78 56 82 46 M58 92 C46 80 40 66 40 56" stroke="#3a2622" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 190 C60 165 59 145 57 122" stroke="#4a322b" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  let back = "", mid = "", front = "", hi = "";
+  tips.forEach(([cx, cy]) => {
+    for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = r() * 16, px = cx + Math.cos(a) * d * 1.2, py = cy + Math.sin(a) * d * .8, rr = 5 + r() * 6;
+      const shade = py > 70 ? (r() < .5 ? "#c97a96" : "#d88aa5") : (r() < .5 ? "#e79bb3" : "#eea9bf");
+      const c = `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${rr.toFixed(1)}" fill="${i < 5 ? "#b56a86" : shade}"/>`; if (i < 5) back += c; else mid += c; }
+    for (let i = 0; i < 6; i++) { const a = r() * 6.28, d = r() * 12, px = cx + Math.cos(a) * d, py = cy - 3 + Math.sin(a) * d * .6;
+      front += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(3 + r() * 3).toFixed(1)}" fill="${r() < .5 ? "#f6c3d2" : "#fad3df"}"/>`;
+      hi += `<circle cx="${(px + 1).toFixed(1)}" cy="${(py - 1).toFixed(1)}" r="1" fill="#fff4f8"/>`; }
+  });
+  return `<svg viewBox="0 0 120 190">${back}${br}${mid}${front}${hi}<rect x="44" y="184" width="32" height="6" rx="2" fill="#2a2c3d"/><path d="M48 184 h24" stroke="#ffffff22"/></svg>`;
+}
 const deco = (svg, css) => `<span class="deco" style="${css}">${svg}</span>`;
 const U = n => `calc(${n} * var(--u))`;
 
@@ -499,17 +536,17 @@ const SHOPS = [
     extra: () => deco(SV.cat, `left:${U(32)};bottom:${U(35.4)};width:${U(4)};z-index:3`),
     front: () => deco(SV.buckets, `left:${U(-3)};bottom:0;width:${U(14)}`) },
   { cls: "medsite plaster", w: 56, h: 66, ups: [1, "blu", 0], wins: ["medsite"], kana: "クリニック", lan: 0, roof: "hip", sign: () => "PROMEDCENTRE", sub: () => proj("medsite").tag,
-    extra: () => '<div class="cross"></div>' },
+    extra: () => '<div class="cross"></div>', front: () => deco(SV.plant, `right:${U(-1)};bottom:0;width:${U(3.4)}`) + deco(SV.bin, `left:${U(-2)};bottom:0;width:${U(2.4)}`) },
   { cls: "silver wood", w: 44, h: 52, ups: [0, "cur"], wins: ["silver"], kana: "クムシュ", lan: "#e9e4d8", roof: "gable", balc: 1, laundry: 1, sign: () => "Kumush", sub: () => proj("silver").tag,
     extra: () => deco(SV.diamond, `left:50%;transform:translateX(-50%);bottom:${U(31.2)};width:${U(4)}`),
-    front: () => deco(SV.plant, `left:${U(1)};bottom:0;width:${U(3.6)}`) },
+    front: () => deco(SV.plant, `left:${U(1)};bottom:0;width:${U(3.6)}`) + deco(SV.plant, `right:${U(-1.5)};bottom:0;width:${U(3)}`) + deco(SV.plant, `right:${U(1.2)};bottom:0;width:${U(2.6)}`) },
   { cls: "studio wood", w: 46, h: 58, ups: ["sil", 0], wins: ["coffee", "promo"], nodoor: 1, kana: "映像スタジオ", lan: "#d9342b", roof: "hip", sign: () => UI[lang].studio, sub: () => UI[lang].studio_s,
     extra: () => bulbs(), front: () => deco(SV.board(UI[lang].board), `left:${U(-4)};bottom:0;width:${U(6)}`) },
   { cls: "wear plaster", w: 48, h: 56, ups: ["cur", 1], wins: ["wear"], kana: "ナフィス", lan: 0, roof: "hip", sign: () => "Nafis", sub: () => proj("wear").tag,
     extra: () => deco(SV.hanger, `right:${U(-2.5)};bottom:${U(26)};width:${U(5)}`),
     front: () => deco(SV.plant, `right:${U(1.5)};bottom:0;width:${U(3.6)}`) },
   { cls: "barber wood", w: 44, h: 50, ups: [0, "sil"], wins: ["barber"], kana: "バーバー", lan: 0, roof: "gable", balc: 1, sign: () => "BARBERSHOP", sub: () => proj("barber").name,
-    extra: () => '<div class="pole"></div>' + deco(SV.scissors, `left:${U(5.5)};bottom:${U(26.6)};width:${U(3.4)}`) },
+    extra: () => '<div class="pole"></div>' + deco(SV.scissors, `left:${U(5.5)};bottom:${U(26.6)};width:${U(3.4)}`), front: () => deco(SV.plant, `right:${U(-1.2)};bottom:0;width:${U(3.2)}`) },
   { cls: "lab wood", w: 64, h: 62, ups: ["blu", 0, "blu", "sil"], wins: ["english", "cloud", "jarvis"], nodoor: 1, kana: "AIラボ", lan: "#4aa8d9", roof: "flat", sign: () => "asror.lab", sub: () => UI[lang].lab_s,
     extra: () => deco(SV.dish, `left:${U(8)};bottom:100%;width:${U(6)}`) + deco(SV.antenna, `right:${U(8)};bottom:100%;width:${U(4)}`) }
 ];
@@ -518,34 +555,37 @@ function bulbs() { let h = ""; for (let i = 0; i <= 14; i++) { const x = i / 14 
 const GAPS = [
   ["sakura", "vend"], ["lamp", "bike"], ["sakura", "bin"], ["lamp", "vend"], ["sakura", "bike"], ["lamp", "bin"], ["sakura", "vend"], ["lamp", "bike"]
 ];
+let gapN = 0;
 function gap(g) {
-  const w = 16, it = [];
+  const w = 16, it = []; gapN++;
+  it.push(gapN % 2 ? `<span class="puddle" style="left:${30 + gapN * 7 % 40}%;width:${U(7 + gapN % 3 * 2)}"></span>` : `<span class="manhole" style="left:55%"></span>`);
   g.forEach((p, j) => { const x = j ? 74 : 32;
     if (p === "lamp") it.push(`<div class="lamp" style="left:${x}%"><i class="bar" style="top:${U(3)}"></i><i class="bar" style="top:${U(6)};width:${U(6)};left:${U(-3)}"></i><i class="box"></i><i class="cone"></i><i class="pool"></i></div>`);
+    else if (p === "sakura") it.push(`<div class="prop" style="left:${x}%;width:${U(14)}">${sakura(gapN * 7 + j + 3)}</div><span class="petals-g" style="left:${x}%;width:${U(18)}"></span>`);
     else if (p === "vend") it.push(`<div class="prop vendp" style="left:${x}%;width:${U(5.2)}">${SV.vend}</div>`);
     else { const wd = { tree: 11, sakura: 13, vend: 5.2, bench: 9, bin: 2.6, hydrant: 2.2, bike: 7.5 }[p]; it.push(`<div class="prop" style="left:${x}%;width:${U(wd)}">${SV[p]}</div>`); } });
   return `<div class="gap" style="width:${U(w)}">${it.join("")}</div>`;
 }
 
 function build() {
-  const t = T[lang], u = UI[lang];
+  const t = T[lang], u = UI[lang]; gapN = 0;
   let h = `<section class="intro"><h1>${u.h1}</h1><p>${u.p}</p><button class="go-on" id="goOn">${u.go}<svg width="22" height="12" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></section>`;
   SHOPS.forEach((s, i) => {
     const wins = s.wins.map(k => { const p = proj(k); const v = p.cat === "video";
       return `<button class="win" data-k="${k}" aria-label="${p.name}">${s.inwin || ""}<video data-src="media/prev-${k}.mp4" poster="media/prev-${k}.jpg" muted loop playsinline preload="none"></video><span class="tip">${p.name}</span><span class="led"></span></button>`; }).join("");
     const plaque = s.wins.length === 1 ? `<div class="plaque">${proj(s.wins[0]).name}${proj(s.wins[0]).client ? `<em>${t.client}</em>` : ""}</div>` : "";
-    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}"><div class="side"></div><div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
+    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}"><div class="sd l"></div><div class="sd r"></div><div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
       <div class="ups">${s.ups.map(o => `<i class="${o ? "on" : ""} ${typeof o === "string" ? o : ""}"></i>`).join("")}</div>${s.num ? `<span class="num" style="right:${U(5.2)}">${s.num}</span>` : ""}
       <div class="sign"><b>${s.sign()}</b><small>${s.sub()}</small></div><div class="hisashi"></div>${s.kana ? `<div class="tate">${s.kana}</div>` : ""}${s.lan ? `<span class="chochin" style="left:${U(.6)};--lc:${s.lan}"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:${s.lan};animation-delay:-2s"><i></i></span>` : ""}
       <div class="floor">${wins}${s.nodoor ? "" : '<div class="door"></div>'}</div><div class="glow"></div>${s.front ? `<div class="front" style="left:0;right:0">${s.front()}</div>` : ""}${plaque}</article>`;
     h += gap(GAPS[i]);
   });
-  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9"><div class="side"></div><div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
+  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9"><div class="sd l"></div><div class="sd r"></div><div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
     <div class="sign"><b>${u.vacant}</b><small>asror.dev</small></div><div class="hisashi"></div><div class="tate">貸店舗</div><span class="chochin" style="left:${U(.6)};--lc:#e0a050"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:#e0a050;animation-delay:-2s"><i></i></span>
     ${deco(SV.forrent(u.rent), `right:${U(4)};bottom:${U(26.5)};width:${U(8)};transform:rotate(6deg)`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"])}<div class="end-pad"></div>`;
   track.innerHTML = '<div class="ground"></div>' + h;
   track.querySelectorAll(".win").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
-  requestAnimationFrame(wires); billboard();
+  shops = []; requestAnimationFrame(() => { wires(); persp(); }); billboard();
   $("goOn").addEventListener("click", () => street.scrollBy({ left: innerWidth * .8, behavior: "smooth" }));
 }
 
@@ -560,7 +600,7 @@ function wires() {
   const svg = `<svg class="wires" width="${track.scrollWidth}" height="${innerHeight}"><path d="${p}" stroke="#0d0f1c" stroke-width="1.6" fill="none"/></svg>`;
   track.querySelector(".wires")?.remove(); track.insertAdjacentHTML("beforeend", svg);
 }
-addEventListener("resize", () => requestAnimationFrame(wires));
+addEventListener("resize", () => requestAnimationFrame(() => { wires(); persp(); }));
 (function () { let h = ""; for (let i = 0; i < 9; i++) h += `<span class="petal" style="left:${(i * 37) % 100}vw;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 17}s;transform:scale(${.7 + (i % 3) * .2})"></span>`; document.body.insertAdjacentHTML("beforeend", h); })();
 
 /* rooftop billboard cycles through all projects */
@@ -575,6 +615,18 @@ function billboard() {
   b.addEventListener("keydown", e => { if (e.key === "Enter") openProject(b.dataset.k); });
   new IntersectionObserver(es => { billOn = es[0].isIntersecting; go(); }, { root: street, threshold: .3 }).observe(b);
 }
+
+/* each building turns its side wall toward the middle of the screen */
+let shops = [];
+function persp() {
+  const c = innerWidth / 2;
+  if (!shops.length) shops = [...track.querySelectorAll(".shop")];
+  for (const el of shops) { const r = el.getBoundingClientRect(); if (r.right < -200 || r.left > innerWidth + 200) continue;
+    const dx = Math.max(-1, Math.min(1, (r.left + r.width / 2 - c) / c)); el.style.setProperty("--dx", dx.toFixed(3)); }
+}
+if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  addEventListener("mousemove", e => { const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5;
+    document.querySelector(".moon").style.translate = `${mx * -14}px ${my * -8}px`; cityFar.style.translate = `${mx * -8}px 0`; }, { passive: true });
 
 /* videos in windows play only while visible */
 const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -606,7 +658,7 @@ const cityFar = $("cityFar");
   for (let i = 0; i < 70; i++) f += `<i style="width:${50 + r() * 90 | 0}px;height:${26 + r() * 30 | 0}svh"></i>`;
   city.innerHTML = h; cityFar.innerHTML = f; })();
 let raf = 0;
-street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; city.style.transform = `translateX(${-street.scrollLeft * .25}px)`; cityFar.style.transform = `translateX(${-street.scrollLeft * .1}px)`; $("hint").classList.toggle("off", street.scrollLeft > 60); }); }, { passive: true });
+street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; city.style.transform = `translateX(${-street.scrollLeft * .25}px)`; persp(); cityFar.style.transform = `translateX(${-street.scrollLeft * .1}px)`; $("hint").classList.toggle("off", street.scrollLeft > 60); }); }, { passive: true });
 
 /* project modal */
 const pm = $("pmodal"), pmv = $("pm-v");

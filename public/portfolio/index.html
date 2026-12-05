@@ -344,6 +344,16 @@
   .petals-g { position: absolute; bottom: calc(-1.2 * var(--u)); height: calc(2.4 * var(--u)); transform: translateX(-50%); background: radial-gradient(#f6b9cb 0 1.4px, #0000 2px) 0 0 / 11px 7px, radial-gradient(#e79bb3 0 1.2px, #0000 1.8px) 5px 3px / 13px 8px; -webkit-mask: radial-gradient(closest-side, #000 40%, #0000); mask: radial-gradient(closest-side, #000 40%, #0000); }
   .gap .ground-i { position: absolute; left: 0; right: 0; top: 0; }
 
+  /* side slopes of the roofs, opening with the side walls */
+  .rs { position: absolute; z-index: 2; pointer-events: none; bottom: calc(var(--rb) * var(--u)); height: calc(var(--rhh) * var(--u)); translate: calc(var(--dx, 0) * 1.6 * var(--u)) 0;
+        background: linear-gradient(#0000 calc(100% - 3.4 * var(--u)), #1c1f29 calc(100% - 3.4 * var(--u)) calc(100% - 2.6 * var(--u)), #0000 calc(100% - 2.6 * var(--u))), repeating-linear-gradient(var(--ang), #2b2f3d 0 calc(1.5 * var(--u)), #1d202a calc(1.5 * var(--u)) calc(1.85 * var(--u))); filter: brightness(.8) drop-shadow(0 calc(1 * var(--u)) calc(1 * var(--u)) #0007); }
+  .rs.r { left: calc(100% + var(--ov) * var(--u)); width: calc(max(0, -1 * var(--dx, 0)) * 9 * var(--u)); --ang: 100deg; clip-path: polygon(0 var(--tp), 100% calc(var(--tp) + 2.4 * var(--u)), 100% 100%, 0 calc(100% - 2.4 * var(--u))); }
+  .rs.l { right: calc(100% + var(--ov) * var(--u)); width: calc(max(0, var(--dx, 0)) * 9 * var(--u)); --ang: 80deg; clip-path: polygon(0 calc(var(--tp) + 2.4 * var(--u)), 100% var(--tp), 100% calc(100% - 2.4 * var(--u)), 0 100%); }
+  .rs.main { --rb: calc(var(--h) - 3.4); --rhh: calc(var(--rh) * .75 + 2.4); --ov: 0; --tp: 35%; }
+  .rs.main.gable { --tp: 62%; }
+  .rs.flat { --tp: 0%; }
+  .rs.low { --rb: calc(19.6 - 2.4); --rhh: 5.6; --ov: 0; --tp: 0%; z-index: 2; }
+
   @media (max-width: 760px) {
     :root { --u: min(.92svh, 1.65vw); --walk: calc(26 * var(--u)); }
     .pill { padding: 7px 10px; font-size: 13px; white-space: nowrap; }
@@ -576,13 +586,13 @@ function build() {
     const wins = s.wins.map(k => { const p = proj(k); const v = p.cat === "video";
       return `<button class="win" data-k="${k}" aria-label="${p.name}">${s.inwin || ""}<video data-src="media/prev-${k}.mp4" poster="media/prev-${k}.jpg" muted loop playsinline preload="none"></video><span class="tip">${p.name}</span><span class="led"></span></button>`; }).join("");
     const plaque = s.wins.length === 1 ? `<div class="plaque">${proj(s.wins[0]).name}${proj(s.wins[0]).client ? `<em>${t.client}</em>` : ""}</div>` : "";
-    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}"><div class="sd l"></div><div class="sd r"></div><div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
+    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}"><div class="sd l"></div><div class="sd r"></div><i class="rs main l ${s.roof}"></i><i class="rs main r ${s.roof}"></i><i class="rs low l"></i><i class="rs low r"></i><div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
       <div class="ups">${s.ups.map(o => `<i class="${o ? "on" : ""} ${typeof o === "string" ? o : ""}"></i>`).join("")}</div>${s.num ? `<span class="num" style="right:${U(5.2)}">${s.num}</span>` : ""}
       <div class="sign"><b>${s.sign()}</b><small>${s.sub()}</small></div><div class="hisashi"></div>${s.kana ? `<div class="tate">${s.kana}</div>` : ""}${s.lan ? `<span class="chochin" style="left:${U(.6)};--lc:${s.lan}"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:${s.lan};animation-delay:-2s"><i></i></span>` : ""}
       <div class="floor">${wins}${s.nodoor ? "" : '<div class="door"></div>'}</div><div class="glow"></div>${s.front ? `<div class="front" style="left:0;right:0">${s.front()}</div>` : ""}${plaque}</article>`;
     h += gap(GAPS[i]);
   });
-  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9"><div class="sd l"></div><div class="sd r"></div><div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
+  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9"><div class="sd l"></div><div class="sd r"></div><i class="rs main l"></i><i class="rs main r"></i><i class="rs low l"></i><i class="rs low r"></i><div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
     <div class="sign"><b>${u.vacant}</b><small>asror.dev</small></div><div class="hisashi"></div><div class="tate">貸店舗</div><span class="chochin" style="left:${U(.6)};--lc:#e0a050"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:#e0a050;animation-delay:-2s"><i></i></span>
     ${deco(SV.forrent(u.rent), `right:${U(4)};bottom:${U(26.5)};width:${U(8)};transform:rotate(6deg)`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"])}<div class="end-pad"></div>`;
   track.innerHTML = '<div class="ground"></div>' + h;

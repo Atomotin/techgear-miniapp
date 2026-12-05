@@ -116,11 +116,10 @@
   .s-lab .win { border-color: #24304d; }
   .s-free { --wall: #3a3d58; --trim: #50557a; }
   .s-free .sign { background: #232640; border: calc(.3 * var(--u)) dashed #8a8fb3; } .s-free .sign b { color: #9aa0c4; font-weight: 500; }
-  .s-free .floor { height: calc(24 * var(--u)); }
-  .vacant { flex: 1; height: calc(22 * var(--u)); border: calc(.8 * var(--u)) solid #15182c; background: linear-gradient(#ffe7bf, #f6c788); color: #2a1d10; display: flex; flex-direction: column; justify-content: center; padding: calc(2 * var(--u)) calc(3 * var(--u)); gap: calc(1 * var(--u)); }
-  .vacant h2 { font-size: clamp(15px, calc(2.6 * var(--u)), 30px); line-height: 1.08; letter-spacing: -.02em; }
-  .vacant p { font-size: clamp(12px, calc(1.5 * var(--u)), 16px); color: #5a4630; }
-  .vacant a { align-self: flex-start; margin-top: calc(.6 * var(--u)); text-decoration: none; font-weight: 600; font-size: clamp(13px, calc(1.6 * var(--u)), 16px); background: #2a1d10; color: #ffe7bf; border-radius: 10px; padding: 9px 14px; }
+  .vacant { flex: 1; height: calc(18.6 * var(--u)); border: calc(.8 * var(--u)) solid #15182c; background: linear-gradient(#ffe7bf, #f6c788); color: #2a1d10; display: flex; flex-direction: column; justify-content: center; padding: calc(1.4 * var(--u)) calc(2.4 * var(--u)); gap: calc(.7 * var(--u)); }
+  .vacant h2 { font-size: clamp(13px, calc(2.2 * var(--u)), 26px); line-height: 1.08; letter-spacing: -.02em; }
+  .vacant p { font-size: clamp(11px, calc(1.4 * var(--u)), 15px); color: #5a4630; }
+  .vacant a { align-self: flex-start; margin-top: calc(.6 * var(--u)); text-decoration: none; font-weight: 600; font-size: clamp(13px, calc(1.6 * var(--u)), 16px); background: #2a1d10; color: #ffe7bf; border-radius: 10px; padding: calc(.9 * var(--u)) calc(1.5 * var(--u)); }
   .end-pad { flex: none; width: calc(6 * var(--u)); }
 
   .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--walk) * .28); transform: translateX(-50%); font-size: 13px; color: #e9e4f2; background: #15182cb3; padding: 7px 13px; border-radius: 20px; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
@@ -366,6 +365,10 @@
     .pill.tg { display: none; }
     .intro { padding-bottom: calc(30 * var(--u)); }
     .plaque { font-size: 11px; }
+    .gap-end { width: calc(2 * var(--u)) !important; } .gap-end > * { display: none; } .end-pad { width: 0; }
+    .s-free { --w: 50 !important; }
+    .vacant { padding: 8px 10px; gap: 6px; } .vacant h2 { font-size: 13px; } .vacant p { display: none; } .vacant a { font-size: 12px; padding: 7px 10px; }
+    .s-free .floor > .deco, .s-free > .deco { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .pole, .go-on svg { animation: none; } }
 </style>
@@ -564,24 +567,22 @@ function sideSVG(type, W, H) {
     for (let k = 1; k < 4; k++) g += `<polyline points="${P(1.4, wy + wh * k / 4)} ${P(4.4, wy + wh * k / 4)}" stroke="#6e4529" stroke-width=".22" fill="none"/>`;
     g += `<polygon points="${quad(1.1, wy + wh, 4.7, wy + wh + .7)}" fill="#3a2a20"/>`; }
   /* electric meters */
-  g += `<polygon points="${quad(.8, H - 14, 2, H - 11.6)}" fill="#c9cbd3"/><polygon points="${quad(2.4, H - 14, 3.6, H - 11.6)}" fill="#c9cbd3"/><polyline points="${P(1.4, H - 11.6)} ${P(1.4, H - 6)}" stroke="#1a1c26" stroke-width=".25" fill="none"/>`;
+  g += `<polygon points="${quad(.8, H - 14, 2, H - 11.6)}" fill="#7d8090"/><polygon points="${quad(2.4, H - 14, 3.6, H - 11.6)}" fill="#7d8090"/><polyline points="${P(1.4, H - 11.6)} ${P(1.4, H - 6)}" stroke="#1a1c26" stroke-width=".25" fill="none"/>`;
   /* drain pipe + AC unit + cable */
   g += `<polyline points="${P(5.2, 0)} ${P(5.2, H)}" stroke="#55596a" stroke-width=".55" fill="none"/>`;
-  g += `<polygon points="${quad(1.6, H - 27, 4.6, H - 24.6)}" fill="#c9cbd3"/><polygon points="${quad(1.6, H - 27, 4.6, H - 24.6)}" fill="#000" opacity=".25"/><circle cx="${P(2.6, H - 25.8).split(",")[0]}" cy="${P(2.6, H - 25.8).split(",")[1]}" r=".7" fill="none" stroke="#8a8d9b" stroke-width=".2"/>`;
-  g += `<path d="M${P(.2, 3)} Q${P(3, 6)} ${P(5.2, 4)}" stroke="#0d0f1c" stroke-width=".18" fill="none"/>`;
-  /* awning over the ground floor, seen from the side */
+  g += `<polygon points="${quad(1.6, H - 38, 4.6, H - 35.6)}" fill="#b9bbc6"/><polygon points="${quad(1.6, H - 38, 4.6, H - 35.6)}" fill="#000" opacity=".25"/><circle cx="${P(2.6, H - 36.8).split(",")[0]}" cy="${P(2.6, H - 36.8).split(",")[1]}" r=".7" fill="none" stroke="#8a8d9b" stroke-width=".2"/>`;
+  /* awning end board */
   const hy = H - 19.6;
-  g += `<polygon points="${P(1.6, hy - 3.2)} ${P(1.6 + DEP * .55, hy - 3.2)} ${P(1.6 + DEP * .55, hy - .6)} ${P(1.6, hy)}" fill="url(#st${type}${W})"/><polyline points="${P(1.6, hy)} ${P(1.6 + DEP * .55, hy - .6)}" stroke="#1c1f29" stroke-width=".6" fill="none"/>`;
+  g += `<polygon points="${P(1.6, hy - 3.2)} ${P(2.4, hy - 3.2)} ${P(2.4, hy)} ${P(1.6, hy)}" fill="#1c1f29"/>`;
   /* roof side: the roof's right edge pushed back by the building depth */
   const R = (x, y, sd) => { const k = (1.6 - 2.8 * y / H) / DEP; return `${(x + sd).toFixed(2)},${(y + sd * k).toFixed(2)}`; };
   const band = (x0, y0, x1, y1, fill, sh) => `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="${fill}"/>` + (sh ? `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="#000" opacity="${sh}"/>` : "");
   if (type === "hip") {
     const rx = -.21 * W + 2.3, ry = -6.6;
     /* hip end: triangle from the side eave up to the ridge end, plus the eave board */
-    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(rx, ry, DEP / 2)}" fill="url(#st${type}${W})"/><polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(rx, ry, DEP / 2)}" fill="#000" opacity=".3"/>`;
-    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(4, -.7, DEP + 1.5)} ${R(4, -1.1, 0)}" fill="#1c1f29"/><polyline points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)}" stroke="#4a5064" stroke-width=".45" fill="none"/>`;
-    g += `<polyline points="${R(4, -2, 0)} ${R(rx, ry, DEP / 2)}" stroke="#20232d" stroke-width=".9" fill="none"/>`;
-    g += `<polygon points="${R(rx, ry - 1.2, 0)} ${R(rx, ry - 1.2, DEP)} ${R(rx, ry + .2, DEP)} ${R(rx, ry + .2, 0)}" fill="#262a36"/>`;
+    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(1.5, -6.4, DEP / 2)}" fill="url(#st${type}${W})"/><polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(1.5, -6.4, DEP / 2)}" fill="#000" opacity=".3"/>`;
+    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(4, -.9, DEP)} ${R(4, -1.1, 0)}" fill="#1c1f29"/><polyline points="${R(4, -2, 0)} ${R(4, -1.8, DEP)}" stroke="#4a5064" stroke-width=".45" fill="none"/>`;
+    g += `<polyline points="${R(4, -2, 0)} ${R(1.5, -6.4, DEP / 2)}" stroke="#20232d" stroke-width=".8" fill="none"/><polyline points="${R(1.5, -6.4, DEP / 2)} ${R(4, -1.8, DEP)}" stroke="#20232d" stroke-width=".5" fill="none"/>`;
   } else if (type === "gable") {
     const ax = -W / 2, ay = -13, cx = -W - 4 + .74 * (W + 8), cy = -4, xy = p => p.split(",");
     const [a0, a1] = xy(R(ax, ay, 0)), [c0, c1] = xy(R(cx, cy, 0)), [e0, e1] = xy(R(4, 0, 0)), [a2, a3] = xy(R(ax, ay, DEP)), [c2, c3] = xy(R(cx, cy, DEP)), [e2, e3] = xy(R(4, 0, DEP));
@@ -602,7 +603,7 @@ const LAUNDRY = '<svg viewBox="0 0 40 10"><path d="M0 0 Q20 3 40 0" stroke="#111
 /* shops: which project goes into which building */
 const SHOPS = [
   { cls: "techgear wood", w: 52, h: 60, ups: ["blu", 0, "sil"], wins: ["techgear"], kana: "テックギア", lan: 0, roof: "flat", sign: () => "TechGear.uz", sub: () => proj("techgear").tag,
-    extra: () => '<div class="bill" id="bill" role="button" tabindex="0"><div class="scr"><video muted playsinline preload="none"></video><span class="cap"></span></div><div class="legs"></div></div>' + deco(SV.antenna, `right:${U(3)};bottom:100%;width:${U(3.5)}`) + deco(SV.ac, `right:${U(-3)};top:${U(22)};width:${U(5.5)}`),
+    extra: () => '<div class="bill" id="bill" role="button" tabindex="0"><div class="scr"><video muted playsinline preload="none"></video><span class="cap"></span></div><div class="legs"></div></div>' + deco(SV.antenna, `right:${U(3)};bottom:100%;width:${U(3.5)}`),
     inwin: '<span class="neon-open blink">OPEN</span>' },
   { cls: "flowers wood", w: 46, h: 54, ups: ["pl", "sil"], wins: ["flowers"], kana: "ローラ花店", lan: "#e0637d", roof: "gable", balc: 1, sign: () => "Lola Flowers", sub: () => proj("flowers").tag,
     extra: () => deco(SV.cat, `left:${U(32)};bottom:${U(35.4)};width:${U(4)};z-index:3`),
@@ -610,12 +611,10 @@ const SHOPS = [
   { cls: "medsite plaster", w: 56, h: 66, ups: [1, "blu", 0], wins: ["medsite"], kana: "クリニック", lan: 0, roof: "hip", sign: () => "PROMEDCENTRE", sub: () => proj("medsite").tag,
     extra: () => '<div class="cross"></div>', front: () => deco(SV.plant, `right:${U(-1)};bottom:0;width:${U(3.4)}`) + deco(SV.bin, `left:${U(-2)};bottom:0;width:${U(2.4)}`) },
   { cls: "silver wood", w: 44, h: 52, ups: [0, "cur"], wins: ["silver"], kana: "クムシュ", lan: "#e9e4d8", roof: "gable", balc: 1, laundry: 1, sign: () => "Kumush", sub: () => proj("silver").tag,
-    extra: () => deco(SV.diamond, `left:50%;transform:translateX(-50%);bottom:${U(31.2)};width:${U(4)}`),
     front: () => deco(SV.plant, `left:${U(1)};bottom:0;width:${U(3.6)}`) + deco(SV.plant, `right:${U(-1.5)};bottom:0;width:${U(3)}`) + deco(SV.plant, `right:${U(1.2)};bottom:0;width:${U(2.6)}`) },
   { cls: "studio wood", w: 46, h: 58, ups: ["sil", 0], wins: ["coffee", "promo"], nodoor: 1, kana: "映像スタジオ", lan: "#d9342b", roof: "hip", sign: () => UI[lang].studio, sub: () => UI[lang].studio_s,
-    extra: () => bulbs(), front: () => deco(SV.board(UI[lang].board), `left:${U(-4)};bottom:0;width:${U(6)}`) + deco(SV.nobori("#c8322b", "映画"), `right:${U(-3.5)};bottom:0;width:${U(3)}`) },
+    extra: () => bulbs(), front: () => deco(SV.board(UI[lang].board), `left:${U(-4)};bottom:0;width:${U(6)}`) },
   { cls: "wear plaster", w: 48, h: 56, ups: ["cur", 1], wins: ["wear"], kana: "ナフィス", lan: 0, roof: "hip", sign: () => "Nafis", sub: () => proj("wear").tag,
-    extra: () => deco(SV.hanger, `right:${U(-2.5)};bottom:${U(26)};width:${U(5)}`),
     front: () => deco(SV.plant, `right:${U(1.5)};bottom:0;width:${U(3.6)}`) },
   { cls: "barber wood", w: 44, h: 50, ups: [0, "sil"], wins: ["barber"], kana: "バーバー", lan: 0, roof: "gable", balc: 1, sign: () => "BARBERSHOP", sub: () => proj("barber").name,
     extra: () => '<div class="pole"></div>' + deco(SV.scissors, `left:${U(5.5)};bottom:${U(26.6)};width:${U(3.4)}`), front: () => deco(SV.plant, `right:${U(-1.2)};bottom:0;width:${U(3.2)}`) },
@@ -654,7 +653,7 @@ function build() {
   });
   h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9">${sideSVG("hip", 58, 58)}<div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
     <div class="sign"><b>${u.vacant}</b><small>asror.dev</small></div><div class="hisashi"></div><div class="tate">貸店舗</div><span class="chochin" style="left:${U(.6)};--lc:#e0a050"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:#e0a050;animation-delay:-2s"><i></i></span>
-    ${deco(SV.forrent(u.rent), `right:${U(4)};bottom:${U(26.5)};width:${U(8)};transform:rotate(6deg)`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"])}<div class="end-pad"></div>`;
+    ${deco(SV.forrent(u.rent), `right:${U(15)};bottom:${U(13.2)};width:${U(7)};transform:rotate(7deg);z-index:3`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"]).replace('class="gap"', 'class="gap gap-end"')}<div class="end-pad"></div>`;
   track.innerHTML = '<div class="ground"></div>' + h;
   track.querySelectorAll(".win").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
   requestAnimationFrame(() => { wires(); skyline(); }); billboard();
@@ -746,8 +745,7 @@ function skyline() {
     for (let yy = y + 12; yy < H - 20; yy += gy) for (let xx = x + 7; xx < x + w - 9; xx += gx) {
       const q = r(); if (q < .16) g += `<rect x="${xx}" y="${yy}" width="${cw}" height="${ch}" fill="${q < .03 ? "#bfe0ff" : "#ffd89c"}" opacity="${(.45 + r() * .5).toFixed(2)}"/>`;
     }
-    if (r() < .18) { const c = neon[r() * 4 | 0], sy = y + 20 + r() * (h * .4); g += `<rect x="${x + w - 12}" y="${sy}" width="9" height="${46 + r() * 40 | 0}" rx="2" fill="#15182c" stroke="${c}" stroke-width="1.6"/><rect x="${x + w - 9.5}" y="${sy + 4}" width="4" height="30" fill="${c}" opacity=".85"/>`; }
-    if (r() < .12) g += `<rect x="${x + 6}" y="${y + 18}" width="${w - 12}" height="14" rx="2" fill="#15182c"/><rect x="${x + 9}" y="${y + 22}" width="${(w - 18) * (.4 + r() * .5) | 0}" height="6" rx="1" fill="${neon[r() * 4 | 0]}" opacity=".9"/>`;
+    if (r() < .18) { const c = neon[r() * 4 | 0], sy = y + 20 + r() * (h * .4); g += `<rect x="${x + w - 16}" y="${sy}" width="10" height="${50 + r() * 40 | 0}" rx="1.5" fill="#1a1d36" stroke="${c}" stroke-width="1.2" opacity=".75"/><rect x="${x + w - 13}" y="${sy + 5}" width="4" height="34" rx="1" fill="${c}" opacity=".55"/>`; }
     x += w + (r() * 10 | 0);
   }
   city.innerHTML = `<svg viewBox="0 0 ${W | 0} ${H}" preserveAspectRatio="xMinYMax meet" style="width:auto">${g}</svg>`;

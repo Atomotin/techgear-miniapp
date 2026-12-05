@@ -324,10 +324,11 @@
 
   /* ---------- perspective: side walls follow the camera ---------- */
   .side { display: none; }
-  .sd { position: absolute; bottom: 0; top: calc(-3 * var(--u)); background: var(--wall); filter: brightness(.5) saturate(.9); pointer-events: none; }
+  .shop { contain: layout style; }
+  .sd { position: absolute; bottom: 0; top: calc(var(--rh, 4) * .25 * var(--u)); z-index: 0; background: var(--wall); filter: brightness(.5) saturate(.9); pointer-events: none; }
   .sd::after { content: ""; position: absolute; inset: calc(6 * var(--u)) 22% calc(24 * var(--u)); background: repeating-linear-gradient(#0000 0 calc(5 * var(--u)), #ffd89c55 calc(5 * var(--u)) calc(8 * var(--u)), #0000 calc(8 * var(--u)) calc(12 * var(--u))); opacity: .6; }
-  .sd.r { left: 100%; width: calc(max(0, -1 * var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 calc(3 * var(--u)), 100% 0, 100% calc(100% - 2.2 * var(--u)), 0 100%); }
-  .sd.l { right: 100%; width: calc(max(0, var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 0, 100% calc(3 * var(--u)), 100% 100%, 0 calc(100% - 2.2 * var(--u))); }
+  .sd.r { left: 100%; width: calc(max(0, -1 * var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 0, 100% calc(2.4 * var(--u)), 100% calc(100% - 2.2 * var(--u)), 0 100%); }
+  .sd.l { right: 100%; width: calc(max(0, var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 calc(2.4 * var(--u)), 100% 0, 100% 100%, 0 calc(100% - 2.2 * var(--u))); }
   .roofj, .hisashi, .balc, .tate, .bill, .chochin, .laundry { translate: calc(var(--dx, 0) * 1.6 * var(--u)) 0; }
   .bill { translate: calc(var(--dx, 0) * 2.4 * var(--u)) calc(-3.4 * var(--u)); }
   .sign { translate: calc(var(--dx, 0) * .7 * var(--u)) 0; }
@@ -471,6 +472,7 @@ let lang = "ru";
 try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "").slice(0, 2); } catch (e) {}
 if (!T[lang]) lang = "ru";
 const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const street = $("street"), track = $("track");
 const proj = k => T[lang].projects.find(p => p.key === k);
 
@@ -586,7 +588,7 @@ function build() {
   track.innerHTML = '<div class="ground"></div>' + h;
   track.querySelectorAll(".win").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
   shops = []; requestAnimationFrame(() => { wires(); persp(); }); billboard();
-  $("goOn").addEventListener("click", () => street.scrollBy({ left: innerWidth * .8, behavior: "smooth" }));
+  $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
 }
 
 /* electric wires between the poles */
@@ -646,9 +648,21 @@ function render() {
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; render(); }));
 
 /* wheel scrolls the street sideways */
-street.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { street.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
-addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key === "ArrowRight") street.scrollBy({ left: 300, behavior: "smooth" }); if (e.key === "ArrowLeft") street.scrollBy({ left: -300, behavior: "smooth" }); });
-$("toFree").addEventListener("click", () => $("free").scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+let tgt = null, anim = 0;
+function glide() { const cur = street.scrollLeft, d = tgt - cur;
+  if (Math.abs(d) < .5) { street.scrollLeft = tgt; tgt = null; anim = 0; return; }
+  street.scrollLeft = cur + d * .11; anim = requestAnimationFrame(glide); }
+street.addEventListener("wheel", e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerWidth : 1, max = street.scrollWidth - street.clientWidth;
+  if (reduceMotion) { street.scrollLeft += e.deltaY * k; return; }
+  tgt = Math.max(0, Math.min(max, (tgt ?? street.scrollLeft) + e.deltaY * k * 1.1));
+  if (!anim) anim = requestAnimationFrame(glide);
+}, { passive: false });
+const glideTo = x => { tgt = Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)); if (!anim) anim = requestAnimationFrame(glide); };
+addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key === "ArrowRight") glideTo((tgt ?? street.scrollLeft) + 320); if (e.key === "ArrowLeft") glideTo((tgt ?? street.scrollLeft) - 320); });
+$("toFree").addEventListener("click", () => { const f = $("free"); glideTo(f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2); });
 
 /* distant city with parallax */
 const city = $("city");

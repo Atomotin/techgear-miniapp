@@ -415,6 +415,9 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 
 render();
 const canvas = $("gl");
@@ -448,6 +451,7 @@ function resize() {
   renderer.setSize(w, h, false); composer.setSize(w, h);
   bloom.resolution.set(w / 2, h / 2);
   camera.aspect = w / h; camera.updateProjectionMatrix();
+  try { INK.resolution.set(w, h); } catch (e) {} // INK is created further down
   controls.minDistance = 0.6; controls.maxDistance = homeDist() * 1.35;
 }
 addEventListener("resize", resize); resize();
@@ -456,8 +460,46 @@ addEventListener("resize", resize); resize();
 const manager = new THREE.LoadingManager();
 manager.onProgress = (url, a, b) => { const p = Math.round(a / b * 100); $("pct").textContent = p + "%"; $("bar").style.setProperty("--p", p + "%"); };
 const texLoader = new THREE.TextureLoader(manager);
-function bakeTex(src) { const t = texLoader.load(src); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; }
-const TEX = { shell: bakeTex("media/room/bake_shell.webp"), props: bakeTex("media/room/bake_props.webp") };
+
+/* ---------- anime look: flat colours, drawn shadows, ink outlines ---------- */
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const TONES = (() => { const d = new Uint8Array([70, 150, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const PAL = { wall: "#2c2f5e", trim: "#17182e", floor: "#7a4b36", rug: "#55409a", rug2: "#46d6ef", desk: "#262a40", wood: "#b07a4f", deskmat: "#17182a", plastic: "#24263a",
+  whitep: "#e4e0ee", metal: "#8a8ea8", keycap: "#2f3247", keycap2: "#ff4fa8", chair: "#202233", chair_acc: "#ec3d86", leaf: "#2f8a5b", pot: "#e2d8cc", soil: "#2a1e18",
+  gold: "#f0b440", shade: "#d9c7b0", glass: "#9fb3d0", book0: "#c8384a", book1: "#3a5fc8", book2: "#e8b23a", book3: "#2f9a6a", book4: "#9046c8", book5: "#e6e6ee" };
+const INK = new LineMaterial({ color: 0x0b0a18, linewidth: 1.7, worldUnits: false }); INK.resolution.set(innerWidth, innerHeight);
+const outlined = [];
+function toon(color, map) { return new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: TONES, map: map || null }); }
+function ink(mesh, angle) {
+  const eg = new THREE.EdgesGeometry(mesh.geometry, angle || 32);
+  const lg = new LineSegmentsGeometry().fromEdgesGeometry(eg);
+  const l = new LineSegments2(lg, INK); l.matrixAutoUpdate = false; l.matrix.copy(mesh.matrixWorld); l.matrixWorldNeedsUpdate = true;
+  scene.add(l); outlined.push(l);
+}
+// textures drawn in code stay sharp at any zoom
+function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const FLOOR_TEX = canvasTex(1024, 1024, (x, w, h) => {
+  const rows = 16, rh = h / rows; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let r = 0; r < rows; r++) { let px = -rnd() * 300; while (px < w) { const len = 220 + rnd() * 260; x.fillStyle = ["#7a4b36", "#71442f", "#83523b"][Math.floor(rnd() * 3)]; x.fillRect(px, r * rh, len, rh); x.fillStyle = "#3a2218"; x.fillRect(px, r * rh, 3, rh); px += len; } x.fillStyle = "#3a2218"; x.fillRect(0, r * rh, w, 3); }
+});
+const imgTex = src => { const t = texLoader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const WINDOW_TEX = canvasTex(1024, 820, (x, w, h) => {
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0b1238"); g.addColorStop(.55, "#2a2f7a"); g.addColorStop(1, "#c0577f"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  x.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { x.globalAlpha = .3 + rnd() * .7; x.fillRect(rnd() * w, rnd() * h * .5, 2, 2); } x.globalAlpha = 1;
+  x.fillStyle = "#fff6e0"; x.shadowColor = "#fff2c8"; x.shadowBlur = 40; x.beginPath(); x.arc(w * .72, h * .22, 58, 0, 7); x.fill(); x.shadowBlur = 0;
+  [["#1a1b45", .62, 120], ["#121334", .74, 90], ["#0b0b22", .86, 70]].forEach(([c, base, maxH], k) => {
+    let px = 0; x.fillStyle = c;
+    while (px < w) { const bw = 40 + rnd() * 90, bh = maxH * (.4 + rnd()); x.fillRect(px, h * base - bh, bw, h - h * base + bh); 
+      if (k > 0) { for (let wy = h * base - bh + 10; wy < h - 10; wy += 16) for (let wx = px + 6; wx < px + bw - 8; wx += 12) if (rnd() < .22) { x.fillStyle = rnd() < .5 ? "#ffd27a" : "#7fe3ff"; x.fillRect(wx, wy, 5, 7); x.fillStyle = c; } }
+      px += bw + 2; }
+  });
+});
+function planarUV(mesh, fu, fv) {
+  const pos = mesh.geometry.attributes.position, b = new THREE.Box3().setFromBufferAttribute(pos), uv = new Float32Array(pos.count * 2), v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); const [a, c] = [fu(v, b), fv(v, b)]; uv[i * 2] = a; uv[i * 2 + 1] = c; }
+  mesh.geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+}
 
 // screens are canvases we draw every frame
 const SCR = {};
@@ -485,7 +527,16 @@ gl.load("media/room/room.glb", gltf => {
     if (!o.isMesh) return;
     // multi-material meshes arrive as a group of parts named shell_1, shell_2 ...
     const n = /^(shell|props)(_\d+)?$/.test(o.name) ? o.name.replace(/_\d+$/, "") : (o.parent && /^(shell|props)$/.test(o.parent.name) ? o.parent.name : o.name);
-    if (n === "shell" || n === "props") { o.material = new THREE.MeshBasicMaterial({ map: TEX[n] }); return; }
+    if (n === "shell" || n === "props") {
+      const mn = (o.material && o.material.name) || "";
+      if (mn === "poster_flowers_m") { o.visible = false; return; } // the window hangs here
+      if (mn === "poster_coffee_m") { planarUV(o, (v, b) => (b.max.z - v.z) / (b.max.z - b.min.z), (v, b) => (v.y - b.min.y) / (b.max.y - b.min.y)); o.material = toon("#ffffff", imgTex("media/prev-coffee.jpg")); }
+      else if (mn === "floor") { planarUV(o, v => (v.x + 1.6) / 3.2 * 2, v => (v.z + 1.6) / 3.2 * 2); FLOOR_TEX.wrapS = FLOOR_TEX.wrapT = THREE.RepeatWrapping; o.material = toon("#ffffff", FLOOR_TEX); }
+      else o.material = toon(PAL[mn] || "#555a77");
+      o.castShadow = o.receiveShadow = true;
+      if (!/^(floor|wall|rug)$/.test(mn)) ink(o);
+      return;
+    }
     if (n.startsWith("screen_")) { const k = n.slice(7); o.material = new THREE.MeshBasicMaterial({ map: screenCanvas(k), color: new THREE.Color(0.74, 0.74, 0.74) }); o.geometry.computeVertexNormals(); screens[k] = o; return; }
     if (/^(rgb_|matl_|kb_glow)/.test(n)) {
       const box = new THREE.Box3().setFromObject(o), s = box.getSize(new THREE.Vector3());
@@ -502,6 +553,7 @@ gl.load("media/room/room.glb", gltf => {
     o.material = new THREE.MeshBasicMaterial({ color: col.multiplyScalar(1.2) });
     if (/^fan\d+$/.test(n)) fans.push(o);
   });
+  buildWindow();
   // spin the fan blades around each fan ring's center
   fans.forEach(f => {
     const c = new THREE.Box3().setFromObject(f).getCenter(new THREE.Vector3());
@@ -511,9 +563,29 @@ gl.load("media/room/room.glb", gltf => {
   });
 }, undefined, () => fail());
 
+// lights: moonlight through the window, neon washes, the floor lamp, monitor glow
+scene.add(new THREE.HemisphereLight(0x6a70c8, 0x1a1428, 1.6));
+const moon = new THREE.DirectionalLight(0xa9bcff, 2.2); moon.position.set(-5, 4.2, -0.4); moon.target.position.set(0, 0.6, -0.4);
+moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -0.0008; moon.shadow.normalBias = 0.02;
+Object.assign(moon.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 12 }); scene.add(moon, moon.target);
+[[0xff3fa4, [-1.0, 2.3, -1.0], 5], [0x2fd9ff, [1.1, 2.3, -1.0], 5], [0xffb070, [-1.25, 1.2, 1.0], 1.6], [0x8fb0ff, [0, 1.2, -0.95], 2.2]].forEach(([c, p, i]) => { const l = new THREE.PointLight(c, i, 4.5, 1.6); l.position.set(...p); scene.add(l); });
+function buildWindow() {
+  // left wall, where the flower poster used to be
+  const g = new THREE.Group(), W = 1.05, H = 0.85, fr = toon("#1d1f36");
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: WINDOW_TEX })); g.add(glass);
+  const bar = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.04, h, w), fr); m.position.set(0.01, y, x); m.castShadow = true; g.add(m); return m; };
+  glass.rotation.y = Math.PI / 2;
+  [bar(W + 0.08, 0.05, 0, H / 2 + 0.02), bar(W + 0.08, 0.05, 0, -H / 2 - 0.02), bar(0.05, H, W / 2 + 0.02, 0), bar(0.05, H, -W / 2 - 0.02, 0), bar(0.03, H, 0, 0), bar(W, 0.03, 0, 0)];
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, W + 0.16), toon("#3a3d63")); sill.position.set(0.05, -H / 2 - 0.06, 0); g.add(sill);
+  g.position.set(-1.585, 1.72, -0.75); scene.add(g);
+  g.updateMatrixWorld(true); g.children.forEach(m => m !== glass && ink(m));
+}
+
 manager.onLoad = () => {
   document.fonts.ready.then(() => {
     $("loader").classList.add("done"); document.body.classList.remove("loading");
+    // the screen videos start only after the room is visible
+    vids.web = vid(`media/prev-${byCat("web")[0].key}.mp4`); vids.reel = vid("media/prev-coffee.mp4");
     intro();
   });
 };
@@ -583,14 +655,14 @@ controls.addEventListener("start", () => $("hint").classList.add("off"));
 const webQueue = () => byCat("web"); let webI = 0, webT = 0;
 function drawWeb(now) {
   const S = SCR.web; if (!S) return; const x = S.x, W = 1024, H = 576;
-  const list = webQueue(); if (now - webT > 6000) { webT = now; webI = (webI + 1) % list.length; const p = list[webI]; vids.web.src = `media/prev-${p.key}.mp4`; vids.web.play().catch(() => {}); }
+  const list = webQueue(); if (now - webT > 6000) { webT = now; webI = (webI + 1) % list.length; const p = list[webI]; if (vids.web) { vids.web.src = `media/prev-${p.key}.mp4`; vids.web.play().catch(() => {}); } }
   const p = list[webI];
   x.fillStyle = "#f4f3f7"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#e4e2ea"; x.fillRect(0, 0, W, 52);
   ["#ff5f57", "#febc2e", "#28c840"].forEach((c, k) => { x.fillStyle = c; x.beginPath(); x.arc(26 + k * 22, 26, 7, 0, 7); x.fill(); });
   x.fillStyle = "#fff"; roundRect(x, 110, 12, W - 130, 28, 14); x.fill();
   x.fillStyle = "#666"; x.font = "500 15px Geologica, sans-serif"; x.fillText("https://" + hostOf(p.url), 128, 31);
-  drawCover(x, vids.web.readyState >= 2 ? vids.web : img(`media/prev-${p.key}.jpg`), 0, 52, W, H - 52);
+  drawCover(x, vids.web && vids.web.readyState >= 2 ? vids.web : img(`media/prev-${p.key}.jpg`), 0, 52, W, H - 52);
   S.tex.needsUpdate = true;
 }
 let edT0 = performance.now();
@@ -598,7 +670,7 @@ function drawVideo(now) {
   const S = SCR.video; if (!S) return; const x = S.x, W = 1024, H = 576;
   x.fillStyle = "#17141d"; x.fillRect(0, 0, W, H);
   x.fillStyle = "#000"; roundRect(x, 16, 16, 620, 300, 8); x.fill();
-  const v = vids.reel; drawCover(x, v.readyState >= 2 ? v : img("media/prev-coffee.jpg"), 16 + 310 - 84, 16, 169, 300);
+  const v = vids.reel; drawCover(x, v && v.readyState >= 2 ? v : img("media/prev-coffee.jpg"), 16 + 310 - 84, 16, 169, 300);
   ["coffee", "promo", "flowers", "silver"].forEach((k, j) => { drawCover(x, img(`media/prev-${k}.jpg`), 656 + (j % 2) * 180, 16 + Math.floor(j / 2) * 112, 170, 100); });
   const f = Math.floor((now - edT0) / 1000 * 30), p2 = n => String(n).padStart(2, "0");
   x.fillStyle = "#fff"; x.font = "600 26px Geologica, sans-serif"; x.fillText(`00:${p2(Math.floor(f / 1800) % 60)}:${p2(Math.floor(f / 30) % 60)}:${p2(f % 30)}`, 660, 290);
@@ -645,8 +717,7 @@ function drawCover(x, src, dx, dy, dw, dh) {
   const s = Math.max(dw / sw, dh / sh), cw = dw / s, ch = dh / s;
   x.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, dx, dy, dw, dh);
 }
-vids.web = vid(`media/prev-${byCat("web")[0].key}.mp4`);
-vids.reel = vid("media/prev-coffee.mp4");
+
 
 // labels follow the monitors
 const labs = [...document.querySelectorAll(".lab")], v3 = new THREE.Vector3();

@@ -45,6 +45,8 @@
   .lab[data-k="web"] { border-color: #ff3fa488; } .lab[data-k="video"] { border-color: #2fd9ff88; } .lab[data-k="ai"] { border-color: #8b5cff99; }
   .lab.hot { background: var(--ink); color: var(--bg); }
   body.zoomed .lab, body.loading .lab { opacity: 0; pointer-events: none; }
+  .myp { position: fixed; left: 0; top: 0; z-index: 10; transform: translate(-50%, -100%); font-size: 22px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; color: #fff; text-shadow: 0 0 14px #ff3fa4aa, 0 2px 10px #000; pointer-events: none; transition: opacity .3s; }
+  body.zoomed .myp, body.loading .myp { opacity: 0; }
   .hint { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 10; font-size: 14px; color: var(--muted); white-space: nowrap; transition: opacity .6s; }
   .hint.off, body.zoomed .hint { opacity: 0; }
 
@@ -186,6 +188,7 @@
 <button class="lab" data-k="video" data-u="lab_video"></button>
 <button class="lab" data-k="ai" data-u="lab_ai"></button>
 <div class="hint" id="hint" data-u="hint"></div>
+<div class="myp" id="myp" data-u="myp"></div>
 
 <aside class="offer">
   <span class="tagf" data-i="of_tag"></span>
@@ -307,11 +310,11 @@ const T = {
  }
 };
 const UI = {
- ru: { hint:"Крутите комнату и нажмите на монитор", lab_web:"Сайты", lab_video:"Монтаж", lab_ai:"AI", back:"Назад к столу", loading:"Загружаю комнату", files:"Файлы", drop:"Нажмите на файл, и он встанет на таймлайн", ai_q:"Расскажи про", ai_ph:"Спросите что-нибудь", web_t:"Браузер", video_t:"Монтаж", ai_t:"AI-ассистент", nogl:"3D не запустилось на этом устройстве. Вот мои проекты:",
+ ru: { myp:"Мои проекты", hint:"Крутите комнату и нажмите на монитор", lab_web:"Сайты", lab_video:"Монтаж", lab_ai:"AI", back:"Назад к столу", loading:"Загружаю комнату", files:"Файлы", drop:"Нажмите на файл, и он встанет на таймлайн", ai_q:"Расскажи про", ai_ph:"Спросите что-нибудь", web_t:"Браузер", video_t:"Монтаж", ai_t:"AI-ассистент", nogl:"3D не запустилось на этом устройстве. Вот мои проекты:",
    ai_demo:[["Проверь мой английский","Уровень B1. Нашёл три ошибки, вот как их исправить."],["Jarvis, включи музыку","Включаю ваш плейлист."],["Сделай описание товара","Готово: короткий текст для карточки и для Instagram."]] },
- en: { hint:"Drag to look around, click a monitor", lab_web:"Websites", lab_video:"Editing", lab_ai:"AI", back:"Back to the desk", loading:"Loading the room", files:"Files", drop:"Click a file to put it on the timeline", ai_q:"Tell me about", ai_ph:"Ask anything", web_t:"Browser", video_t:"Editor", ai_t:"AI assistant", nogl:"3D didn't start on this device. Here are my projects:",
+ en: { myp:"My projects", hint:"Drag to look around, click a monitor", lab_web:"Websites", lab_video:"Editing", lab_ai:"AI", back:"Back to the desk", loading:"Loading the room", files:"Files", drop:"Click a file to put it on the timeline", ai_q:"Tell me about", ai_ph:"Ask anything", web_t:"Browser", video_t:"Editor", ai_t:"AI assistant", nogl:"3D didn't start on this device. Here are my projects:",
    ai_demo:[["Check my English","Level B1. I found three mistakes, here is how to fix them."],["Jarvis, play some music","Playing your playlist."],["Write a product description","Done: a short text for the store and for Instagram."]] },
- uz: { hint:"Xonani aylantiring va monitorni bosing", lab_web:"Saytlar", lab_video:"Montaj", lab_ai:"AI", back:"Stolga qaytish", loading:"Xona yuklanmoqda", files:"Fayllar", drop:"Faylni bosing, u taymlaynga tushadi", ai_q:"Menga aytib ber:", ai_ph:"Biror narsa so‘rang", web_t:"Brauzer", video_t:"Montaj", ai_t:"AI yordamchi", nogl:"Bu qurilmada 3D ishga tushmadi. Mana loyihalarim:",
+ uz: { myp:"Mening loyihalarim", hint:"Xonani aylantiring va monitorni bosing", lab_web:"Saytlar", lab_video:"Montaj", lab_ai:"AI", back:"Stolga qaytish", loading:"Xona yuklanmoqda", files:"Fayllar", drop:"Faylni bosing, u taymlaynga tushadi", ai_q:"Menga aytib ber:", ai_ph:"Biror narsa so‘rang", web_t:"Brauzer", video_t:"Montaj", ai_t:"AI yordamchi", nogl:"Bu qurilmada 3D ishga tushmadi. Mana loyihalarim:",
    ai_demo:[["Inglizchamni tekshir","Daraja B1. Uchta xato topdim, mana ularni tuzatish yo‘li."],["Jarvis, musiqa qo‘y","Pleylistingizni qo‘yaman."],["Mahsulot tavsifini yoz","Tayyor: do‘kon va Instagram uchun qisqa matn."]] }
 };
 let lang = "ru";
@@ -421,7 +424,7 @@ catch (e) { fail(); }
 function fail() { document.body.classList.remove("loading"); $("loader").classList.add("done"); $("nogl").style.display = "block"; document.body.style.overflow = "auto"; throw new Error("no webgl"); }
 
 const mobile = matchMedia("(max-width: 760px)").matches || matchMedia("(pointer: coarse)").matches;
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.6 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 2.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene();
@@ -436,7 +439,7 @@ controls.target.copy(HOME.target);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.75, 0.45, 0.82);
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.22, 0.9);
 composer.addPass(bloom); composer.addPass(new OutputPass());
 
 function homeDist() { const a = innerWidth / innerHeight; return HOME.dist * (a < 1 ? Math.min(1.5, 0.8 / a) : 1); }
@@ -454,7 +457,7 @@ const manager = new THREE.LoadingManager();
 manager.onProgress = (url, a, b) => { const p = Math.round(a / b * 100); $("pct").textContent = p + "%"; $("bar").style.setProperty("--p", p + "%"); };
 const texLoader = new THREE.TextureLoader(manager);
 function bakeTex(src) { const t = texLoader.load(src); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; }
-const TEX = { shell: bakeTex("media/room/bake_shell.webp"), props: bakeTex(mobile ? "media/room/bake_props_2k.webp" : "media/room/bake_props.webp") };
+const TEX = { shell: bakeTex("media/room/bake_shell.webp"), props: bakeTex("media/room/bake_props.webp") };
 
 // screens are canvases we draw every frame
 const SCR = {};
@@ -496,7 +499,7 @@ gl.load("media/room/room.glb", gltf => {
     // anything else is a light source: neon, LEDs, bulb
     const src = o.material && o.material.emissive ? o.material.emissive.clone() : new THREE.Color(1, 1, 1);
     const c = src.getHSL({}); const col = new THREE.Color().setHSL(c.h, Math.min(1, c.s * 1.05), 0.62);
-    o.material = new THREE.MeshBasicMaterial({ color: col.multiplyScalar(1.7) });
+    o.material = new THREE.MeshBasicMaterial({ color: col.multiplyScalar(1.2) });
     if (/^fan\d+$/.test(n)) fans.push(o);
   });
   // spin the fan blades around each fan ring's center
@@ -650,7 +653,9 @@ const labs = [...document.querySelectorAll(".lab")], v3 = new THREE.Vector3();
 const LAB_ORDER = { video: 0, web: 1, ai: 2 };
 function placeLabels() {
   // phone: a fixed row of three buttons above the offer card
-  if (innerWidth <= 760) { const top = document.querySelector(".offer").getBoundingClientRect().top - 14; labs.forEach(l => { l.style.left = (LAB_ORDER[l.dataset.k] + .5) / 3 * innerWidth + "px"; l.style.top = top + "px"; }); return; }
+  const myp = $("myp");
+  if (innerWidth <= 760) { const top = document.querySelector(".offer").getBoundingClientRect().top - 14; labs.forEach(l => { l.style.left = (LAB_ORDER[l.dataset.k] + .5) / 3 * innerWidth + "px"; l.style.top = top + "px"; }); myp.style.left = innerWidth / 2 + "px"; myp.style.top = top - 62 + "px"; return; }
+  if (screens.web) { const b = new THREE.Box3().setFromObject(screens.web); v3.set((b.min.x + b.max.x) / 2, b.max.y + 0.3, (b.min.z + b.max.z) / 2).project(camera); myp.style.left = (v3.x * .5 + .5) * innerWidth + "px"; myp.style.top = (-v3.y * .5 + .5) * innerHeight + "px"; }
   labs.forEach(l => {
     const m = screens[l.dataset.k]; if (!m) return;
     const b = new THREE.Box3().setFromObject(m); v3.set((b.min.x + b.max.x) / 2, b.max.y + 0.06, (b.min.z + b.max.z) / 2).project(camera);

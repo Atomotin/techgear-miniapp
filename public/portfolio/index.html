@@ -172,7 +172,7 @@
   .road { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--walk) * .34); pointer-events: none; z-index: 4; overflow: hidden; }
   .car { position: absolute; bottom: 12%; width: calc(17 * var(--u)); will-change: transform; }
   .car svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .car.a { animation: drive 14s linear infinite; } .car.b { animation: drive2 19s linear 6s infinite; bottom: 40%; width: calc(14 * var(--u)); }
+  .car.a { animation: drive 14s linear infinite; } .car.b { animation: drive2 19s linear 6s infinite backwards; bottom: 40%; width: calc(14 * var(--u)); }
   @keyframes drive { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
   @keyframes drive2 { from { transform: translateX(130vw) scaleX(-1); } to { transform: translateX(-30vw) scaleX(-1); } }
   .cloud { position: fixed; height: calc(3 * var(--u)); border-radius: 99px; background: #8f8fbf22; filter: blur(2px); pointer-events: none; animation: cloud 120s linear infinite; }

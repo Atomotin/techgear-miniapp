@@ -169,7 +169,7 @@
   .front { position: absolute; bottom: 0; pointer-events: none; z-index: 3; }
   .front svg { display: block; width: 100%; height: auto; overflow: visible; }
   .vendp svg { filter: drop-shadow(0 0 calc(2.5 * var(--u)) #cfe6ff88) !important; }
-  .road { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--walk) * .34); pointer-events: none; z-index: 4; overflow: hidden; }
+  .road { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--walk) * .34); pointer-events: none; z-index: 4; overflow: hidden; overflow: clip visible; }
   .car { position: absolute; bottom: 12%; width: calc(17 * var(--u)); will-change: transform; }
   .car svg { display: block; width: 100%; height: auto; overflow: visible; }
   .car.a { animation: drive 14s linear infinite; } .car.b { animation: drive2 19s linear 6s infinite backwards; bottom: 40%; width: calc(14 * var(--u)); }
@@ -376,7 +376,7 @@
   /* living road: cyclist, wet reflections of head/tail lights */
   .car::after { content: ""; position: absolute; left: 78%; top: 86%; width: 95%; height: calc(1.5 * var(--u)); background: radial-gradient(closest-side, #ffefc07a, #ffefc000); filter: blur(1.5px); pointer-events: none; }
   .car::before { content: ""; position: absolute; left: -12%; top: 84%; width: 34%; height: calc(1.2 * var(--u)); background: radial-gradient(closest-side, #ff3d4f66, #ff3d4f00); filter: blur(1.5px); pointer-events: none; }
-  .bikeR { position: absolute; bottom: 60%; width: calc(6.5 * var(--u)); animation: drive 30s linear -11s infinite; will-change: transform; }
+  .bikeR { position: absolute; bottom: 52%; width: calc(6.5 * var(--u)); animation: drive 30s linear -11s infinite; will-change: transform; }
   .bikeR svg { display: block; width: 100%; height: auto; overflow: visible; }
   .bikeR .wh { transform-box: fill-box; transform-origin: center; animation: spin .7s linear infinite; }
   .bikeR .leg { transform-box: view-box; transform-origin: 40px 40px; animation: pedal .7s linear infinite; }

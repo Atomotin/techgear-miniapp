@@ -372,6 +372,35 @@
     .s-free .floor > .deco, .s-free > .deco { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .pole, .go-on svg { animation: none; } }
+
+  /* living road: cyclist, wet reflections of head/tail lights */
+  .car::after { content: ""; position: absolute; left: 78%; top: 86%; width: 95%; height: calc(1.5 * var(--u)); background: radial-gradient(closest-side, #ffefc07a, #ffefc000); filter: blur(1.5px); pointer-events: none; }
+  .car::before { content: ""; position: absolute; left: -12%; top: 84%; width: 34%; height: calc(1.2 * var(--u)); background: radial-gradient(closest-side, #ff3d4f66, #ff3d4f00); filter: blur(1.5px); pointer-events: none; }
+  .bikeR { position: absolute; bottom: 60%; width: calc(6.5 * var(--u)); animation: drive 30s linear -11s infinite; will-change: transform; }
+  .bikeR svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .bikeR .wh { transform-box: fill-box; transform-origin: center; animation: spin .7s linear infinite; }
+  .bikeR .leg { transform-box: view-box; transform-origin: 40px 40px; animation: pedal .7s linear infinite; }
+  .bikeR::after { content: ""; position: absolute; left: 82%; top: 92%; width: 70%; height: calc(.9 * var(--u)); background: radial-gradient(closest-side, #fff4cf55, #fff4cf00); filter: blur(1px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pedal { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+  /* traffic light on the first screen */
+  .tlight { position: absolute; bottom: calc(var(--walk) - .4 * var(--u)); left: calc(6 * var(--u) + min(560px, 82vw) + 1.5 * var(--u)); width: calc(5 * var(--u)); z-index: 2; pointer-events: none; }
+  .tlight svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tlight .l { opacity: .14; } .tlight .g { animation: tl-g 14s steps(1) infinite; } .tlight .y { animation: tl-y 14s steps(1) infinite; } .tlight .r { animation: tl-r 14s steps(1) infinite; }
+  .tlight::after { content: ""; position: absolute; left: -180%; width: 460%; bottom: calc(-2.4 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; mix-blend-mode: screen; animation: tl-pool 14s steps(1) infinite; }
+  @keyframes tl-g { 0% { opacity: 1; } 50% { opacity: .14; } 56% { opacity: .14; } }
+  @keyframes tl-y { 0% { opacity: .14; } 44% { opacity: 1; } 50% { opacity: 1; } 56% { opacity: .14; } 94% { opacity: 1; } }
+  @keyframes tl-r { 0% { opacity: .14; } 50% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes tl-pool { 0% { background: radial-gradient(closest-side, #5dffa83a, #0000); } 44% { background: radial-gradient(closest-side, #ffc24a3a, #0000); } 50% { background: radial-gradient(closest-side, #ff4a5a3a, #0000); } 94% { background: radial-gradient(closest-side, #ffc24a3a, #0000); } }
+  /* neon signs flicker on when a shop comes into view */
+  .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: neonOn .95s linear 1; }
+  @keyframes neonOn { 0% { opacity: .12; filter: brightness(.4); } 8% { opacity: 1; filter: brightness(1.5); } 12% { opacity: .2; filter: brightness(.5); } 22% { opacity: 1; filter: brightness(1.3); } 27% { opacity: .35; } 36%, 100% { opacity: 1; filter: none; } }
+  /* sound toggle */
+  .snd { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer; color: var(--ink); }
+  .snd svg { width: 18px; height: 18px; } .snd .on { display: none; } .snd[aria-pressed="true"] .on { display: block; } .snd[aria-pressed="true"] .off { display: none; }
+  .snd[aria-pressed="true"] { background: #ffd89c33; border-color: #ffd89c88; }
+  @media (max-width: 760px) { .tlight { left: calc(78vw); width: calc(4.6 * var(--u)); } .snd { width: 32px; height: 32px; } }
+  @media (prefers-reduced-motion: reduce) { .bikeR { display: none; } .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: none; } }
 </style>
 </head>
 <body>
@@ -382,12 +411,13 @@
   <div class="hr">
     <button class="pill free" id="toFree" data-u="free"></button>
     <a class="pill tg" href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram @atomotin</a>
+    <button class="pill snd" id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
   </div>
 </header>
 
 <main class="street" id="street"><div class="track" id="track"></div></main>
-<div class="road" aria-hidden="true"><div class="car a"><svg viewBox="0 0 170 50"><ellipse cx="85" cy="47" rx="80" ry="4" fill="#0006"/><path d="M8 38 Q6 26 20 24 L48 22 Q62 6 92 6 Q120 6 134 22 L156 25 Q166 27 164 38 Z" fill="#c9566f"/><path d="M56 22 Q66 11 90 11 L90 22 Z M96 11 Q118 11 127 22 L96 22 Z" fill="#26304f"/><circle cx="42" cy="39" r="9" fill="#141522"/><circle cx="130" cy="39" r="9" fill="#141522"/><circle cx="42" cy="39" r="3.5" fill="#888"/><circle cx="130" cy="39" r="3.5" fill="#888"/><rect x="157" y="28" width="7" height="4" rx="2" fill="#fff6cf"/><path d="M164 30 L230 22 L230 40 Z" fill="#fff6cf22"/><rect x="6" y="28" width="5" height="4" rx="2" fill="#ff3b4a"/></svg></div><div class="car b"><svg viewBox="0 0 170 50"><ellipse cx="85" cy="47" rx="80" ry="4" fill="#0006"/><path d="M8 38 Q6 24 22 22 L40 20 Q52 8 80 8 L118 8 Q130 8 136 20 L158 23 Q166 25 164 38 Z" fill="#e8e2d4"/><path d="M48 20 Q58 12 78 12 L78 20 Z M84 12 L116 12 Q124 12 128 20 L84 20 Z" fill="#26304f"/><circle cx="42" cy="39" r="9" fill="#141522"/><circle cx="130" cy="39" r="9" fill="#141522"/><circle cx="42" cy="39" r="3.5" fill="#888"/><circle cx="130" cy="39" r="3.5" fill="#888"/><rect x="157" y="27" width="7" height="4" rx="2" fill="#fff6cf"/><path d="M164 29 L230 21 L230 39 Z" fill="#fff6cf22"/><rect x="6" y="27" width="5" height="4" rx="2" fill="#ff3b4a"/></svg></div></div>
+<div class="road" aria-hidden="true"><div class="bikeR"><svg viewBox="0 0 80 60"><ellipse cx="40" cy="58" rx="34" ry="2.5" fill="#0006"/><g class="wh"><circle cx="16" cy="47" r="10" fill="none" stroke="#151726" stroke-width="3"/><path d="M16 37 V57 M6 47 H26 M9 40 L23 54 M23 40 L9 54" stroke="#3b3f5c" stroke-width="1"/></g><g class="wh"><circle cx="64" cy="47" r="10" fill="none" stroke="#151726" stroke-width="3"/><path d="M64 37 V57 M54 47 H74 M57 40 L71 54 M71 40 L57 54" stroke="#3b3f5c" stroke-width="1"/></g><path d="M16 47 L32 30 L56 30 L64 47 M32 30 L40 47 L56 30 M56 30 L58 22 L65 21 M28 27 H36" stroke="#e0637d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="leg" d="M33 26 L38 37 L40 40" stroke="#26304f" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M32 26 L46 8 M44 12 L60 21" stroke="#2c3556" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="4" r="4.2" fill="#f1d2b6"/><path d="M43.5 3 Q48 -3 53 3" fill="#d9342b"/><rect x="64" y="20" width="4" height="3" rx="1" fill="#fff6cf"/><path d="M68 21.5 L104 16 L104 28 Z" fill="#fff6cf" opacity=".18"/></svg></div><div class="car a"><svg viewBox="0 0 170 50"><ellipse cx="85" cy="47" rx="80" ry="4" fill="#0006"/><path d="M8 38 Q6 26 20 24 L48 22 Q62 6 92 6 Q120 6 134 22 L156 25 Q166 27 164 38 Z" fill="#c9566f"/><path d="M56 22 Q66 11 90 11 L90 22 Z M96 11 Q118 11 127 22 L96 22 Z" fill="#26304f"/><circle cx="42" cy="39" r="9" fill="#141522"/><circle cx="130" cy="39" r="9" fill="#141522"/><circle cx="42" cy="39" r="3.5" fill="#888"/><circle cx="130" cy="39" r="3.5" fill="#888"/><rect x="157" y="28" width="7" height="4" rx="2" fill="#fff6cf"/><path d="M164 30 L230 22 L230 40 Z" fill="#fff6cf22"/><rect x="6" y="28" width="5" height="4" rx="2" fill="#ff3b4a"/></svg></div><div class="car b"><svg viewBox="0 0 170 50"><ellipse cx="85" cy="47" rx="80" ry="4" fill="#0006"/><path d="M8 38 Q6 24 22 22 L40 20 Q52 8 80 8 L118 8 Q130 8 136 20 L158 23 Q166 25 164 38 Z" fill="#e8e2d4"/><path d="M48 20 Q58 12 78 12 L78 20 Z M84 12 L116 12 Q124 12 128 20 L84 20 Z" fill="#26304f"/><circle cx="42" cy="39" r="9" fill="#141522"/><circle cx="130" cy="39" r="9" fill="#141522"/><circle cx="42" cy="39" r="3.5" fill="#888"/><circle cx="130" cy="39" r="3.5" fill="#888"/><rect x="157" y="27" width="7" height="4" rx="2" fill="#fff6cf"/><path d="M164 29 L230 21 L230 39 Z" fill="#fff6cf22"/><rect x="6" y="27" width="5" height="4" rx="2" fill="#ff3b4a"/></svg></div></div>
 <div class="hint" id="hint" data-u="hint"></div>
 
 <div class="pmodal" id="pmodal" role="dialog" aria-modal="true"><div class="pbox">
@@ -685,9 +715,9 @@ function build() {
   h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9">${sideSVG("hip", 58, 58)}<div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
     <div class="sign"><b>${u.vacant}</b><small>asror.dev</small></div><div class="hisashi"></div><div class="tate">貸店舗</div><span class="chochin" style="left:${U(.6)};--lc:#e0a050"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:#e0a050;animation-delay:-2s"><i></i></span>
     ${deco(SV.forrent(u.rent), `right:${U(15)};bottom:${U(13.2)};width:${U(7)};transform:rotate(7deg);z-index:3`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"]).replace('class="gap"', 'class="gap gap-end"')}<div class="end-pad"></div>`;
-  track.innerHTML = '<div class="ground"></div>' + h;
+  track.innerHTML = '<div class="ground"></div>' + h + '<div class="tlight"><svg viewBox="0 0 40 200"><rect x="18" y="40" width="4" height="160" fill="#1d1f2e"/><rect x="16" y="192" width="8" height="8" fill="#15172a"/><rect x="8" y="0" width="24" height="62" rx="5" fill="#15172a" stroke="#2c2f45" stroke-width="1.5"/><circle class="l r" cx="20" cy="12" r="6.5" fill="#ff4a5a"/><circle class="l y" cx="20" cy="31" r="6.5" fill="#ffc24a"/><circle class="l g" cx="20" cy="50" r="6.5" fill="#5dffa8"/><path d="M9 7 h22 M9 26 h22 M9 45 h22" stroke="#0d0e1a" stroke-width="2.4"/></svg></div>';
   track.querySelectorAll(".win").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
-  requestAnimationFrame(() => { wires(); skyline(); }); billboard();
+  requestAnimationFrame(() => { wires(); skyline(); }); billboard(); if (typeof watchSigns === "function") watchSigns();
   $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
 }
 
@@ -738,6 +768,55 @@ function render() {
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; render(); }));
+
+/* neon signs flicker on when their shop comes into view (once per approach) */
+const neonIO = new IntersectionObserver(es => es.forEach(e => {
+  const sh = e.target, sg = sh.querySelector(".sign");
+  if (!e.isIntersecting) { sh.dataset.lit = ""; return; }
+  if (sh.dataset.lit) return; sh.dataset.lit = 1;
+  sg.classList.remove("flick"); sh.classList.remove("flick-k"); void sg.offsetWidth;
+  sg.classList.add("flick"); sh.classList.add("flick-k"); setTimeout(() => sfx.click(), 60); setTimeout(() => sfx.click(.5), 230);
+}), { root: street, threshold: .55 });
+const watchSigns = () => (neonIO.disconnect(), track.querySelectorAll(".shop").forEach(sh => neonIO.observe(sh)));
+
+/* street ambience, synthesized: rain, distant tram with a bell, sign clicks */
+const sfx = (() => {
+  let ac = null, master = null, on = false, tramT = 0;
+  const noise = () => { const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
+  const loop = (buf, type, f, q, g) => { const s = ac.createBufferSource(); s.buffer = buf; s.loop = true; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const gn = ac.createGain(); gn.gain.value = g; s.connect(fl).connect(gn).connect(master); s.start(); return gn; };
+  function init() {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    const nb = noise();
+    loop(nb, "highpass", 1400, .4, .07); loop(nb, "bandpass", 4200, .6, .05); loop(nb, "lowpass", 180, .7, .22);
+    const drops = () => { if (on) { const t = ac.currentTime, s = ac.createBufferSource(); s.buffer = nb; const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 3500; f.Q.value = 6; const g = ac.createGain(); g.gain.setValueAtTime(.05 + Math.random() * .05, t); g.gain.exponentialRampToValueAtTime(.0005, t + .05); s.connect(f).connect(g).connect(master); s.start(t, Math.random()); s.stop(t + .06); } setTimeout(drops, 40 + Math.random() * 160); };
+    drops();
+  }
+  function tram() {
+    if (!on) return; const t = ac.currentTime, o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = "sawtooth"; o.frequency.value = 46; o2.type = "sawtooth"; o2.frequency.value = 69.5; f.type = "lowpass"; f.frequency.value = 260;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + 3.5); g.gain.linearRampToValueAtTime(0, t + 8);
+    o.connect(f); o2.connect(f); f.connect(g).connect(master); o.start(t); o2.start(t); o.stop(t + 8.1); o2.stop(t + 8.1);
+    [0, .34].forEach(d => [1318, 1975].forEach(fr => { const b = ac.createOscillator(), bg = ac.createGain(); b.type = "sine"; b.frequency.value = fr;
+      bg.gain.setValueAtTime(0, t + 2.6 + d); bg.gain.linearRampToValueAtTime(fr > 1500 ? .012 : .03, t + 2.61 + d); bg.gain.exponentialRampToValueAtTime(.0004, t + 3.9 + d);
+      b.connect(bg).connect(master); b.start(t + 2.6 + d); b.stop(t + 4 + d); }));
+    tramT = setTimeout(tram, 17000 + Math.random() * 12000);
+  }
+  function click(k = 1) {
+    if (!on) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = ac.createBuffer(1, ac.sampleRate * .03, ac.sampleRate); const d = s.buffer.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 1.2; g.gain.value = .5 * k; s.connect(f).connect(g).connect(master); s.start(t);
+    const o = ac.createOscillator(), og = ac.createGain(); o.type = "square"; o.frequency.value = 100; og.gain.setValueAtTime(.012 * k, t); og.gain.exponentialRampToValueAtTime(.0003, t + .35);
+    const of = ac.createBiquadFilter(); of.type = "lowpass"; of.frequency.value = 900; o.connect(of).connect(og).connect(master); o.start(t); o.stop(t + .36);
+  }
+  function set(v) {
+    on = v; if (!ac) init(); ac.resume();
+    master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(on ? .9 : 0, ac.currentTime, on ? .6 : .15);
+    clearTimeout(tramT); if (on) tramT = setTimeout(tram, 2500);
+  }
+  document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
+  return { set, click, get on() { return on; } };
+})();
+$("snd").addEventListener("click", e => { const b = e.currentTarget, v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); sfx.set(v); });
 
 /* wheel scrolls the street sideways */
 let tgt = null, anim = 0;

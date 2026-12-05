@@ -242,7 +242,8 @@
   .shop > .deco[style*="bottom:100%"] { translate: 0 calc(-4.2 * var(--u)); }
   /* small tiled roof over the ground floor */
   .hisashi { position: absolute; left: calc(-1.6 * var(--u)); right: calc(-1.6 * var(--u)); bottom: calc(19.6 * var(--u)); height: calc(3.2 * var(--u)); background: linear-gradient(#ffffff10, #0000 50%), repeating-linear-gradient(90deg, #3b4050 0 calc(1.5 * var(--u)), #262a36 calc(1.5 * var(--u)) calc(1.85 * var(--u))); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); filter: drop-shadow(0 calc(1 * var(--u)) calc(1 * var(--u)) #0008); z-index: 2; }
-  .hisashi::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(.7 * var(--u)); background: #1c1f29; }
+  .hisashi::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(.8 * var(--u)); background: radial-gradient(circle calc(.36 * var(--u)), #3d4258 92%, #1c1f29) 0 50% / calc(1.5 * var(--u)) 100% repeat-x, #1c1f29; }
+  .hisashi::before { content: ""; position: absolute; inset: 0 0 calc(.8 * var(--u)); background: linear-gradient(#9fb0ff22, #0000 60%); }
   .shop .awn { display: none; }
   /* shoji windows */
   .shop .ups i.on, .shop .ups i.cur, .shop .ups i.pl, .shop .ups i.sil { background:
@@ -541,10 +542,38 @@ const U = n => `calc(${n} * var(--u))`;
 
 /* roofs drawn to the width of each building (units = --u) */
 function roof(type, w) {
-  const W = w + 8, tiles = `<defs><pattern id="tl${type}${w}" width="1.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.6" height="10" fill="#2f3342"/><rect width=".35" height="10" fill="#1f222d"/></pattern></defs>`;
-  if (type === "hip") return `<svg viewBox="0 0 ${W} 10">${tiles}<path d="M0 7 Q3 9.6 7.5 9.1 L${W - 7.5} 9.1 Q${W - 3} 9.6 ${W} 7 L${W * .79} 2.4 L${W * .21} 2.4 Z" fill="url(#tl${type}${w})"/><path d="M0 7 Q3 9.6 7.5 9.1 L${W - 7.5} 9.1 Q${W - 3} 9.6 ${W} 7" stroke="#4a5064" stroke-width=".6" fill="none"/><rect x="${W * .2}" y="1.2" width="${W * .6}" height="1.5" rx=".4" fill="#262a36"/><rect x="${W * .2 - .8}" y=".2" width="2" height="2.6" rx=".6" fill="#262a36"/><rect x="${W * .8 - 1.2}" y=".2" width="2" height="2.6" rx=".6" fill="#262a36"/></svg>`;
-  if (type === "gable") return `<svg viewBox="0 0 ${W} 15">${tiles}<path d="M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14 L${W - 2} 14.6 Q${W * .72} 11 ${W / 2} 3.2 Q${W * .28} 11 2 14.6 Z" fill="url(#tl${type}${w})"/><path d="M6 14 Q${W * .3} 11 ${W / 2} 4.6 Q${W * .7} 11 ${W - 6} 14 Z" fill="#e9dcc4"/><path d="M${W / 2} 4.6 V14 M${W * .35} 9 V14 M${W * .65} 9 V14 M8 12.6 H${W - 8}" stroke="#6e4529" stroke-width=".5"/><circle cx="${W / 2}" cy="8.4" r="1.2" fill="#6e4529"/><path d="M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14" stroke="#4a5064" stroke-width=".6" fill="none"/></svg>`;
-  return `<svg viewBox="0 0 ${W} 5"><rect x="3" y="1.2" width="${W - 6}" height="3.8" fill="#2a2e3c"/><rect x="2.4" y="0" width="${W - 4.8}" height="1.4" rx=".3" fill="#3b4050"/><path d="M5 1.2 V-2.6 M${W - 5} 1.2 V-2.6 M5 -2.4 H${W - 5}" stroke="#4a4e60" stroke-width=".35"/><path d="${Array.from({ length: Math.floor((W - 10) / 1.6) }, (_, i) => `M${5 + (i + 1) * 1.6} -2.4 V1.2`).join(" ")}" stroke="#4a4e60" stroke-width=".18"/></svg>`;
+  const W = w + 8, id = `tl${type}${w}`;
+  const defs = `<defs><pattern id="${id}" width="1.6" height="1.4" patternUnits="userSpaceOnUse"><rect width="1.6" height="1.4" fill="#30344a"/><rect width=".34" height="1.4" fill="#1f222d"/><rect y="1.15" width="1.6" height=".25" fill="#262a3a"/></pattern>
+    <linearGradient id="lg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0ff" stop-opacity=".16"/><stop offset=".55" stop-color="#9fb0ff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+  const dots = (x0, x1, y) => { let d = ""; for (let x = x0; x <= x1; x += 1.6) d += `<circle cx="${x.toFixed(2)}" cy="${y}" r=".42" fill="#3d4258" stroke="#1a1c26" stroke-width=".12"/>`; return d; };
+  const oni = (x, y, flip) => `<path d="M${x - 1.2} ${y + 1.6} V${y + .3} Q${x - 1.2} ${y - .9} ${x} ${y - 1.1} Q${x + 1.2} ${y - .9} ${x + 1.2} ${y + .3} V${y + 1.6} Z" fill="#262a36"/><path d="M${x + (flip ? -1.2 : 1.2)} ${y - .4} q${flip ? -1 : 1} -.6 ${flip ? -1.3 : 1.3} -1.6" stroke="#262a36" stroke-width=".5" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y + .4}" r=".35" fill="#4a5064"/>`;
+  if (type === "hip") {
+    const body = `M0 7 Q3 9.6 7.5 9.1 L${W - 7.5} 9.1 Q${W - 3} 9.6 ${W} 7 L${W * .79} 2.4 L${W * .21} 2.4 Z`;
+    return `<svg viewBox="0 0 ${W} 10">${defs}<path d="${body}" fill="url(#${id})"/><path d="${body}" fill="url(#lg${id})"/>
+      <path d="M${W * .21} 2.4 L0 7 M${W * .79} 2.4 L${W} 7" stroke="#22252f" stroke-width=".7"/>
+      <path d="M0 7 Q3 9.6 7.5 9.1 L${W - 7.5} 9.1 Q${W - 3} 9.6 ${W} 7" stroke="#4a5068" stroke-width=".5" fill="none"/>${dots(7.5, W - 7.5, 9.1)}
+      <rect x="${W * .2}" y="1.1" width="${W * .6}" height="1.6" rx=".4" fill="#262a36"/><rect x="${W * .2}" y="1.1" width="${W * .6}" height=".45" rx=".2" fill="#3b4052"/>
+      <path d="${Array.from({ length: Math.floor(W * .6 / 1.2) }, (_, k) => `M${(W * .2 + .6 + k * 1.2).toFixed(2)} 1.6 v1`).join(" ")}" stroke="#1c1f29" stroke-width=".18"/>
+      ${oni(W * .2, .4, 1)}${oni(W * .8, .4, 0)}<circle cx=".4" cy="6.9" r=".5" fill="#3d4258"/><circle cx="${W - .4}" cy="6.9" r=".5" fill="#3d4258"/></svg>`;
+  }
+  if (type === "gable") {
+    const outer = `M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14 L${W - 2} 14.6 Q${W * .72} 11 ${W / 2} 3.2 Q${W * .28} 11 2 14.6 Z`;
+    const face = `M6 14 Q${W * .3} 11 ${W / 2} 4.6 Q${W * .7} 11 ${W - 6} 14 Z`;
+    return `<svg viewBox="0 0 ${W} 15">${defs}<path d="${outer}" fill="url(#${id})"/><path d="${outer}" fill="url(#lg${id})"/>
+      <path d="${face}" fill="#e9dcc4"/><path d="M6 14 Q${W * .3} 11 ${W / 2} 4.6 Q${W * .7} 11 ${W - 6} 14" stroke="#5a3a26" stroke-width=".9" fill="none"/>
+      <path d="M2 14.6 Q${W * .28} 11 ${W / 2} 3.2 Q${W * .72} 11 ${W - 2} 14.6" stroke="#1c1f29" stroke-width=".6" fill="none"/>
+      <path d="M${W / 2} 4.6 V14 M${W * .35} 9.4 V14 M${W * .65} 9.4 V14 M8 12.6 H${W - 8}" stroke="#6e4529" stroke-width=".5"/>
+      <rect x="${W / 2 - 2.2}" y="10.3" width="4.4" height="1.8" fill="#5a3a26"/><path d="M${W / 2 - 1.8} 10.7 h3.6 M${W / 2 - 1.8} 11.2 h3.6 M${W / 2 - 1.8} 11.7 h3.6" stroke="#2a1d14" stroke-width=".2"/>
+      <path d="M${W / 2 - 1.6} 4.4 Q${W / 2} 7.4 ${W / 2 + 1.6} 4.4 Z" fill="#6e4529"/><circle cx="${W / 2}" cy="5.4" r=".55" fill="#d9a441"/>
+      <path d="M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14" stroke="#4a5068" stroke-width=".55" fill="none"/>
+      ${oni(W / 2, .2, 0)}<circle cx=".5" cy="13.9" r=".5" fill="#3d4258"/><circle cx="${W - .5}" cy="13.9" r=".5" fill="#3d4258"/></svg>`;
+  }
+  return `<svg viewBox="0 0 ${W} 5"><rect x="3" y="1.2" width="${W - 6}" height="3.8" fill="#2a2e3c"/><rect x="3" y="1.2" width="${W - 6}" height=".5" fill="#ffffff10"/>
+    <rect x="2.4" y="0" width="${W - 4.8}" height="1.4" rx=".3" fill="#3b4050"/><rect x="2.4" y="0" width="${W - 4.8}" height=".4" rx=".2" fill="#4c5266"/>
+    <path d="M5 1.2 V-2.6 M${W - 5} 1.2 V-2.6 M5 -2.4 H${W - 5}" stroke="#4a4e60" stroke-width=".35"/><path d="${Array.from({ length: Math.floor((W - 10) / 1.6) }, (_, i) => `M${5 + (i + 1) * 1.6} -2.4 V1.2`).join(" ")}" stroke="#4a4e60" stroke-width=".18"/>
+    <rect x="${W * .07}" y="-3.6" width="5" height="3.6" rx=".3" fill="#b9bbc6"/><circle cx="${W * .07 + 1.6}" cy="-1.8" r="1.1" fill="none" stroke="#8a8d9b" stroke-width=".25"/><path d="M${W * .07 + 3.2} -2.8 h1.4 M${W * .07 + 3.2} -2 h1.4 M${W * .07 + 3.2} -1.2 h1.4" stroke="#8a8d9b" stroke-width=".18"/>
+    <path d="M${W * .3} -.2 v-2.2 h3 v2.2" stroke="#55596a" stroke-width=".4" fill="none"/>
+    <rect x="4" y="4.6" width="1" height="1.2" fill="#3b4050"/><rect x="${W - 5}" y="4.6" width="1" height="1.2" fill="#3b4050"/></svg>`;
 }
 
 /* the right side of a building, drawn in --u units from its top-right corner */
@@ -553,7 +582,7 @@ function sideSVG(type, W, H) {
   const P = (sx, y) => { const k = (1.6 - 2.8 * y / H) / DEP; return `${(sx).toFixed(2)},${(y + sx * k).toFixed(2)}`; };
   const Q = (a, b, c, d) => `${a} ${b} ${c} ${d}`;
   const quad = (s0, y0, s1, y1) => Q(P(s0, y0), P(s1, y0), P(s1, y1), P(s0, y1));
-  const tile = `<defs><pattern id="st${type}${W}" width="1.5" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(16)"><rect width="1.5" height="4" fill="#2a2e3b"/><rect width=".32" height="4" fill="#1b1e28"/></pattern></defs>`;
+  const tile = `<defs><pattern id="st${type}${W}" width="1.5" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(16)"><rect width="1.5" height="4" fill="#2f3342"/><rect width=".32" height="4" fill="#1f222d"/></pattern></defs>`;
   let g = tile;
   /* wall */
   g += `<polygon class="wall" points="${quad(0, 0, DEP, H)}"/><polygon points="${quad(0, 0, DEP, H)}" fill="#000" opacity=".48"/>`;
@@ -577,18 +606,17 @@ function sideSVG(type, W, H) {
   /* roof side: the roof's right edge pushed back by the building depth */
   const R = (x, y, sd) => { const k = (1.6 - 2.8 * y / H) / DEP; return `${(x + sd).toFixed(2)},${(y + sd * k).toFixed(2)}`; };
   const band = (x0, y0, x1, y1, fill, sh) => `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="${fill}"/>` + (sh ? `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="#000" opacity="${sh}"/>` : "");
-  if (type === "hip") {
-    const rx = -.21 * W + 2.3, ry = -6.6;
-    /* hip end: triangle from the side eave up to the ridge end, plus the eave board */
-    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(1.5, -6.4, DEP / 2)}" fill="url(#st${type}${W})"/><polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(1.5, -6.4, DEP / 2)}" fill="#000" opacity=".3"/>`;
-    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.8, DEP)} ${R(4, -.9, DEP)} ${R(4, -1.1, 0)}" fill="#1c1f29"/><polyline points="${R(4, -2, 0)} ${R(4, -1.8, DEP)}" stroke="#4a5064" stroke-width=".45" fill="none"/>`;
-    g += `<polyline points="${R(4, -2, 0)} ${R(1.5, -6.4, DEP / 2)}" stroke="#20232d" stroke-width=".8" fill="none"/><polyline points="${R(1.5, -6.4, DEP / 2)} ${R(4, -1.8, DEP)}" stroke="#20232d" stroke-width=".5" fill="none"/>`;
-  } else if (type === "gable") {
-    const ax = -W / 2, ay = -13, cx = -W - 4 + .74 * (W + 8), cy = -4, xy = p => p.split(",");
-    const [a0, a1] = xy(R(ax, ay, 0)), [c0, c1] = xy(R(cx, cy, 0)), [e0, e1] = xy(R(4, 0, 0)), [a2, a3] = xy(R(ax, ay, DEP)), [c2, c3] = xy(R(cx, cy, DEP)), [e2, e3] = xy(R(4, 0, DEP));
-    const gp = `M${a0} ${a1} Q${c0} ${c1} ${e0} ${e1} L${e2} ${e3} Q${c2} ${c3} ${a2} ${a3} Z`;
-    g += `<path d="${gp}" fill="url(#st${type}${W})"/><path d="${gp}" fill="#000" opacity=".2"/>`;
-    g += `<polygon points="${R(4, 0, 0)} ${R(4, 0, DEP)} ${R(4, .8, DEP)} ${R(4, .8, 0)}" fill="#1c1f29"/><polyline points="${R(4, 0, 0)} ${R(4, 0, DEP)}" stroke="#4a5064" stroke-width=".5" fill="none"/>`;
+  /* pitched roofs: the eave simply continues back along the side, same tiles, same board */
+  if (type === "hip" || type === "gable") {
+    const y = type === "hip" ? -2 : 0, x = 4;
+    if (type === "hip") {
+      /* the hip face: tiles rising from the side eave to the far hip edge */
+      const face = `${R(x, y, 0)} ${R(x, y, DEP)} ${R(1, -5.2, DEP)} ${R(-2, -5.2, 0)}`;
+      g += `<polygon points="${face}" fill="url(#st${type}${W})"/><polygon points="${face}" fill="#9fb0ff" opacity=".06"/>`;
+      g += `<polyline points="${R(x, y, DEP)} ${R(1, -5.2, DEP)}" stroke="#262a36" stroke-width=".7" fill="none" stroke-linecap="round"/>`;
+    } else g += `<polygon points="${R(x, y, 0)} ${R(x, y, DEP)} ${R(x - 1.6, y - 2, DEP)} ${R(x - 1.6, y - 2, 0)}" fill="url(#st${type}${W})"/>`;
+    g += `<polygon points="${R(x, y, 0)} ${R(x, y, DEP)} ${R(x, y + .8, DEP)} ${R(x, y + .8, 0)}" fill="#1c1f29"/>`;
+    g += `<polyline points="${R(x, y, 0)} ${R(x, y, DEP)}" stroke="#4a5064" stroke-width=".45" fill="none"/>`;
   } else {
     /* parapet body, cap and rooftop railing, matching the front drawing */
     g += `<polygon points="${R(1, -2.8, 0)} ${R(1, -2.8, DEP)} ${R(1, 1, DEP)} ${R(1, 1, 0)}" fill="#22252f"/>`;

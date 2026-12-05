@@ -329,9 +329,6 @@
   .sd::after { content: ""; position: absolute; inset: calc(6 * var(--u)) 22% calc(24 * var(--u)); background: repeating-linear-gradient(#0000 0 calc(5 * var(--u)), #ffd89c55 calc(5 * var(--u)) calc(8 * var(--u)), #0000 calc(8 * var(--u)) calc(12 * var(--u))); opacity: .6; }
   .sd.r { left: 100%; width: calc(max(0, -1 * var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 0, 100% calc(2.4 * var(--u)), 100% calc(100% - 2.2 * var(--u)), 0 100%); }
   .sd.l { right: 100%; width: calc(max(0, var(--dx, 0)) * 9 * var(--u)); clip-path: polygon(0 calc(2.4 * var(--u)), 100% 0, 100% 100%, 0 calc(100% - 2.2 * var(--u))); }
-  .roofj, .hisashi, .balc, .tate, .bill, .chochin, .laundry { translate: calc(var(--dx, 0) * 1.6 * var(--u)) 0; }
-  .bill { translate: calc(var(--dx, 0) * 2.4 * var(--u)) calc(-3.4 * var(--u)); }
-  .sign { translate: calc(var(--dx, 0) * .7 * var(--u)) 0; }
   .moon, .city.far { transition: translate .6s ease-out; }
 
   /* sliding lattice doors */
@@ -353,6 +350,12 @@
   .rs.main.gable { --tp: 62%; }
   .rs.flat { --tp: 0%; }
   .rs.low { --rb: calc(19.6 - 2.4); --rhh: 5.6; --ov: 0; --tp: 0%; z-index: 2; }
+
+  /* fixed side of every building (right side visible) */
+  .sideb { position: absolute; left: calc(100% - 14 * var(--u)); top: calc(-17 * var(--u)); width: calc(30 * var(--u)); pointer-events: none; z-index: 1; }
+  .sideb svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .sideb .wall { fill: var(--wall); }
+  .sideb .trim { fill: var(--trim); }
 
   @media (max-width: 760px) {
     :root { --u: min(.92svh, 1.65vw); --walk: calc(26 * var(--u)); }
@@ -537,6 +540,53 @@ function roof(type, w) {
   if (type === "gable") return `<svg viewBox="0 0 ${W} 15">${tiles}<path d="M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14 L${W - 2} 14.6 Q${W * .72} 11 ${W / 2} 3.2 Q${W * .28} 11 2 14.6 Z" fill="url(#tl${type}${w})"/><path d="M6 14 Q${W * .3} 11 ${W / 2} 4.6 Q${W * .7} 11 ${W - 6} 14 Z" fill="#e9dcc4"/><path d="M${W / 2} 4.6 V14 M${W * .35} 9 V14 M${W * .65} 9 V14 M8 12.6 H${W - 8}" stroke="#6e4529" stroke-width=".5"/><circle cx="${W / 2}" cy="8.4" r="1.2" fill="#6e4529"/><path d="M0 14 Q${W * .26} 10 ${W / 2} 1 Q${W * .74} 10 ${W} 14" stroke="#4a5064" stroke-width=".6" fill="none"/></svg>`;
   return `<svg viewBox="0 0 ${W} 5"><rect x="3" y="1.2" width="${W - 6}" height="3.8" fill="#2a2e3c"/><rect x="2.4" y="0" width="${W - 4.8}" height="1.4" rx=".3" fill="#3b4050"/><path d="M5 1.2 V-2.6 M${W - 5} 1.2 V-2.6 M5 -2.4 H${W - 5}" stroke="#4a4e60" stroke-width=".35"/><path d="${Array.from({ length: Math.floor((W - 10) / 1.6) }, (_, i) => `M${5 + (i + 1) * 1.6} -2.4 V1.2`).join(" ")}" stroke="#4a4e60" stroke-width=".18"/></svg>`;
 }
+
+/* the right side of a building, drawn in --u units from its top-right corner */
+const DEP = 6;
+function sideSVG(type, W, H) {
+  const P = (sx, y) => { const k = (1.6 - 2.8 * y / H) / DEP; return `${(sx).toFixed(2)},${(y + sx * k).toFixed(2)}`; };
+  const Q = (a, b, c, d) => `${a} ${b} ${c} ${d}`;
+  const quad = (s0, y0, s1, y1) => Q(P(s0, y0), P(s1, y0), P(s1, y1), P(s0, y1));
+  const tile = `<defs><pattern id="st${type}${W}" width="1.5" height="4" patternUnits="userSpaceOnUse" patternTransform="skewY(16)"><rect width="1.5" height="4" fill="#2a2e3b"/><rect width=".32" height="4" fill="#1b1e28"/></pattern></defs>`;
+  let g = tile;
+  /* wall */
+  g += `<polygon class="wall" points="${quad(0, 0, DEP, H)}"/><polygon points="${quad(0, 0, DEP, H)}" fill="#000" opacity=".48"/>`;
+  g += `<polygon points="${quad(0, 0, .5, H)}" fill="#ffffff" opacity=".05"/>`;
+  /* storey beam, plinth */
+  g += `<polygon class="trim" points="${quad(0, H - 32.6, DEP, H - 31.8)}" opacity=".7"/><polygon class="trim" points="${quad(0, H - 1.6, DEP, H)}" opacity=".8"/>`;
+  /* side window with shoji, lit */
+  const wy = Math.max(6, H - 52), wh = Math.min(12, H - 36 - wy);
+  if (wh > 4) { g += `<polygon points="${quad(1.4, wy, 4.4, wy + wh)}" fill="#f4c58a"/><polygon points="${quad(1.4, wy, 4.4, wy + wh)}" fill="none" stroke="#4a2f1e" stroke-width=".45"/>`;
+    for (let k = 1; k < 3; k++) g += `<polyline points="${P(1.4 + k, wy)} ${P(1.4 + k, wy + wh)}" stroke="#6e4529" stroke-width=".22" fill="none"/>`;
+    for (let k = 1; k < 4; k++) g += `<polyline points="${P(1.4, wy + wh * k / 4)} ${P(4.4, wy + wh * k / 4)}" stroke="#6e4529" stroke-width=".22" fill="none"/>`;
+    g += `<polygon points="${quad(1.1, wy + wh, 4.7, wy + wh + .7)}" fill="#3a2a20"/>`; }
+  /* drain pipe + AC unit + cable */
+  g += `<polyline points="${P(5.2, 0)} ${P(5.2, H)}" stroke="#55596a" stroke-width=".55" fill="none"/>`;
+  g += `<polygon points="${quad(1.6, H - 27, 4.6, H - 24.6)}" fill="#c9cbd3"/><polygon points="${quad(1.6, H - 27, 4.6, H - 24.6)}" fill="#000" opacity=".25"/><circle cx="${P(2.6, H - 25.8).split(",")[0]}" cy="${P(2.6, H - 25.8).split(",")[1]}" r=".7" fill="none" stroke="#8a8d9b" stroke-width=".2"/>`;
+  g += `<path d="M${P(.2, 3)} Q${P(3, 6)} ${P(5.2, 4)}" stroke="#0d0f1c" stroke-width=".18" fill="none"/>`;
+  /* awning over the ground floor, seen from the side */
+  const hy = H - 19.6;
+  g += `<polygon points="${P(1.6, hy - 3.2)} ${P(1.6 + DEP * .55, hy - 3.2)} ${P(1.6 + DEP * .55, hy - .6)} ${P(1.6, hy)}" fill="url(#st${type}${W})"/><polyline points="${P(1.6, hy)} ${P(1.6 + DEP * .55, hy - .6)}" stroke="#1c1f29" stroke-width=".6" fill="none"/>`;
+  /* roof side: the roof's right edge pushed back by the building depth */
+  const R = (x, y, sd) => { const k = (1.6 - 2.8 * y / H) / DEP; return `${(x + sd).toFixed(2)},${(y + sd * k).toFixed(2)}`; };
+  const band = (x0, y0, x1, y1, fill, sh) => `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="${fill}"/>` + (sh ? `<polygon points="${R(x0, y0, 0)} ${R(x0, y0, DEP)} ${R(x1, y1, DEP)} ${R(x1, y1, 0)}" fill="#000" opacity="${sh}"/>` : "");
+  if (type === "hip") {
+    const rx = -.21 * W + 2.3, ry = -6.6;
+    /* hip end: triangle from the side eave up to the ridge end, plus the eave board */
+    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(rx, ry, DEP / 2)}" fill="url(#st${type}${W})"/><polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(rx, ry, DEP / 2)}" fill="#000" opacity=".3"/>`;
+    g += `<polygon points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)} ${R(4, -.7, DEP + 1.5)} ${R(4, -1.1, 0)}" fill="#1c1f29"/><polyline points="${R(4, -2, 0)} ${R(4, -1.6, DEP + 1.5)}" stroke="#4a5064" stroke-width=".45" fill="none"/>`;
+    g += `<polyline points="${R(4, -2, 0)} ${R(rx, ry, DEP / 2)}" stroke="#20232d" stroke-width=".9" fill="none"/>`;
+    g += `<polygon points="${R(rx, ry - 1.2, 0)} ${R(rx, ry - 1.2, DEP)} ${R(rx, ry + .2, DEP)} ${R(rx, ry + .2, 0)}" fill="#262a36"/>`;
+  } else if (type === "gable") {
+    g += band(4, 0, -W / 2, -13, `url(#st${type}${W})`, .18);
+    g += `<polygon points="${R(4, 0, 0)} ${R(4, 0, DEP)} ${R(4, .8, DEP)} ${R(4, .8, 0)}" fill="#1c1f29"/><polyline points="${R(4, 0, 0)} ${R(4, 0, DEP)}" stroke="#4a5064" stroke-width=".5" fill="none"/><polyline points="${R(-W / 2, -13.3, 0)} ${R(-W / 2, -13.3, DEP)}" stroke="#262a36" stroke-width="1.1" fill="none"/>`;
+  } else {
+    g += `<polygon points="${R(1, -3.4, 0)} ${R(1, -3.4, DEP)} ${R(1, 0, DEP)} ${R(1, 0, 0)}" fill="#22252f"/><polygon points="${R(1.4, -4.6, 0)} ${R(1.4, -4.6, DEP)} ${R(1.4, -3.4, DEP)} ${R(1.4, -3.4, 0)}" fill="#3b4050"/>`;
+    g += `<polyline points="${R(1.2, -8.2, 0)} ${R(1.2, -8.2, DEP)}" stroke="#4a4e60" stroke-width=".35" fill="none"/>`;
+    for (let k = 0; k <= 4; k++) g += `<polyline points="${R(1.2, -8.2, k * DEP / 4)} ${R(1.2, -4.6, k * DEP / 4)}" stroke="#4a4e60" stroke-width=".2" fill="none"/>`;
+  }
+  return `<div class="sideb"><svg viewBox="-14 -17 30 ${H + 18}">${g}</svg></div>`;
+}
 const RH = { hip: 9, gable: 13.5, flat: 3.4 };
 const LAUNDRY = '<svg viewBox="0 0 40 10"><path d="M0 0 Q20 3 40 0" stroke="#111" stroke-width=".3" fill="none"/><path d="M5 .8 h5 v6 h-5z" fill="#e9e4d8"/><path d="M13 1.4 h3 l1 2 v4 h-5 v-4z" fill="#4a7cc9"/><path d="M21 1.5 h6 v8 h-6z" fill="#d97a6a"/><path d="M30 1 h4 v4 h-4z" fill="#f3efe8"/></svg>';
 /* shops: which project goes into which building */
@@ -586,18 +636,18 @@ function build() {
     const wins = s.wins.map(k => { const p = proj(k); const v = p.cat === "video";
       return `<button class="win" data-k="${k}" aria-label="${p.name}">${s.inwin || ""}<video data-src="media/prev-${k}.mp4" poster="media/prev-${k}.jpg" muted loop playsinline preload="none"></video><span class="tip">${p.name}</span><span class="led"></span></button>`; }).join("");
     const plaque = s.wins.length === 1 ? `<div class="plaque">${proj(s.wins[0]).name}${proj(s.wins[0]).client ? `<em>${t.client}</em>` : ""}</div>` : "";
-    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}"><div class="sd l"></div><div class="sd r"></div><i class="rs main l ${s.roof}"></i><i class="rs main r ${s.roof}"></i><i class="rs low l"></i><i class="rs low r"></i><div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
+    h += `<article class="shop ${s.cls.split(" ").map((c, j) => j ? c : "s-" + c).join(" ")}" style="--w:${s.w};--h:${s.h};--rh:${RH[s.roof]}">${sideSVG(s.roof, s.w, s.h)}<div class="roofj">${roof(s.roof, s.w)}</div>${s.balc ? '<div class="balc"></div>' : ""}${s.laundry ? `<div class="laundry">${LAUNDRY}</div>` : ""}${s.extra ? s.extra() : ""}
       <div class="ups">${s.ups.map(o => `<i class="${o ? "on" : ""} ${typeof o === "string" ? o : ""}"></i>`).join("")}</div>${s.num ? `<span class="num" style="right:${U(5.2)}">${s.num}</span>` : ""}
       <div class="sign"><b>${s.sign()}</b><small>${s.sub()}</small></div><div class="hisashi"></div>${s.kana ? `<div class="tate">${s.kana}</div>` : ""}${s.lan ? `<span class="chochin" style="left:${U(.6)};--lc:${s.lan}"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:${s.lan};animation-delay:-2s"><i></i></span>` : ""}
       <div class="floor">${wins}${s.nodoor ? "" : '<div class="door"></div>'}</div><div class="glow"></div>${s.front ? `<div class="front" style="left:0;right:0">${s.front()}</div>` : ""}${plaque}</article>`;
     h += gap(GAPS[i]);
   });
-  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9"><div class="sd l"></div><div class="sd r"></div><i class="rs main l"></i><i class="rs main r"></i><i class="rs low l"></i><i class="rs low r"></i><div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
+  h += `<article class="shop s-free wood" id="free" style="--w:58;--h:58;--rh:9">${sideSVG("hip", 58, 58)}<div class="roofj">${roof("hip", 58)}</div><div class="balc"></div><div class="ups"><i></i><i class="on"></i><i></i></div>
     <div class="sign"><b>${u.vacant}</b><small>asror.dev</small></div><div class="hisashi"></div><div class="tate">貸店舗</div><span class="chochin" style="left:${U(.6)};--lc:#e0a050"><i></i></span><span class="chochin" style="right:${U(.6)};--lc:#e0a050;animation-delay:-2s"><i></i></span>
     ${deco(SV.forrent(u.rent), `right:${U(4)};bottom:${U(26.5)};width:${U(8)};transform:rotate(6deg)`)}<div class="floor"><div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div><div class="door"></div></div><div class="glow"></div><div class="front" style="left:0;right:0">${deco(SV.plant, `right:${U(-4)};bottom:0;width:${U(3.6)}`)}</div></article>${gap(["sakura", "lamp"])}<div class="end-pad"></div>`;
   track.innerHTML = '<div class="ground"></div>' + h;
   track.querySelectorAll(".win").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
-  shops = []; requestAnimationFrame(() => { wires(); persp(); }); billboard();
+  requestAnimationFrame(wires); billboard();
   $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
 }
 
@@ -612,7 +662,7 @@ function wires() {
   const svg = `<svg class="wires" width="${track.scrollWidth}" height="${innerHeight}"><path d="${p}" stroke="#0d0f1c" stroke-width="1.6" fill="none"/></svg>`;
   track.querySelector(".wires")?.remove(); track.insertAdjacentHTML("beforeend", svg);
 }
-addEventListener("resize", () => requestAnimationFrame(() => { wires(); persp(); }));
+addEventListener("resize", () => requestAnimationFrame(wires));
 (function () { let h = ""; for (let i = 0; i < 9; i++) h += `<span class="petal" style="left:${(i * 37) % 100}vw;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 17}s;transform:scale(${.7 + (i % 3) * .2})"></span>`; document.body.insertAdjacentHTML("beforeend", h); })();
 
 /* rooftop billboard cycles through all projects */
@@ -628,14 +678,6 @@ function billboard() {
   new IntersectionObserver(es => { billOn = es[0].isIntersecting; go(); }, { root: street, threshold: .3 }).observe(b);
 }
 
-/* each building turns its side wall toward the middle of the screen */
-let shops = [];
-function persp() {
-  const c = innerWidth / 2;
-  if (!shops.length) shops = [...track.querySelectorAll(".shop")];
-  for (const el of shops) { const r = el.getBoundingClientRect(); if (r.right < -200 || r.left > innerWidth + 200) continue;
-    const dx = Math.max(-1, Math.min(1, (r.left + r.width / 2 - c) / c)); el.style.setProperty("--dx", dx.toFixed(3)); }
-}
 if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
   addEventListener("mousemove", e => { const mx = e.clientX / innerWidth - .5, my = e.clientY / innerHeight - .5;
     document.querySelector(".moon").style.translate = `${mx * -14}px ${my * -8}px`; cityFar.style.translate = `${mx * -8}px 0`; }, { passive: true });
@@ -682,7 +724,7 @@ const cityFar = $("cityFar");
   for (let i = 0; i < 70; i++) f += `<i style="width:${50 + r() * 90 | 0}px;height:${26 + r() * 30 | 0}svh"></i>`;
   city.innerHTML = h; cityFar.innerHTML = f; })();
 let raf = 0;
-street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; city.style.transform = `translateX(${-street.scrollLeft * .25}px)`; persp(); cityFar.style.transform = `translateX(${-street.scrollLeft * .1}px)`; $("hint").classList.toggle("off", street.scrollLeft > 60); }); }, { passive: true });
+street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; city.style.transform = `translateX(${-street.scrollLeft * .25}px)`; cityFar.style.transform = `translateX(${-street.scrollLeft * .1}px)`; $("hint").classList.toggle("off", street.scrollLeft > 60); }); }, { passive: true });
 
 /* project modal */
 const pm = $("pmodal"), pmv = $("pm-v");

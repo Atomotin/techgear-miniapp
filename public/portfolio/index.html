@@ -187,8 +187,11 @@
   .finale .halo { position: absolute; z-index: -1; left: calc(12 * var(--u)); bottom: 6svh; width: 62svh; height: 62svh; border-radius: 50%; background: radial-gradient(closest-side, #e5483b55, #ffc98a22 45%, #0000); opacity: 0; pointer-events: none; }
 
   /* hover: the hovered shop stays lit, the others step back */
-  .shop .fr { transition: opacity .45s ease; }
-  .track.spot .shop:not(.hot) .fr { opacity: .55; }
+  /* never fade a house with opacity: the city would show through it; dim with brightness instead, mouse only */
+  @media (hover: hover) and (pointer: fine) {
+    .shop .fr { transition: filter .45s ease; }
+    .track.spot .shop:not(.hot) .fr { filter: brightness(.55); }
+  }
   .shop.hot .win { box-shadow: 0 0 calc(4 * var(--u)) #ffc98a88; }
   .shop .win video { transition: filter .35s, transform .6s cubic-bezier(.2, .7, .2, 1); }
   .shop .win:hover video, .shop .win:focus-visible video { filter: saturate(1.15) brightness(1.12); transform: scale(1.06); }
@@ -719,11 +722,11 @@ function initMotion() {
     G.delayedCall(9 + Math.random() * 9, star);
   })();
 
-  /* hover spotlight + furin */
-  track.addEventListener("pointerover", e => { const sh = e.target.closest(".shop"); if (!sh || sh.classList.contains("hot")) return;
+  /* hover spotlight + furin (mouse only; touch must never leave houses dimmed) */
+  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const sh = e.target.closest(".shop"); if (!sh || sh.classList.contains("hot")) return;
     track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); sh.classList.add("hot"); track.classList.add("spot"); furin(); });
   track.addEventListener("pointerleave", () => { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); });
-  track.addEventListener("pointerover", e => { if (!e.target.closest(".shop")) { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); } });
+  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && !e.target.closest(".shop")) { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); } });
 
   M = {
     ctx: null,

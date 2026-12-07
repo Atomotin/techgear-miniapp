@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOONSCOOP — Night Gelato Atelier</title>
+<meta name="description" content="A gelato atelier that opens only at night. Five flavours, five planets. Every night 20:00–03:00.">
+<meta name="theme-color" content="#1F3B2C">
+<link rel="icon" href="assets/logo_mark.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT@1,9..144,300..600,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="is-loading">
+
+<div class="preloader" aria-hidden="true">
+  <svg class="pre-moon" viewBox="0 0 120 120">
+    <defs>
+      <mask id="preMask"><rect width="120" height="120" fill="#fff"/><circle cx="44" cy="52" r="44" fill="#000"/></mask>
+    </defs>
+    <g mask="url(#preMask)">
+      <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+      <rect class="pre-fill" x="0" y="14" width="120" height="92" fill="currentColor"/>
+    </g>
+  </svg>
+  <p class="pre-count"><span>00</span></p>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor-label">Drag</span></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="MOONSCOOP, back to top">
+    <img src="assets/logo_mark.webp" alt="" width="222" height="261">
+    <span>MOONSCOOP</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#flavours">Flavours</a>
+    <a href="#menu">Menu</a>
+    <a href="#story">Story</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-small magnetic" href="#visit"><span>Order Tonight</span></a>
+</header>
+
+<main id="top">
+  <section class="hero" id="flavours" aria-roledescription="carousel" aria-label="Flavours">
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <div class="word-layer" aria-hidden="true"><div class="word"></div></div>
+    <div class="orbit">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="cup-par"><div class="cup-float"><div class="cups"></div></div></div>
+    </div>
+
+    <div class="copy" aria-live="polite">
+      <p class="eyebrow"><span class="eyebrow-n">01</span> — <span class="eyebrow-name">Pistachio Eclipse</span></p>
+      <h1 class="title"></h1>
+      <p class="desc"></p>
+      <div class="buy">
+        <p class="price"><span class="price-cur">$</span><span class="price-val">7.40</span></p>
+        <a class="btn magnetic taste" href="#menu"><span>Taste this planet</span></a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="arrow prev magnetic" type="button" aria-label="Previous flavour">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <div class="planets" role="group" aria-label="Choose a flavour"></div>
+      <button class="arrow next magnetic" type="button" aria-label="Next flavour">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <p class="counter" aria-hidden="true"><span class="counter-cur"><span>01</span></span><span class="counter-sep">/</span><span class="counter-all">05</span></p>
+    </div>
+    <p class="hero-note" aria-hidden="true">Open tonight · 20:00 — 03:00</p>
+  </section>
+
+  <section class="menu" id="menu" aria-label="Menu">
+    <div class="menu-head">
+      <p class="kicker">The menu · five planets</p>
+      <h2 class="h2">Pick a <em>planet</em>,<br>we'll scoop the sky.</h2>
+    </div>
+    <div class="track-wrap">
+      <ul class="track" data-cursor="drag"></ul>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-label="Story">
+    <div class="story-inner">
+      <div class="moon-wrap" aria-hidden="true">
+        <svg class="moon" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="moonFill" cx="62%" cy="38%" r="75%">
+              <stop offset="0" stop-color="#FFF8E6"/>
+              <stop offset=".55" stop-color="#F2E8C9"/>
+              <stop offset="1" stop-color="#C9B98F"/>
+            </radialGradient>
+            <mask id="moonMask"><rect width="200" height="200" fill="#fff"/><circle class="moon-shadow" cx="86" cy="96" r="84" fill="#000"/></mask>
+          </defs>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#F2E8C9" stroke-opacity=".12"/>
+          <circle cx="100" cy="100" r="80" fill="url(#moonFill)" mask="url(#moonMask)"/>
+        </svg>
+        <div class="moon-glow"></div>
+      </div>
+      <div class="story-text">
+        <p class="kicker">Our story</p>
+        <p class="big-line">Ice cream tastes better under the moon.</p>
+        <p class="story-body">We churn after sunset, in small batches, and only as much as the night can hold. When the last scoop is gone, the lights go out and the moon takes over the shift.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-label="Visit">
+    <div class="visit-grid">
+      <div>
+        <p class="kicker">Visit</p>
+        <h2 class="h2">Find us where<br>the streetlights <em>end.</em></h2>
+      </div>
+      <dl class="visit-info">
+        <div><dt>Address</dt><dd>14 Lantern Lane<br>Old Harbour District</dd></div>
+        <div><dt>Hours</dt><dd>Every night<br>20:00 — 03:00</dd></div>
+        <div><dt>Last scoop</dt><dd>02:45, or when<br>the moon says so</dd></div>
+        <div><dt>Order ahead</dt><dd><a href="mailto:hello@moonscoop.example">hello@moonscoop.example</a></dd></div>
+      </dl>
+    </div>
+    <div class="marquee" aria-label="Open only at night">
+      <div class="marquee-track" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-word" aria-label="MOONSCOOP">MOONSCOOP</p>
+  <div class="footer-row">
+    <p>Night Gelato Atelier · Concept site</p>
+    <ul class="socials">
+      <li><a href="#" aria-label="Instagram (concept link)">Instagram</a></li>
+      <li><a href="#" aria-label="TikTok (concept link)">TikTok</a></li>
+      <li><a href="#" aria-label="Telegram (concept link)">Telegram</a></li>
+    </ul>
+    <p>© 2026 MOONSCOOP</p>
+  </div>
+  <div class="credit">
+    <p>Concept site — design, images &amp; code by <a href="https://asror-dev.vercel.app/" target="_blank" rel="noopener">asror.dev</a></p>
+    <ul class="credit-links">
+      <li><a class="btn btn-small magnetic" href="https://asror-dev.vercel.app/" target="_blank" rel="noopener"><span>Want a site like this? →</span></a></li>
+      <li><a href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="https://instagram.com/_asror_b" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=4"></script>
+</body>
+</html>

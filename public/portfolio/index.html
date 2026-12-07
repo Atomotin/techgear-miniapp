@@ -61,13 +61,13 @@
   .s-studio .sign small { color: #6b2a20; }
   .s-wear .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f1e9dc; letter-spacing: .1em; font-size: min(74cqh, 20cqw); }
   .s-moonscoop .sign b { color: #f4e6c8; letter-spacing: .08em; font-size: min(46cqh, 11cqw); text-shadow: 0 0 calc(.8 * var(--u)) #ffd89c88; }
-  .s-barber .sign b { color: #2b3446; letter-spacing: .14em; font-weight: 700; }
-  .s-barber .sign small { color: #4a5568; }
+  .s-barber .sign b { color: #f4e8d0; letter-spacing: .12em; font-weight: 700; font-size: min(52cqh, 10cqw); text-shadow: 0 1px 2px #000a; }
+  .s-barber .sign small { color: #e6d6b8; }
   .s-lab .sign b { font-family: "Unbounded"; color: #8fd8ff; text-shadow: 0 0 calc(1.4 * var(--u)) #8fd8ffaa; }
-  .s-free .sign b { color: #3a2a18; font-weight: 700; }
-  .s-free .sign small { color: #5a4630; }
+  .s-free .sign b { color: #f3e2c2; font-weight: 700; text-shadow: 0 1px 3px #000c; }
+  .s-free .sign small { color: #d8c4a0; }
   .s-free .win { background: linear-gradient(#ffe7bf, #f6c788); cursor: default; }
-  .vacant { position: absolute; z-index: 3; left: 9%; top: 50%; width: 44%; padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); background: linear-gradient(#fff3dd, #f6d3a0); color: #2a1d10; border-radius: 4px; box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) #000b; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: calc(.6 * var(--u)); }
+  .vacant { position: absolute; z-index: 3; left: 15%; top: 52%; width: 44%; padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); background: linear-gradient(#fff3dd, #f6d3a0); color: #2a1d10; border-radius: 4px; box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) #000b; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: calc(.6 * var(--u)); }
   .vacant h2 { font-size: clamp(12px, calc(1.9 * var(--u)), 24px); line-height: 1.1; letter-spacing: -.02em; }
   .vacant p { font-size: clamp(10px, calc(1.25 * var(--u)), 14px); color: #5a4630; }
   .vacant a { align-self: flex-start; text-decoration: none; font-weight: 600; font-size: clamp(12px, calc(1.4 * var(--u)), 15px); background: #2a1d10; color: #ffe7bf; border-radius: 9px; padding: calc(.8 * var(--u)) calc(1.3 * var(--u)); }
@@ -110,6 +110,7 @@
   /* the street */
   .street { position: fixed; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .street::-webkit-scrollbar { display: none; }
+  .track { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 0 0 var(--walk) calc(6 * var(--u)); width: max-content; }
 
   .intro { flex: none; align-self: center; width: min(560px, 82vw); margin: 0 calc(8 * var(--u)) 0 0; padding-bottom: calc(10 * var(--u)); }
   .intro h1 { font-size: clamp(34px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
@@ -309,23 +310,23 @@ const proj = k => T[lang].projects.find(p => p.key === k);
 /* r = [left, top, width, height] in % of the house image; hh = house height in svh; sink = part of the image below the pavement */
 const HOUSES = [
   { k: "techgear", ar: 672 / 1062, hh: 70, sink: .07, wins: [["bill", [25.89, 2.45, 43.01, 14.41]], ["techgear", [26.64, 79.47, 29.17, 13.47]]],
-    sign: [25, 69, 46, 6.5], name: () => "TechGear.uz", tate: ["店", 3, 26, "#c8ff5a", 1] },
+    sign: [25, 69, 46, 6.5], name: () => "TechGear.uz", tate: ["店", 22, 26, "#c8ff5a", 1] },
   { k: "flowers", ar: 1307 / 594, hh: 40, sink: .02, wins: [["flowers", [20.43, 55.22, 26.32, 30.98]]],
-    sign: [21, 18, 26, 14], name: () => "Lola Flowers", tate: ["花", 92, 30, "#ff7ab8", 1], cat: [62, 1] },
+    sign: [21, 18, 26, 14], name: () => "Lola Flowers", tate: ["花", 85, 30, "#ff7ab8", 1], cat: [62, 1] },
   { k: "medsite", ar: 1012 / 576, hh: 48, sink: .01, wins: [["medsite", [41.5, 58.33, 30.63, 35.59]]],
-    sign: [41, 44, 31, 9], name: () => "PROMEDCENTRE", sub: () => proj("medsite").tag, tate: ["医", 8, 30, "#ff6b6b", 0] },
+    sign: [41, 44, 31, 9], name: () => "PROMEDCENTRE", sub: () => proj("medsite").tag, tate: ["医", 26, 30, "#ff6b6b", 0] },
   { k: "silver", ar: 1012 / 823, hh: 52, sink: .04, wins: [["silver", [56.62, 66.59, 20.06, 17.25]]],
-    sign: [22, 52, 24, 8], name: () => "Kumush", tate: ["店", 92, 34, "#dfe6ff", 0] },
+    sign: [22, 52, 24, 8], name: () => "Kumush", tate: ["店", 80, 34, "#dfe6ff", 0] },
   { k: "studio", ar: 937 / 812, hh: 62, sink: .03, wins: [["vremya", [22.73, 76.97, 5.76, 12.19]], ["qora", [30.1, 76.97, 5.76, 12.19]], ["coffee", [37.57, 76.97, 5.76, 12.19]], ["fashion", [44.93, 76.97, 5.76, 12.19]], ["promo", [52.29, 76.97, 5.76, 12.19]]],
     sign: [25, 53, 50, 9], name: () => UI[lang].studio, sub: () => UI[lang].studio_s, tate: ["映像", 47.6, 8, "#e5483b", 2] },
   { k: "wear", ar: 1232 / 561, hh: 42, sink: .02, wins: [["wear", [29.46, 66.31, 19.56, 20.86]]],
-    sign: [26, 40, 24, 8], name: () => "Nafis", tate: ["店", 3, 52, "#ffc98a", 0] },
+    sign: [26, 40, 24, 8], name: () => "Nafis", tate: ["店", 18, 52, "#ffc98a", 0] },
   { k: "moonscoop", ar: 953 / 593, hh: 36, sink: .02, wins: [["moonscoop", [47.95, 54.81, 22.25, 21.42]]],
     sign: [52, 41, 13, 7], name: () => "MOONSCOOP", tate: ["氷", 74, 40, "#6fd3ff", 1] },
   { k: "barber", ar: 1012 / 868, hh: 52, sink: .02, wins: [["barber", [47.33, 63.94, 26.48, 26.73]]],
-    sign: [34, 46, 32, 10], name: () => "BARBERSHOP", sub: () => proj("barber").name, tate: ["床屋", 10, 24, "#ff7ab8", 1] },
+    sign: [34, 46, 32, 10], name: () => "BARBERSHOP", sub: () => proj("barber").name, tate: ["床屋", 19, 24, "#ff7ab8", 1] },
   { k: "lab", ar: 756 / 1053, hh: 68, sink: .1, wins: [["english", [33.86, 77.21, 22.35, 14.62]]],
-    sign: [31, 70, 25, 5], name: () => "asror.lab", tate: ["研", 74, 30, "#6fd3ff", 1] },
+    sign: [31, 70, 25, 5], name: () => "asror.lab", tate: ["研", 65, 30, "#6fd3ff", 1] },
   { k: "free", ar: 1012 / 787, hh: 46, sink: .04, wins: [["", [54.94, 65.18, 25.1, 16.77]]],
     sign: [38, 30, 35, 11], name: () => UI[lang].vacant, sub: () => "asror.dev", tate: ["空き", 20, 34, "#ffc98a", 1], free: 1 }
 ];
@@ -369,7 +370,7 @@ const FGK = 0.3;
 function placeFg() {
   const fg = $("fg"); if (!fg) return;
   const vh = innerHeight / 100, walk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--walk")) || 0;
-  const shops = [...track.querySelectorAll(".shop")], cycle = ["pole", "lamp", "sakura", "lamp", "pole", "sakura", "vending", "lamp", "sakura", "pole"];
+  const shops = [...track.querySelectorAll(".shop")], cycle = ["pole", "lamp", "traffic", "lamp", "pole", "sakura", "vending", "lamp", "lamp", "pole"];
   const H = { pole: 74, lamp: 40, sakura: 36, vending: 15, traffic: 38 }, AR = { pole: 768 / 1250, lamp: 247 / 1191, sakura: 908 / 847, vending: 916 / 803, traffic: 404 / 1245 };
   const groundY = track.clientHeight - (document.querySelector(".ground")?.offsetHeight || 0);
   const put = (n, xb, dy = 0) => { const hgt = H[n] * vh, w = hgt * AR[n], x = xb + FGK * (xb - innerWidth / 2);
@@ -377,9 +378,8 @@ function placeFg() {
     if (n === "lamp") s += `<span class="pool" style="left:${(x - 9 * vh).toFixed(0)}px;top:${(groundY - 1 * vh).toFixed(0)}px;width:${18 * vh}px;height:${5 * vh}px"></span>`;
     return s; };
   let h = "";
-  const intro = track.querySelector(".intro"); if (intro) h += put("traffic", intro.offsetLeft + intro.offsetWidth + 3 * vh);
   shops.forEach((sh, i) => { if (i === shops.length - 1) return; h += put(cycle[i % cycle.length], sh.offsetLeft + sh.offsetWidth); });
-  const fin = track.querySelector(".finale"); if (fin) h += put("sakura", fin.offsetLeft + 4 * vh);
+
   fg.innerHTML = h; parallax();
 }
 addEventListener("resize", () => requestAnimationFrame(placeFg));

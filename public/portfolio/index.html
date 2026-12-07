@@ -19,6 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%8A%B1%E5%8C%BB%E6%98%A0%E5%83%8F%E5%BA%8A%E5%B1%8B%E6%B0%B7%E5%BA%97%E7%A9%BA%E3%81%8D%E7%A0%94&family=Geologica:wght@400;500;600;700&family=Unbounded:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=full/.test(location.search);h.classList.add(r?"rm":"pre");setTimeout(function(){h.classList.remove("pre")},4000)})()</script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
 <style>
   /* ---------- street v2: photo-real layers ---------- */
   .sky { position: fixed; inset: 0 auto 0 0; width: 135vw; background: #0b1638 url("media/street/sky.webp") center 30% / cover no-repeat; pointer-events: none; will-change: transform; }
@@ -143,7 +147,7 @@
   /* petals */
   .petal { position: fixed; top: -20px; z-index: 6; width: 9px; height: 7px; border-radius: 80% 0 80% 0; background: #f6b9cb; opacity: .85; pointer-events: none; animation: fall linear infinite; }
   @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-6vw, 55svh) rotate(200deg); } 100% { transform: translate(4vw, 110svh) rotate(420deg); } }
-  @media (prefers-reduced-motion: reduce) { .petal, .chochin { animation: none; } .petal { display: none; } }
+  html.rm { .petal, .chochin { animation: none; } .petal { display: none; } }
   /* neon signs flicker on when a shop comes into view */
   .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: neonOn .95s linear 1; }
   @keyframes neonOn { 0% { opacity: .12; filter: brightness(.4); } 8% { opacity: 1; filter: brightness(1.5); } 12% { opacity: .2; filter: brightness(.5); } 22% { opacity: 1; filter: brightness(1.3); } 27% { opacity: .35; } 36%, 100% { opacity: 1; filter: none; } }
@@ -152,7 +156,7 @@
   .snd svg { width: 18px; height: 18px; } .snd .on { display: none; } .snd[aria-pressed="true"] .on { display: block; } .snd[aria-pressed="true"] .off { display: none; }
   .snd[aria-pressed="true"] { background: #ffd89c33; border-color: #ffd89c88; }
   @media (max-width: 760px) { .snd { width: 32px; height: 32px; } }
-  @media (prefers-reduced-motion: reduce) { .bikeR { display: none; } .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: none; } }
+  html.rm { .bikeR { display: none; } .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: none; } }
 
   /* nobori flag with the free-week offer on the first screen */
   .nobori { position: absolute; bottom: calc(var(--walk) - .4 * var(--u)); left: calc(6 * var(--u) + min(560px, 82vw) - 12 * var(--u)); width: calc(10.5 * var(--u)); height: calc(33 * var(--u)); z-index: 3; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
@@ -171,7 +175,57 @@
   @keyframes flutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 30% { transform: skewY(-2.2deg) scaleX(.95); } 65% { transform: skewY(1.2deg) scaleX(.98); } }
   @keyframes ripple { to { background-position: -200% 0, 0 0; } }
   @media (max-width: 760px) { .nobori { --u: min(.95svh, 2vw); left: 8vw; } .pill.free { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .nobori .cloth { animation: none; } }
+  html.rm { .nobori .cloth { animation: none; } }
+
+  /* ---------- stage 3: motion ---------- */
+  html.pre header, html.pre .intro, html.pre .shop, html.pre .nobori, html.pre .fg, html.pre .cityL, html.pre .mmap, html.pre .hint { visibility: hidden; }
+  .intro h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .intro h1 .w i { display: inline-block; font-style: normal; }
+  .finale .end h2 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .finale .end h2 .w i { display: inline-block; font-style: normal; }
+  .finale { isolation: isolate; }
+  .finale .halo { position: absolute; z-index: -1; left: calc(12 * var(--u)); bottom: 6svh; width: 62svh; height: 62svh; border-radius: 50%; background: radial-gradient(closest-side, #e5483b55, #ffc98a22 45%, #0000); opacity: 0; pointer-events: none; }
+
+  /* hover: the hovered shop stays lit, the others step back */
+  .shop .fr { transition: opacity .45s ease; }
+  .track.spot .shop:not(.hot) .fr { opacity: .55; }
+  .shop.hot .win { box-shadow: 0 0 calc(4 * var(--u)) #ffc98a88; }
+  .shop .win video { transition: filter .35s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .shop .win:hover video, .shop .win:focus-visible video { filter: saturate(1.15) brightness(1.12); transform: scale(1.06); }
+
+  /* idle life */
+  .fg .pool { animation: breathe 3.8s ease-in-out infinite alternate; }
+  .fg .pool:nth-of-type(2n) { animation-delay: -1.7s; animation-duration: 4.6s; }
+  @keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
+  .shop .win::after { animation: glass 7s ease-in-out infinite alternate; }
+  .shop:nth-of-type(2n) .win::after { animation-delay: -3s; }
+  @keyframes glass { from { opacity: .75; } to { opacity: 1; } }
+  .shoot { position: fixed; z-index: 0; top: 0; left: 0; width: 140px; height: 1.5px; background: linear-gradient(90deg, #fff0, #fff); border-radius: 2px; opacity: 0; pointer-events: none; }
+
+  /* fly into a window */
+  .flash { position: fixed; inset: 0; z-index: 65; background: #0b1638; opacity: 0; pointer-events: none; }
+  .track { transform-origin: 0 0; }
+
+  /* cursor ring */
+  .cur { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #ffc98acc; border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
+  .cur.show { opacity: 1; }
+  .cur.big { width: 66px; height: 66px; margin: -33px 0 0 -33px; background: #ffc98a1f; border-color: #ffc98a; }
+  .cur.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+
+  /* minimap */
+  .mmap { position: fixed; z-index: 16; left: 50%; bottom: 12px; transform: translateX(-50%); height: 46px; padding: 0 10px; border-radius: 12px; background: #0b1638b3; border: 1px solid #ffffff1f; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .mmap .rail { position: relative; height: 100%; }
+  .mmap button { position: absolute; bottom: 6px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; opacity: .62; transition: opacity .25s; }
+  .mmap button img { display: block; height: 100%; width: auto; }
+  .mmap button:hover, .mmap button:focus-visible, .mmap button.on { opacity: 1; }
+  .mmap button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; border-radius: 3px; }
+  .mmap .vw { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 6px; border: 1.5px solid #ffc98acc; box-shadow: 0 0 12px #ffc98a44; pointer-events: none; }
+  .mmap .tl { position: absolute; bottom: calc(100% + 8px); left: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 9px; border-radius: 8px; background: #15182ce6; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .mmap .tl.on { opacity: 1; }
+  .hint { bottom: calc(var(--walk) * .55); }
+  html.rm .fg .pool, html.rm .shop .win::after { animation: none; }
+  @media (pointer: coarse) { .cur { display: none; } }
+  @media (max-width: 760px) { .mmap { height: 38px; bottom: 8px; padding: 0 8px; } }
 </style>
 </head>
 <body>
@@ -302,7 +356,7 @@ let lang = "ru";
 try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "").slice(0, 2); } catch (e) {}
 if (!T[lang]) lang = "ru";
 const $ = id => document.getElementById(id);
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = document.documentElement.classList.contains("rm");
 const street = $("street"), track = $("track");
 const proj = k => T[lang].projects.find(p => p.key === k);
 
@@ -337,7 +391,7 @@ function nobori(u) { const i = u.free.lastIndexOf(" ");
   return `<button class="nobori" id="nobori" aria-label="${u.free} — ${u.nb}"><i class="pole"></i><i class="bar"></i><span class="cloth"><span class="kan">無料</span><span class="tx"><b>${u.free.slice(0, i)}<br>${u.free.slice(i + 1)}</b><small>${u.nb} →</small></span></span></button>`; }
 function build() {
   const t = T[lang], u = UI[lang];
-  let h = `<section class="intro"><h1>${u.h1}</h1><p>${u.p}</p><button class="go-on" id="goOn">${u.go}<svg width="22" height="12" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></section>`;
+  let h = `<section class="intro"><h1>${words(u.h1)}</h1><p>${u.p}</p><button class="go-on" id="goOn">${u.go}<svg width="22" height="12" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></section>`;
   HOUSES.forEach(s => {
     const src = `media/street/h-${s.k}.webp`;
     const wins = s.wins.map(([k, r]) => {
@@ -352,17 +406,17 @@ function build() {
     const sign = `<div class="sign" style="${pct(s.sign)}"><b>${s.name()}</b>${s.sub ? `<small>${s.sub()}</small>` : ""}</div>`;
     const vac = s.free ? `<div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div>` : "";
     const cat = s.cat ? `<img class="cat" src="media/street/cat.webp" alt="" style="left:${s.cat[0]}%;top:${s.cat[1]}%">` : "";
-    h += `<article class="shop s-${s.k}"${s.free ? ' id="free"' : ""} style="--hh:${s.hh}svh;--ar:${s.ar.toFixed(4)};--sink:${s.sink}">
+    h += `<article class="shop s-${s.k}"${s.free ? ' id="free"' : ""} data-key="${s.k}" data-n="${s.name().replace(/"/g, "&quot;")}" style="--hh:${s.hh}svh;--ar:${s.ar.toFixed(4)};--sink:${s.sink}">
       <div class="fr">${wins}<img class="house" src="${src}" alt="" decoding="async">${sign}${tate}${cat}${vac}</div>
       <div class="rf" aria-hidden="true"><img src="${src}" alt="" decoding="async" loading="lazy"></div>${plaque}</article>`;
   });
-  h += `<section class="finale"><img class="torii" src="media/street/torii.webp" alt="" loading="lazy"><div class="end"><h2>${FIN[lang]}</h2><a href="https://t.me/atomotin" target="_blank" rel="noopener">${u.tg} →</a></div></section>`;
+  h += `<section class="finale"><img class="torii" src="media/street/torii.webp" alt="" loading="lazy"><div class="end"><h2>${words(FIN[lang])}</h2><a href="https://t.me/atomotin" target="_blank" rel="noopener">${u.tg} →</a></div></section>`;
   track.innerHTML = '<div class="ground"></div>' + h + nobori(u) + '<div class="fg" id="fg"></div>';
-  track.querySelectorAll(".win[data-k]").forEach(w => { w.addEventListener("click", () => openProject(w.dataset.k)); vio.observe(w); });
+  track.querySelectorAll(".win[data-k]").forEach(w => { w.addEventListener("click", () => flyInto(w, w.dataset.k)); vio.observe(w); });
   billboard(); if (typeof watchSigns === "function") watchSigns();
   $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
   $("nobori").addEventListener("click", () => $("toFree").click());
-  requestAnimationFrame(placeFg);
+  requestAnimationFrame(() => { placeFg(); M && M.rebuild(); });
 }
 
 /* foreground: poles, lamps, sakura, vending machines between the houses; placed so they line up with the boundary when it is mid-screen */
@@ -382,7 +436,7 @@ function placeFg() {
 
   fg.innerHTML = h; parallax();
 }
-addEventListener("resize", () => requestAnimationFrame(placeFg));
+addEventListener("resize", () => requestAnimationFrame(() => { placeFg(); if (M) minimap(); }));
 
 (function () { let h = ""; for (let i = 0; i < 9; i++) h += `<span class="petal" style="left:${(i * 37) % 100}vw;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 17}s;transform:scale(${.7 + (i % 3) * .2})"></span>`; document.body.insertAdjacentHTML("beforeend", h); })();
 
@@ -483,7 +537,16 @@ const sfx = (() => {
     clearTimeout(timer); if (on) { next = Math.max(next, ac.currentTime + .1); schedule(); }
   }
   document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
-  return { set, click, get on() { return on; } };
+  function furin() {
+    if (!on) return; const t0 = ac.currentTime, base = 2100 + Math.random() * 450;
+    [[0, 1], [.19, .55]].forEach(([dt, k]) => [1, 2.76, 5.4, 8.93].forEach((r, i) => {
+      const t = t0 + dt, o = ac.createOscillator(), g = ac.createGain(), v = [.045, .022, .01, .005][i] * k;
+      o.type = "sine"; o.frequency.value = base * r * (1 + (Math.random() - .5) * .004);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6 - i * .5);
+      o.connect(g); g.connect(dry); g.connect(wet); o.start(t); o.stop(t + 2.7);
+    }));
+  }
+  return { set, click, furin, get on() { return on; } };
 })();
 $("snd").addEventListener("click", e => { const b = e.currentTarget, v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); sfx.set(v); });
 
@@ -493,6 +556,7 @@ function glide() { const cur = street.scrollLeft, d = tgt - cur;
   if (Math.abs(d) < .5) { street.scrollLeft = tgt; tgt = null; anim = 0; return; }
   street.scrollLeft = cur + d * .11; anim = requestAnimationFrame(glide); }
 street.addEventListener("wheel", e => {
+  if (lenis) return;
   if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
   e.preventDefault();
   const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerWidth : 1, max = street.scrollWidth - street.clientWidth;
@@ -500,8 +564,9 @@ street.addEventListener("wheel", e => {
   tgt = Math.max(0, Math.min(max, (tgt ?? street.scrollLeft) + e.deltaY * k * 1.1));
   if (!anim) anim = requestAnimationFrame(glide);
 }, { passive: false });
-const glideTo = x => { tgt = Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)); if (!anim) anim = requestAnimationFrame(glide); };
-addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key === "ArrowRight") glideTo((tgt ?? street.scrollLeft) + 320); if (e.key === "ArrowLeft") glideTo((tgt ?? street.scrollLeft) - 320); });
+const glideTo = x => { if (lenis) { lenis.scrollTo(Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)), { duration: 1.4, easing: t => 1 - (1 - t) ** 4 }); return; } tgt = Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)); if (!anim) anim = requestAnimationFrame(glide); };
+addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const x = lenis ? lenis.targetScroll : (tgt ?? street.scrollLeft), pts = snapPoints();
+  const n = e.key === "ArrowRight" ? pts.find(p => p > x + 8) : [...pts].reverse().find(p => p < x - 8); glideTo(n ?? x); });
 $("toFree").addEventListener("click", () => { const f = $("free"); glideTo(f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2); });
 
 const sky = $("sky"), cityL = $("cityL");
@@ -509,7 +574,7 @@ function parallax() { const x = street.scrollLeft, fg = $("fg");
   sky.style.transform = `translate3d(${-Math.min(x * .05, innerWidth * .35).toFixed(1)}px,0,0)`;
   cityL.style.transform = `translate3d(${(-x * .2).toFixed(1)}px,0,0)`;
   if (fg) fg.style.transform = `translate3d(${(-x * FGK).toFixed(1)}px,0,0)`;
-  $("hint").classList.toggle("off", x > 60); }
+  $("hint").classList.toggle("off", x > 60); mapSync(); }
 let raf = 0;
 street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; parallax(); }); }, { passive: true });
 $("logo").addEventListener("click", e => { e.preventDefault(); glideTo(0); });
@@ -526,10 +591,184 @@ function openProject(k) {
   pm.classList.toggle("tall", !!p.full); pm.classList.add("on");
   history.replaceState(null, "", "#" + k);
 }
-function closeProject() { pm.classList.remove("on"); pmv.pause(); pmv.removeAttribute("src"); pmv.load(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
+function closeProject() { const was = pm.classList.contains("on"); pm.classList.remove("on"); if (was) flyOut(); pmv.pause(); pmv.removeAttribute("src"); pmv.load(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
 $("pm-x").addEventListener("click", closeProject);
 pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
+
+/* ---------- stage 3: motion (GSAP + ScrollTrigger + Lenis, vendored) ---------- */
+let lenis = null, M = null;
+const finePointer = matchMedia("(pointer: fine)").matches;
+const words = s => s.split(" ").map(w => `<span class="w"><i>${w}</i></span>`).join(" ");
+const shopName = sh => sh.dataset.n || "";
+
+/* minimap: tiny copies of the houses; the frame shows what is on screen */
+function minimap() {
+  let m = $("mmap");
+  if (!m) { m = document.createElement("nav"); m.className = "mmap"; m.id = "mmap"; document.body.appendChild(m); }
+  m.setAttribute("aria-label", { ru: "Карта улицы", uz: "Ko‘cha xaritasi", en: "Street map" }[lang]);
+  const W = track.scrollWidth, L = Math.min(560, innerWidth * .86) - 20, k = L / W, H = m.clientHeight - 12;
+  const maxH = Math.max(...[...track.querySelectorAll(".shop")].map(s => s.offsetHeight));
+  let h = `<div class="rail" style="width:${L.toFixed(0)}px">`;
+  track.querySelectorAll(".shop").forEach((sh, i) => {
+    const hs = H * sh.offsetHeight / maxH;
+    h += `<button data-i="${i}" aria-label="${shopName(sh)}" style="left:${(sh.offsetLeft * k).toFixed(1)}px;width:${(sh.offsetWidth * k).toFixed(1)}px;height:${hs.toFixed(1)}px"><img src="media/street/h-${sh.dataset.key}.webp" alt=""></button>`; });
+  h += `<i class="vw" id="mvw" style="width:${(innerWidth * k).toFixed(1)}px"></i><span class="tl" id="mtl"></span></div>`;
+  m.innerHTML = h; m.dataset.k = k;
+  const tl = $("mtl");
+  m.querySelectorAll("button").forEach(b => {
+    const sh = track.querySelectorAll(".shop")[b.dataset.i];
+    b.addEventListener("click", () => glideTo(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2));
+    b.addEventListener("pointerenter", () => { tl.textContent = b.getAttribute("aria-label"); tl.style.left = (b.offsetLeft + b.offsetWidth / 2) + "px"; tl.classList.add("on"); });
+    b.addEventListener("pointerleave", () => tl.classList.remove("on"));
+  });
+  mapSync();
+}
+function mapSync() {
+  const m = $("mmap"), v = $("mvw"); if (!m || !v) return;
+  const k = +m.dataset.k, x = street.scrollLeft, c = x + innerWidth / 2;
+  v.style.transform = `translateX(${(x * k).toFixed(1)}px)`;
+  m.querySelectorAll("button").forEach((b, i) => { const sh = track.querySelectorAll(".shop")[i]; b.classList.toggle("on", c > sh.offsetLeft && c < sh.offsetLeft + sh.offsetWidth); });
+}
+
+/* snap: when the street comes to rest near a house, settle it in the middle */
+function snapPoints() {
+  const pts = [0];
+  track.querySelectorAll(".shop").forEach(sh => { if (sh.offsetWidth < innerWidth * .95) pts.push(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2); });
+  pts.push(street.scrollWidth - street.clientWidth);
+  return pts;
+}
+let snapT = 0, snapping = false;
+function trySnap() {
+  if (!lenis || pm.classList.contains("on")) return;
+  if (lenis.isScrolling) { snapT = setTimeout(trySnap, 120); return; }
+  const x = street.scrollLeft; let best = null, bd = Infinity;
+  snapPoints().forEach(p => { const d = Math.abs(p - x); if (d < bd) { bd = d; best = p; } });
+  if (best === null || bd < 3 || bd > innerWidth * .22) return;
+  snapping = true; lenis.scrollTo(best, { duration: .9, easing: t => 1 - (1 - t) ** 3, onComplete: () => snapping = false });
+}
+
+/* furin chime when the pointer comes to a house (only with sound on) */
+let lastFurin = 0;
+function furin() {
+  if (!sfx.on || performance.now() - lastFurin < 700) return; lastFurin = performance.now();
+  sfx.furin();
+}
+
+/* fly into the window, then open the project; fly back out on close */
+let flyBack = null;
+function flyInto(win, k) {
+  if (reduceMotion || !window.gsap) return openProject(k);
+  const r = win.getBoundingClientRect(), tr = track.getBoundingClientRect();
+  const ox = r.left + r.width / 2 - tr.left, oy = r.top + r.height / 2 - tr.top;
+  const s = Math.min(7, Math.min(innerWidth / r.width, innerHeight / r.height) * .85);
+  lenis && lenis.stop(); flyBack = { ox, oy, s };
+  gsap.timeline({ onComplete() { openProject(k); gsap.set(track, { clearProps: "transform" }); gsap.set([sky, cityL], { opacity: 1 }); gsap.to(".flash", { opacity: 0, duration: .45, delay: .1 }); } })
+    .to(track, { scale: s, transformOrigin: `${ox}px ${oy}px`, duration: .9, ease: "power3.inOut" })
+    .to([sky, cityL], { opacity: .35, duration: .9, ease: "power2.in" }, 0)
+    .to(".flash", { opacity: 1, duration: .28, ease: "power1.in" }, .66);
+}
+function flyOut() {
+  lenis && lenis.start();
+  if (!flyBack || reduceMotion || !window.gsap) return;
+  const { ox, oy, s } = flyBack; flyBack = null;
+  gsap.fromTo(track, { scale: s * .6, transformOrigin: `${ox}px ${oy}px` }, { scale: 1, duration: .8, ease: "power3.out", clearProps: "transform" });
+}
+
+function initMotion() {
+  const G = window.gsap, ST = window.ScrollTrigger, html = document.documentElement;
+  if (!G || !ST || reduceMotion) { html.classList.remove("pre"); M = { rebuild() { minimap(); } }; M.rebuild(); return; }
+  G.registerPlugin(ST);
+  if (window.Lenis) {
+    lenis = new Lenis({ wrapper: street, content: track, orientation: "horizontal", gestureOrientation: "both", lerp: .085, wheelMultiplier: 1.1, smoothWheel: true });
+    lenis.on("scroll", () => { ST.update(); parallax(); if (!snapping) { clearTimeout(snapT); snapT = setTimeout(trySnap, 180); } });
+    G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
+  }
+  document.body.insertAdjacentHTML("beforeend", '<div class="flash" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>' + (finePointer ? '<div class="cur" aria-hidden="true"></div>' : ""));
+
+  /* cursor ring */
+  const cur = document.querySelector(".cur");
+  if (cur) {
+    const qx = G.quickTo(cur, "x", { duration: .35, ease: "power3" }), qy = G.quickTo(cur, "y", { duration: .35, ease: "power3" });
+    addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; cur.classList.add("show"); qx(e.clientX); qy(e.clientY);
+      cur.classList.toggle("big", !!e.target.closest?.("a, button, .win, [role=button]")); });
+    document.addEventListener("pointerleave", () => cur.classList.remove("show"));
+    addEventListener("pointerdown", () => cur.classList.add("down")); addEventListener("pointerup", () => cur.classList.remove("down"));
+  }
+
+  /* magnetic buttons */
+  const MAG = ".pill, .langs, .go-on, .finale .end a, .vacant a";
+  let mag = null;
+  const release = el => G.to(el, { x: 0, y: 0, duration: .8, ease: "elastic.out(1, .4)" });
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.target.closest?.(MAG); if (mag && mag !== el) release(mag); mag = el; if (!el) return;
+    const r = el.getBoundingClientRect(); G.to(el, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: "power3.out" });
+  });
+
+  /* idle: a neon sign buzzes now and then; a shooting star crosses the sky */
+  (function buzz() {
+    const ns = [...track.querySelectorAll(".tate.neon, .s-techgear .sign b, .s-lab .sign b")].filter(n => { const r = n.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; });
+    const n = ns[Math.random() * ns.length | 0];
+    if (n) G.timeline().to(n, { opacity: .25, duration: .05 }).to(n, { opacity: 1, duration: .04 }).to(n, { opacity: .4, duration: .06, delay: .08 }).to(n, { opacity: 1, duration: .12 });
+    G.delayedCall(2.5 + Math.random() * 4, buzz);
+  })();
+  (function star() {
+    const s = document.querySelector(".shoot"), x = innerWidth * (.15 + Math.random() * .6), y = innerHeight * (.05 + Math.random() * .2);
+    G.set(s, { x, y, rotation: 18, opacity: 0 }); G.to(s, { keyframes: [{ opacity: 1, duration: .12 }, { x: x + 300, y: y + 98, opacity: 0, duration: .75, ease: "power1.in" }] });
+    G.delayedCall(9 + Math.random() * 9, star);
+  })();
+
+  /* hover spotlight + furin */
+  track.addEventListener("pointerover", e => { const sh = e.target.closest(".shop"); if (!sh || sh.classList.contains("hot")) return;
+    track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); sh.classList.add("hot"); track.classList.add("spot"); furin(); });
+  track.addEventListener("pointerleave", () => { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); });
+  track.addEventListener("pointerover", e => { if (!e.target.closest(".shop")) { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); } });
+
+  M = {
+    ctx: null,
+    rebuild() {
+      if (this.ctx) this.ctx.revert();
+      this.ctx = G.context(() => this.make());
+      if (lenis) lenis.resize(); minimap(); ST.refresh();
+    },
+    make() {
+      const sc = { scroller: street, horizontal: true };
+      /* lights come on as a house walks into the middle */
+      track.querySelectorAll(".shop").forEach(sh => {
+        G.fromTo(sh.querySelector(".house"), { filter: "brightness(.42) saturate(.7)" }, { filter: "brightness(1) saturate(1)", ease: "none",
+          scrollTrigger: { ...sc, trigger: sh, start: "left right", end: "center 62%", scrub: .4 } });
+      });
+      /* torii finale */
+      const fin = track.querySelector(".finale");
+      if (fin) {
+        if (!fin.querySelector(".halo")) fin.insertAdjacentHTML("afterbegin", '<i class="halo"></i>');
+        G.fromTo(fin.querySelector(".torii"), { filter: "brightness(.45) drop-shadow(0 0 0 #e5483b00)" }, { filter: "brightness(1.08) drop-shadow(0 0 40px #e5483b88)", ease: "none",
+          scrollTrigger: { ...sc, trigger: fin, start: "left right", end: "center 55%", scrub: .5 } });
+        G.fromTo(fin.querySelector(".halo"), { opacity: 0, scale: .6 }, { opacity: 1, scale: 1.15, ease: "none", scrollTrigger: { ...sc, trigger: fin, start: "left 80%", end: "center 50%", scrub: .5 } });
+        G.from(fin.querySelectorAll(".end .w i"), { yPercent: 110, duration: .9, stagger: .07, ease: "power4.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 85%", toggleActions: "play none none reverse" } });
+        G.from(fin.querySelector(".end a"), { y: 24, opacity: 0, duration: .7, ease: "power3.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 80%", toggleActions: "play none none reverse" } });
+      }
+    }
+  };
+  M.rebuild();
+
+  /* intro */
+  html.classList.remove("pre");
+  const first = [...track.querySelectorAll(".shop")].filter(s => s.getBoundingClientRect().left < innerWidth);
+  const fgFirst = [...document.querySelectorAll(".fg img")].filter(i => i.getBoundingClientRect().left < innerWidth);
+  G.timeline({ defaults: { ease: "power3.out" } })
+    .from(sky, { opacity: 0, duration: 1.6, ease: "power2.out" })
+    .from(cityL, { yPercent: 35, opacity: 0, duration: 1.5 }, .15)
+    .from(".intro h1 .w i", { yPercent: 115, duration: 1, stagger: .07, ease: "power4.out" }, .35)
+    .from(".intro p, .go-on", { y: 22, opacity: 0, duration: .8, stagger: .1 }, .95)
+    .from(first, { y: 90, opacity: 0, duration: 1.2, stagger: .14 }, .55)
+    .from(fgFirst, { y: 60, opacity: 0, duration: 1.1, stagger: .1 }, .8)
+    .from(".nobori", { y: -50, opacity: 0, rotation: -5, duration: 1, ease: "back.out(1.7)" }, 1.15)
+    .from("header .logo, header .hr > *", { y: -18, opacity: 0, duration: .6, stagger: .06 }, 1.2)
+    .from("#mmap, #hint", { y: 20, opacity: 0, duration: .7, stagger: .1 }, 1.5);
+}
+document.addEventListener("DOMContentLoaded", initMotion);
 
 render();
 const k0 = location.hash.slice(1); if (k0 && proj(k0)) { const w = track.querySelector(`.win[data-k="${k0}"]`); w && w.scrollIntoView({ inline: "center", block: "nearest" }); openProject(k0); }

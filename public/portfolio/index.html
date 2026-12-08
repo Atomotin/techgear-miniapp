@@ -47,6 +47,7 @@
   h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -.03em; }
   em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; padding-right: .04em; }
   :lang(ru) em { font-weight: 500; font-size: 1.06em; line-height: 0; }
+  .nw { white-space: nowrap; }
   .hero h1 em { white-space: nowrap; }
 
   /* header: clear over the hero, glass once you scroll */
@@ -356,7 +357,7 @@
 <main id="top">
   <section class="hero">
     <div class="wrap hero-in">
-      <h1 data-i="h1" data-html>Делаю сайты, магазины в Telegram и видео <em>для бизнеса</em></h1>
+      <h1 data-i="h1" data-html>Веб-сайты, Telegram-боты, <span class='nw'>монтаж —</span> всё <em>для вашего бизнеса</em></h1>
       <p class="kicker" data-i="kicker">Сайты · Монтаж · Боты</p>
       <div class="status"><i></i><span data-i="status">Беру новые проекты</span></div>
       <div class="hero-cta"><a class="pill-btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span data-i="write">Написать в Telegram</span></a></div>
@@ -417,7 +418,7 @@
 const T = {
  ru: {
   nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
-  h1:"Делаю сайты, магазины в Telegram и видео <em>для бизнеса</em>",
+  h1:"Веб-сайты, Telegram-боты, <span class='nw'>монтаж —</span> всё <em>для вашего бизнеса</em>",
   status:"Беру новые проекты", write:"Написать в Telegram",
   tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"<em>Работы</em>", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я <em>делаю</em>", svc_n:"услуг", how_h:"Как работаем",
   c_h:"Напишите мне, обсудим <em>ваш проект</em>", phone:"Телефон", made:"Сделано вручную",
@@ -451,7 +452,7 @@ const T = {
  },
  en: {
   nav_work:"Work", nav_services:"Services", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
-  h1:"I build websites, Telegram stores and videos <em>for business</em>",
+  h1:"Websites, Telegram bots, video <span class='nw'>editing —</span> everything <em>for your business</em>",
   status:"Available for new projects", write:"Message on Telegram",
   tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"<em>Work</em>", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I <em>do</em>", svc_n:"services", how_h:"How we work",
   c_h:"Message me and we'll talk about <em>your project</em>", phone:"Phone", made:"Handmade",
@@ -485,7 +486,7 @@ const T = {
  },
  uz: {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
-  h1:"<em>Biznes uchun</em> saytlar, Telegram do‘konlar va videolar qilaman",
+  h1:"Veb-saytlar, Telegram-botlar, <span class='nw'>montaj —</span> <em>biznesingiz uchun</em> hammasi",
   status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
   tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"<em>Ishlar</em>", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima <em>qilaman</em>", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
   c_h:"Menga yozing, <em>loyihangizni</em> gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",

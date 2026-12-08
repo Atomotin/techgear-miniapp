@@ -876,8 +876,9 @@ void main(){
   // pose per section: [x offset, angle, bend, width, brightness]
   const POSES = [[".hero", [.24, -.5, .12, .19, 1]], ["#work", [-.05, .3, .22, .24, .45]], ["#free", [.6, -.25, .1, .18, .75]],
                  ["#services", [-.5, .45, .16, .22, .6]], ["#contact", [.55, -.65, .14, .21, .62]], ["footer", [0, .05, .2, .3, .55]]];
-  const MOB = mobile ? [.3, .75, .9, 1.25, 1.05] : [1, 1, 1, 1, 1];   // phones: closer to the centre, wider, a bit brighter
+  const MOB = mobile ? [.3, .75, .9, .8, 1.05] : [1, 1, 1, 1, 1];   // phones: closer to the centre, wider, a bit brighter
   // on a phone the stream sits right behind cards and contact rows: below the hero it glows quieter so text stays clean
+  const SW = mobile ? [.26, .25] : [.55, .3];   // swing: how far to each side, how much it tilts
   if (mobile) [1, .5, .55, .5, .42, .4].forEach((b, i) => POSES[i][1][4] = b);
   const els = POSES.map(([q]) => document.querySelector(q));
   const dpr = Math.min(devicePixelRatio || 1, 1.5), scale = mobile ? .6 : .9;   // fine fibres need a sharper buffer than before
@@ -896,7 +897,12 @@ void main(){
     let t = i < n - 1 ? (c - mids[i]) / Math.max(mids[i + 1] - mids[i], 1) : 0;
     t = Math.min(Math.max(t, 0), 1); t = t * t * (3 - 2 * t);
     const a = POSES[i][1], b = POSES[Math.min(i + 1, n - 1)][1];
-    return a.map((v, k) => (v + (b[k] - v) * t) * MOB[k]);
+    const r = a.map((v, k) => (v + (b[k] - v) * t) * MOB[k]);
+    // zigzag: every ~1.1 screens of scroll the stream swings right -> left -> right, leaning the way it travels
+    const ph = Math.PI * scrollY / (vh * 1.1);
+    r[0] = Math.cos(ph) * SW[0];
+    r[1] += Math.sin(ph) * SW[1];
+    return r;
   }
   const pm = document.getElementById("pmodal");
   let time = 14, pose, flow = 0, mx = -9, my = -9, tmx = mx, tmy = my, raf = 0, last = 0;   // cursor starts far away: no push until it moves

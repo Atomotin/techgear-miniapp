@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101216">
+<meta name="theme-color" content="#f4f1ea">
+<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#101216";}}catch(e){}</script>
 <title>asror.dev — сайты, монтаж, боты</title>
 <meta name="description" content="Сайты, магазины в Telegram, боты и видеомонтаж для бизнеса.">
 <meta property="og:type" content="website">
@@ -21,11 +22,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* theme "Night": dark asphalt + lantern amber, same mood as the night street */
-    --bg: #101216; --ink: #ece7de; --muted: #9a958c; --line: #2a2e36; --card: #171a20;
-    --accent: #f2a541; --accent-ink: #141210; --contact-bg: #f2a541; --contact-ink: #141210;
+    /* default theme "Day": warm paper + the same lantern amber */
+    --bg: #f4f1ea; --ink: #17181c; --muted: #66625b; --line: #ddd7cb; --card: #fbfaf6;
+    --accent: #f2a541; --accent-ink: #141210; --accent-text: #a35407; --contact-bg: #f2a541; --contact-ink: #141210;
     --f-display: "Unbounded", "Manrope", system-ui, sans-serif; --f-text: "Manrope", system-ui, sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
+  }
+  /* theme "Night": dark asphalt + lantern amber, same mood as the night street */
+  html[data-theme="dark"] {
+    --bg: #101216; --ink: #ece7de; --muted: #9a958c; --line: #2a2e36; --card: #171a20;
+    --accent-text: #f2a541; color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -43,6 +49,11 @@
   nav { display: flex; gap: 26px; align-items: center; }
   nav a { text-decoration: none; font-size: 15px; color: var(--muted); }
   nav a:hover { color: var(--ink); }
+  .theme-t { width: 36px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; transition: border-color .2s; }
+  .theme-t:hover { border-color: var(--accent); }
+  .theme-t svg { width: 17px; height: 17px; }
+  .theme-t .sun, html[data-theme="dark"] .theme-t .moon { display: none; }
+  html[data-theme="dark"] .theme-t .sun { display: block; }
   .langs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .langs button { border: 0; background: transparent; font: 500 12px var(--f-text); padding: 7px 10px; cursor: pointer; color: var(--muted); }
   .langs button.on { background: var(--ink); color: var(--bg); }
@@ -89,7 +100,7 @@
   /* category tabs */
   .ptabs { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin: -14px 0 36px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px #0009; }
   .ptabs button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; font: 600 16px var(--f-text); color: var(--muted); padding: 12px 22px; border-radius: 999px; display: flex; align-items: center; gap: 10px; transition: color .3s; }
-  .ptabs button.on { color: #fff; }
+  .ptabs button.on { color: var(--accent-ink); }
   .ptabs button sup { font: 500 11px var(--f-text); opacity: .7; }
   .ptabs .pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 10px 26px -10px var(--accent); transition: transform .55s cubic-bezier(.3,1.35,.4,1), width .55s cubic-bezier(.3,1.35,.4,1); }
   /* video tab: justified rows, each card as wide as its video is */
@@ -107,11 +118,11 @@
   .pcard:hover .vid, .pcard:focus-visible .vid { transform: translateY(-4px); box-shadow: 0 24px 50px -24px #000a, 0 0 0 1px var(--accent); }
   .pcard .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
   .pcard h4 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; transition: color .2s; }
-  .pcard:hover h4 { color: var(--accent); }
+  .pcard:hover h4 { color: var(--accent-text); }
   .pcard .t { font: 500 13px var(--f-text); color: var(--muted); white-space: nowrap; }
   .pcard .open { display: inline-block; margin-top: 6px; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); }
-  .pcard .open:hover { color: var(--accent); }
-  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font: 600 10px var(--f-text); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 5px; }
+  .pcard .open:hover { color: var(--accent-text); }
+  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font: 600 10px var(--f-text); color: var(--accent-text); border: 1px solid var(--accent-text); border-radius: 4px; padding: 2px 5px; }
   .pmodal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: rgba(6,7,9,.72); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .pmodal.on { opacity: 1; pointer-events: auto; }
   .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: var(--card); border-radius: 20px; box-shadow: 0 40px 100px -30px #000a; transform: translateY(24px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.15); }
@@ -122,18 +133,18 @@
   .pbox h3 { font-size: 32px; letter-spacing: -.03em; }
   .pbox p { color: var(--muted); margin: 10px 0 22px; max-width: 60ch; }
   .pbox .acts { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-  .pbox .go { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 20px; }
+  .pbox .go { background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 20px; }
   .pbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fffe; font-size: 22px; cursor: pointer; z-index: 2; }
 
   /* free week offer */
   .offer { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -36px #f2a54155; }
-  .offer .tagf { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
+  .offer .tagf { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
   .offer h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 16px 0 12px; }
   .offer p { color: var(--muted); }
   .offer ol { list-style: none; counter-reset: o; display: grid; gap: 14px; }
   .offer li { counter-increment: o; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font-size: 17px; }
-  .offer li::before { content: counter(o); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-weight: 800; }
-  .offer .go { display: inline-flex; margin-top: 24px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px 22px; transition: transform .2s, box-shadow .2s; }
+  .offer li::before { content: counter(o); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); font-weight: 800; }
+  .offer .go { display: inline-flex; margin-top: 24px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px 22px; transition: transform .2s, box-shadow .2s; }
   .offer .go:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px var(--accent); }
 
   /* services */
@@ -143,7 +154,7 @@
   .svc-tog i::before, .svc-tog i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
   .svc-tog i::after { transform: translate(-50%, -50%) rotate(90deg); }
   .svc-tog:hover i { background: var(--ink); color: var(--bg); }
-  .svc-tog[aria-expanded="true"] i { transform: rotate(135deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+  .svc-tog[aria-expanded="true"] i { transform: rotate(135deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .svc-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.16,1,.3,1); }
   .svc-wrap > div { overflow: hidden; min-height: 0; }
   .svc-wrap.open { grid-template-rows: 1fr; }
@@ -153,13 +164,13 @@
   .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .svc div { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
   .svc div:hover { background: var(--card); }
-  .svc .k { font: 500 12px var(--f-text); color: var(--accent); }
+  .svc .k { font: 500 12px var(--f-text); color: var(--accent-text); }
   .svc h5 { font-size: 21px; letter-spacing: -.02em; margin: 12px 0 4px; }
   .svc p { font-size: 15px; color: var(--muted); }
 
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
   .steps div { border-top: 2px solid var(--ink); padding-top: 18px; }
-  .steps div::before { counter-increment: s; content: "0" counter(s); font: 500 13px var(--f-text); color: var(--accent); }
+  .steps div::before { counter-increment: s; content: "0" counter(s); font: 500 13px var(--f-text); color: var(--accent-text); }
   .steps h5 { font-size: 22px; margin: 10px 0 8px; letter-spacing: -.02em; }
   .steps p { color: var(--muted); font-size: 15px; }
 
@@ -251,6 +262,7 @@
     <a href="#services" data-i="nav_services">Услуги</a>
     <a href="#contact" data-i="nav_contact">Контакты</a>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
+    <button class="theme-t" id="theme-t" type="button" aria-label="Ночной режим"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </nav>
 </div></header>
 
@@ -439,8 +451,19 @@ function render() {
   document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
   moveTabPill(); tabCounts();
   try { localStorage.setItem("lang", lang); } catch(e) {}
+  if (document.getElementById("theme-t")) themeLabel();
 }
 document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
+const THEME_L = { ru: ["Ночной режим", "Светлый режим"], uz: ["Tungi rejim", "Kunduzgi rejim"], en: ["Dark mode", "Light mode"] };
+function themeLabel() { const d = document.documentElement.dataset.theme === "dark"; document.getElementById("theme-t").setAttribute("aria-label", (THEME_L[lang] || THEME_L.ru)[d ? 1 : 0]); }
+document.getElementById("theme-t").addEventListener("click", () => {
+  const d = document.documentElement.dataset.theme !== "dark";
+  if (d) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  document.querySelector('meta[name="theme-color"]').content = d ? "#101216" : "#f4f1ea";
+  try { localStorage.setItem("theme", d ? "dark" : "light"); } catch(e) {}
+  themeLabel();
+});
+themeLabel();
 
 // projects grid with category tabs (sites / video)
 let ptab = "web";

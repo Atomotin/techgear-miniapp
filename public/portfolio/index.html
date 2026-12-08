@@ -174,17 +174,6 @@
   /* mobile sticky CTA */
   .mcta { display: none; }
 
-  /* other portfolio versions */
-  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .vcard { display: block; text-decoration: none; }
-  .vcard .vid { aspect-ratio: 2 / 1; border-radius: 14px; background: #1b1626 center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
-  .vcard:hover .vid, .vcard:focus-visible .vid { transform: translateY(-4px); box-shadow: 0 24px 50px -24px #2a1f3d88, 0 0 0 1px var(--accent); }
-  .vcard .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
-  .vcard h4 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; transition: color .2s; }
-  .vcard:hover h4 { color: var(--accent); }
-  .vcard .t { font: 500 11px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-  .vcard p { color: var(--muted); font-size: 15px; margin-top: 4px; }
-  @media (max-width: 900px) { .vgrid { grid-template-columns: 1fr; gap: 26px; } .vcard h4 { font-size: 19px; } }
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -257,7 +246,6 @@
   <a class="logo" href="#top">asror<span>.</span>dev</a>
   <nav>
     <a href="#work" data-i="nav_work">Проекты</a>
-    <a href="#versions" data-i="nav_versions">Портфолио</a>
     <a href="#services" data-i="nav_services">Услуги</a>
     <a href="#contact" data-i="nav_contact">Контакты</a>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
@@ -298,15 +286,6 @@
   </section>
 
 
-  <section class="wrap" id="versions">
-    <div class="sec-head"><h2 data-i="ver_h">Другие мои портфолио</h2><span class="mono" data-i="ver_hint">Тот же я — три разные идеи</span></div>
-    <div class="vgrid reveal">
-      <a class="vcard" href="/portfolio/street/"><div class="vid" style="background-image:url(/portfolio/media/versions/street.webp)"></div><div class="row"><h4 data-i="v_street">Ночная улица</h4><span class="t">2D · GSAP</span></div><p data-i="v_street_p">Японская улица: каждый проект — свой дом с видео в витрине.</p></a>
-      <a class="vcard" data-ext="https://asror-space.vercel.app" href="https://asror-space.vercel.app/ru/" target="_blank" rel="noopener"><div class="vid" style="background-image:url(/portfolio/media/versions/space.webp)"></div><div class="row"><h4 data-i="v_space">Космос</h4><span class="t">3D · Three.js</span></div><p data-i="v_space_p">Солнечная система: проекты летают по орбитам.</p></a>
-      <a class="vcard" data-ext="https://asror-folio.vercel.app" href="https://asror-folio.vercel.app/ru/" target="_blank" rel="noopener"><div class="vid" style="background-image:url(/portfolio/media/versions/scenes.webp)"></div><div class="row"><h4 data-i="v_scenes">Сцены</h4><span class="t">Scroll · GSAP</span></div><p data-i="v_scenes_p">Каждый проект — отдельная сцена при прокрутке.</p></a>
-    </div>
-  </section>
-
   <section class="wrap" id="services">
     <button class="svc-tog" id="svc-tog" type="button" aria-expanded="false" aria-controls="svc-wrap"><span data-i="svc_h">Что я делаю</span><span class="mono" id="svc-n"></span><i></i></button>
     <div class="svc-wrap" id="svc-wrap"><div><div class="svc" id="svc"></div></div></div>
@@ -342,7 +321,7 @@ const T = {
   nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
   h1:"<em>Сайты</em>, <em>монтаж</em> и всё, что нужно вашему бизнесу",
   status:"Беру новые проекты", write:"Написать в Telegram",
-  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", nav_versions:"Версии", ver_h:"Другие мои портфолио", ver_hint:"Тот же я — три разные идеи", v_street:"Ночная улица", v_street_p:"Японская улица: каждый проект — свой дом с видео в витрине.", v_space:"Космос", v_space_p:"Солнечная система: проекты летают по орбитам.", v_scenes:"Сцены", v_scenes_p:"Каждый проект — отдельная сцена при прокрутке.", svc_n:"услуг", how_h:"Как работаем",
+  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", svc_n:"услуг", how_h:"Как работаем",
   c_h:"Напишите мне — обсудим ваш проект", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
@@ -356,6 +335,9 @@ const T = {
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Сайт цветочного магазина: 3D-роза, букеты с ценами, заказ в Telegram или Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Сайт магазина серебра: 3D-кольцо, каталог, подбор размера, заказ в Telegram." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Сайт магазина одежды: образы листаются свайпом, корзина, подбор размера, заказ в Telegram." },
+   { name:"Ночная улица", key:"street", tag:"Web · GSAP", client:false, url:"/portfolio/street/", code:false, desc:"Интерактивный сайт в виде ночной японской улицы: каждый проект — свой дом, видео играет в витрине, плавная прокрутка и анимации." },
+   { name:"Космос", key:"space", tag:"Web · Three.js", client:false, url:"https://asror-space.vercel.app/ru/", code:false, desc:"3D-сайт в виде солнечной системы: проекты — планеты на орбитах, нажимаете на планету — открывается проект." },
+   { name:"Сцены", key:"scenes", tag:"Web · GSAP", client:false, url:"https://asror-folio.vercel.app/ru/", code:false, desc:"Сайт из сцен: при прокрутке каждый проект выезжает отдельной сценой с ноутбуком, телефоном и 3D-предметами." },
    { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Бот для барбершопа: клиент выбирает мастера и время, потом получает напоминание." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня и разбор каждого ответа." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов: аккаунты, загрузка и скачивание." },
@@ -369,7 +351,7 @@ const T = {
   nav_work:"Work", nav_services:"Services", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
   h1:"<em>Websites</em>, <em>video</em> editing and everything your business needs",
   status:"Available for new projects", write:"Message on Telegram",
-  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", nav_versions:"Versions", ver_h:"My other portfolios", ver_hint:"Same me — three different ideas", v_street:"Night street", v_street_p:"A Japanese street: every project is its own house with a video in the window.", v_space:"Space", v_space_p:"A solar system where projects fly on orbits.", v_scenes:"Scenes", v_scenes_p:"Every project is its own scene as you scroll.", svc_n:"services", how_h:"How we work",
+  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", svc_n:"services", how_h:"How we work",
   c_h:"Message me — let’s talk about your project", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works, then decide.", of_go:"I want a free week",
@@ -383,6 +365,9 @@ const T = {
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop website: a 3D rose, bouquets with prices, ordering via Telegram or Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Silver jewelry store: a 3D ring, a catalog, a ring size finder, ordering via Telegram." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Clothing store website: swipe through looks, a bag, a size finder, ordering via Telegram." },
+   { name:"Night Street", key:"street", tag:"Web · GSAP", client:false, url:"/portfolio/street/", code:false, desc:"An interactive website shaped as a Japanese night street: every project is its own house, a video plays in the window, smooth scroll and animations." },
+   { name:"Space", key:"space", tag:"Web · Three.js", client:false, url:"https://asror-space.vercel.app/en/", code:false, desc:"A 3D website shaped as a solar system: projects are planets on orbits, click a planet to open the project." },
+   { name:"Scenes", key:"scenes", tag:"Web · GSAP", client:false, url:"https://asror-folio.vercel.app/en/", code:false, desc:"A website made of scenes: as you scroll, each project slides in as its own scene with a laptop, a phone and 3D objects." },
    { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop bot: customers pick a barber and time, then get a reminder." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test and feedback on every answer." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud: accounts, upload and download." },
@@ -396,7 +381,7 @@ const T = {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
   h1:"<em>Saytlar</em>, <em>montaj</em> va biznesingizga kerak bo‘lgan hamma narsa",
   status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
-  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", nav_versions:"Versiyalar", ver_h:"Boshqa portfoliolarim", ver_hint:"Men o‘sha — uch xil g‘oya", v_street:"Tungi ko‘cha", v_street_p:"Yapon ko‘chasi: har bir loyiha — vitrinasida videosi bor alohida uy.", v_space:"Kosmos", v_space_p:"Quyosh tizimi: loyihalar orbitalarda uchadi.", v_scenes:"Sahnalar", v_scenes_p:"Har bir loyiha — aylantirganda alohida sahna.", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
+  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
   c_h:"Menga yozing — loyihangizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
@@ -410,6 +395,9 @@ const T = {
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni sayti: 3D atirgul, narxli guldastalar, Telegram yoki Direct orqali buyurtma." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Kumush zargarlik do‘koni: 3D uzuk, katalog, uzuk o‘lchamini aniqlash, Telegram orqali buyurtma." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Kiyim do‘koni sayti: obrazlarni suring, savat, o‘lcham tanlash, Telegram orqali buyurtma." },
+   { name:"Tungi ko‘cha", key:"street", tag:"Web · GSAP", client:false, url:"/portfolio/street/", code:false, desc:"Yapon tungi ko‘chasi ko‘rinishidagi interaktiv sayt: har bir loyiha — alohida uy, vitrinada video, silliq aylantirish va animatsiyalar." },
+   { name:"Kosmos", key:"space", tag:"Web · Three.js", client:false, url:"https://asror-space.vercel.app/uz/", code:false, desc:"Quyosh tizimi ko‘rinishidagi 3D sayt: loyihalar — orbitadagi sayyoralar, sayyorani bosing — loyiha ochiladi." },
+   { name:"Sahnalar", key:"scenes", tag:"Web · GSAP", client:false, url:"https://asror-folio.vercel.app/uz/", code:false, desc:"Sahnalardan iborat sayt: aylantirganda har bir loyiha noutbuk, telefon va 3D buyumlar bilan alohida sahna bo‘lib chiqadi." },
    { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop boti: mijoz ustani va vaqtni tanlaydi, keyin eslatma oladi." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi va har bir javob tahlili." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Fayllar buluti: akkauntlar, yuklash va yuklab olish." },
@@ -436,7 +424,6 @@ function render() {
   document.getElementById("svc-n").textContent = `${t.svc.length} ${t.svc_n}`;
   document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
   document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
-  document.querySelectorAll(".vcard[data-ext]").forEach(a => a.href = a.dataset.ext + "/" + lang + "/");
   moveTabPill(); tabCounts();
   try { localStorage.setItem("lang", lang); } catch(e) {}
 }

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yokocho — японская уличная еда в Ташкенте</title>
+<meta name="description" content="Девять маленьких японских кухонь на одной ночной улице: рамен, суши, якитори, бабл-ти и десерты. Демо-сайт.">
+<meta name="theme-color" content="#1c2142">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asror-dev.vercel.app/demos/yokocho/">
+<meta property="og:title" content="Yokocho — японская уличная еда в Ташкенте">
+<meta property="og:description" content="Рамен, суши, якитори, бабл-ти и десерты на одной ночной улице. Демо-сайт.">
+<meta property="og:image" content="https://asror-dev.vercel.app/demos/yokocho/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asror-dev.vercel.app/demos/yokocho/og.jpg">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%8A%B1%E5%8C%BB%E6%98%A0%E5%83%8F%E5%BA%8A%E5%B1%8B%E6%B0%B7%E5%BA%97%E7%A9%BA%E3%81%8D%E7%A0%94&family=Geologica:wght@400;500;600;700&family=Unbounded:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<script>(function(){var h=document.documentElement,q=location.search,r=matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=full/.test(q),
+m=/[?&]mobile=1/.test(q)||(!/[?&]mobile=0/.test(q)&&matchMedia("(max-width: 768px), (pointer: coarse)").matches);
+h.classList.add(m?"mob":"desk");if(r)h.classList.add("rm");
+window.__vend=new Promise(function(ok){if(r)return ok();h.classList.add("pre");setTimeout(function(){h.classList.remove("pre")},4000);
+var n=0,L=["/portfolio/vendor/gsap.min.js","/portfolio/vendor/ScrollTrigger.min.js","/portfolio/vendor/lenis.min.js"];L.forEach(function(u){var e=document.createElement("script");e.src=u;e.async=false;e.onload=e.onerror=function(){if(++n===L.length)ok()};document.head.appendChild(e)})})})()</script>
+<link rel="preload" as="image" href="/portfolio/media/street/h-techgear-m.webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/portfolio/media/street/h-techgear.webp" media="(min-width: 769px)" fetchpriority="high">
+<style>
+  /* ---------- street v2: photo-real layers ---------- */
+  .sky { position: fixed; inset: 0 auto 0 0; width: 135vw; background: #0b1638 url("/portfolio/media/street/sky.webp") center 30% / cover no-repeat; pointer-events: none; }
+  .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163800 55%, #0b163866 80%, #0b1638 100%); }
+  .cityL { position: fixed; left: 0; bottom: calc(var(--walk) - 1px); width: 600vw; height: 30svh; background: url("/portfolio/media/street/city.webp") 0 100% / auto 100% repeat-x; opacity: .9; pointer-events: none; }
+  .cityL::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163800 30%, #0b163840); }
+
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--walk); background: #0a0d18 url("/portfolio/media/street/asphalt.webp") 0 0 / auto 100% repeat-x; }
+  .ground::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(2.2 * var(--u)); background: linear-gradient(#2a2f40, #1a1d2a 70%, #3b4256 92%, #0d0f18); box-shadow: 0 calc(.6 * var(--u)) calc(1.4 * var(--u)) #0009; z-index: 2; }
+  .ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163855, #0000 40%, #05081266); pointer-events: none; z-index: 1; }
+
+  .shop { position: relative; flex: none; z-index: 2; width: calc(var(--hh) * var(--ar)); height: calc(var(--hh) * (1 - var(--sink))); margin-right: calc(-.4 * var(--u)); }
+  .shop .fr { position: absolute; left: 0; top: 0; width: 100%; height: var(--hh); }
+  .shop .sil { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: none; clip-path: inset(0 0 calc(var(--sink) * 100%) 0); filter: brightness(0); }
+  .shop .hw { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .45s ease; }
+  .shop .house { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 2; clip-path: inset(0 0 calc(var(--sink) * 100%) 0); user-select: none; -webkit-user-drag: none; }
+  .shop .win { position: absolute; z-index: 1; padding: 0; border: 0; background: #120f18; cursor: pointer; overflow: hidden; }
+  .shop .win .fd { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.05) brightness(.96); transition: opacity .3s; }
+  .shop .win::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, #ffffff26 0 14%, #0000 14% 38%, #ffffff10 38% 43%, #0000 43%), radial-gradient(120% 90% at 50% 50%, #0000 60%, #ffc98a33); box-shadow: inset 0 0 calc(2 * var(--u)) #ffc98a55; }
+  .shop .win .tip { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 2; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 9px; border-radius: 8px; background: #15182ce6; opacity: 0; transition: opacity .2s; }
+  .shop .win:hover .tip, .shop .win:focus-visible .tip { opacity: 1; }
+  .shop .win:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+  .shop .sign { position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; line-height: 1; container-type: size; pointer-events: none; }
+  .shop .sign b { font-size: min(62cqh, 15cqw); font-weight: 600; white-space: nowrap; }
+  .shop .sign small { font-size: min(22cqh, 6cqw); margin-top: 6cqh; color: #cfd0dc; white-space: nowrap; }
+  .shop .tate { position: absolute; z-index: 3; writing-mode: vertical-rl; font: 700 calc(2.3 * var(--u)) / 1 "Noto Serif JP", "Yu Mincho", serif; letter-spacing: .12em; padding: calc(.9 * var(--u)) calc(.5 * var(--u)); background: linear-gradient(#2a1d17, #1a120e); border: 1px solid #ffffff1f; border-radius: 3px; box-shadow: 0 calc(.6 * var(--u)) calc(1.6 * var(--u)) #000a; color: var(--tc, #ffc98a); text-shadow: 0 0 calc(.8 * var(--u)) currentColor; pointer-events: none; }
+  .shop .tate.neon { background: #0c0f1ccc; border-color: currentColor; box-shadow: 0 0 calc(1.4 * var(--u)) var(--tc), inset 0 0 calc(.8 * var(--u)) var(--tc); }
+  .shop .plaque { position: absolute; top: calc(100% + 1.4 * var(--u)); left: 0; right: 0; z-index: 3; text-align: center; font-size: 12px; color: #d9d5e4; white-space: nowrap; text-shadow: 0 1px 4px #000; }
+  .shop .plaque em { font-style: normal; color: var(--lit); border: 1px solid #ffd89c88; border-radius: 5px; padding: 0 5px; margin-left: 5px; font-size: 11px; }
+  .shop .rf { position: absolute; left: 0; top: 100%; width: 100%; height: var(--walk); pointer-events: none; z-index: 1; }
+  .shop .rf img { display: block; width: 100%; height: 100%; }
+  .shop .rf { transform: translateY(calc(2.2 * var(--u))); }
+  .shop .cat { position: absolute; z-index: 3; width: calc(4.6 * var(--u)); pointer-events: none; }
+
+  /* brand signs */
+  .s-techgear .sign b { font-family: "Unbounded"; color: #c8ff5a; text-shadow: 0 0 calc(1.4 * var(--u)) #c8ff5aaa; }
+  .s-flowers .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f6d6de; text-shadow: 0 0 calc(1 * var(--u)) #e0637d; font-size: min(70cqh, 17cqw); }
+  .s-medsite .sign b { color: #c62b3a; letter-spacing: .06em; font-weight: 700; }
+  .s-medsite .sign small { color: #6b6f7c; }
+  .s-silver .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #eef0f6; letter-spacing: .06em; text-shadow: 0 0 calc(.8 * var(--u)) #b8c4ff88; font-size: min(70cqh, 20cqw); }
+  .s-studio .sign b { color: #3a1410; letter-spacing: .16em; font-weight: 700; }
+  .s-studio .sign small { color: #6b2a20; }
+  .s-wear .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f1e9dc; letter-spacing: .1em; font-size: min(74cqh, 20cqw); }
+  .s-moonscoop .sign b { color: #f4e6c8; letter-spacing: .08em; font-size: min(46cqh, 11cqw); text-shadow: 0 0 calc(.8 * var(--u)) #ffd89c88; }
+  .s-barber .sign b { color: #f4e8d0; letter-spacing: .12em; font-weight: 700; font-size: min(52cqh, 10cqw); text-shadow: 0 1px 2px #000a; }
+  .s-barber .sign small { color: #e6d6b8; }
+  .s-lab .sign b { font-family: "Unbounded"; color: #8fd8ff; text-shadow: 0 0 calc(1.4 * var(--u)) #8fd8ffaa; }
+  .s-free .sign b { color: #f3e2c2; font-weight: 700; text-shadow: 0 1px 3px #000c; }
+  .s-free .sign small { color: #d8c4a0; }
+  .s-free .win { background: linear-gradient(#ffe7bf, #f6c788); cursor: default; }
+  .vacant { position: absolute; z-index: 3; left: 15%; top: 52%; width: 44%; padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); background: linear-gradient(#fff3dd, #f6d3a0); color: #2a1d10; border-radius: 4px; box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) #000b; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: calc(.6 * var(--u)); }
+  .vacant h2 { font-size: clamp(12px, calc(1.9 * var(--u)), 24px); line-height: 1.1; letter-spacing: -.02em; }
+  .vacant p { font-size: clamp(10px, calc(1.25 * var(--u)), 14px); color: #5a4630; }
+  .vacant a { align-self: flex-start; text-decoration: none; font-weight: 600; font-size: clamp(12px, calc(1.4 * var(--u)), 15px); background: #2a1d10; color: #ffe7bf; border-radius: 9px; padding: calc(.8 * var(--u)) calc(1.3 * var(--u)); }
+
+  /* foreground layer (moves faster than the street) */
+  .fg { position: fixed; left: 0; top: 0; width: 0; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
+  html.moving .sky, html.moving .cityL, html.moving .fg { will-change: transform; }
+  .fg img { position: absolute; display: block; filter: drop-shadow(0 calc(1 * var(--u)) calc(2 * var(--u)) #000a); }
+  .fg .pool { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #ffc98a40, #0000); mix-blend-mode: screen; }
+
+  /* finale: torii and stairs up to the city lights */
+  .finale { position: relative; flex: none; z-index: 2; display: flex; align-items: flex-end; gap: calc(4 * var(--u)); padding: 0 calc(10 * var(--u)) 0 calc(12 * var(--u)); }
+  .finale .torii { display: block; height: 62svh; width: auto; margin-bottom: calc(-1.6 * var(--u)); filter: drop-shadow(0 0 calc(4 * var(--u)) #e5483b44); }
+  .finale .end { align-self: center; width: min(460px, 70vw); padding-bottom: calc(14 * var(--u)); }
+  .finale .end h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -.03em; }
+  .finale .end a { display: inline-block; margin-top: 22px; text-decoration: none; font-weight: 600; background: var(--lit); color: #2a1d10; padding: 13px 20px; border-radius: 12px; }
+
+  .intro { position: relative; }
+  .intro::before { content: ""; position: absolute; z-index: -1; inset: -18% -30% -10% -40%; background: radial-gradient(closest-side, #070b1ee6, #070b1ea6 55%, #070b1e00); pointer-events: none; }
+  .intro h1 { font-size: clamp(48px, 6vw, 96px); text-shadow: 0 2px 30px #000a; }
+  .intro p { text-shadow: 0 1px 12px #000; }
+
+  :root { --u: min(1svh, 1.6vw); --walk: 20svh; --sky1: #161b38; --sky2: #39406e; --sky3: #c48a8a; --ink: #f3efe8; --muted: #b8b6c9; --lit: #ffd89c; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #0b1638; color: var(--ink); font: 400 16px/1.5 "Geologica", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--lit); outline-offset: 3px; }
+
+  /* header */
+  header { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 3vw, 34px); }
+  .logo { font-weight: 700; font-size: 18px; text-decoration: none; }
+  .hr { display: flex; gap: 8px; align-items: center; }
+  .pill { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 13px; border-radius: 10px; background: #ffffff14; border: 1px solid #ffffff26; backdrop-filter: blur(6px); }
+  .pill.free { background: var(--lit); color: #2a1d10; border-color: transparent; cursor: pointer; }
+  .langs { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid #ffffff26; background: #ffffff14; }
+  .langs button { border: 0; background: none; font-size: 12px; font-weight: 500; padding: 8px 9px; cursor: pointer; color: var(--muted); }
+  .langs button.on { background: var(--ink); color: #1b1f3a; }
+
+  /* the street */
+  .street { position: fixed; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .street::-webkit-scrollbar { display: none; }
+  .track { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 0 0 var(--walk) calc(6 * var(--u)); width: max-content; }
+
+  .intro { flex: none; align-self: center; width: min(560px, 82vw); margin: 0 calc(8 * var(--u)) 0 0; padding-bottom: calc(10 * var(--u)); }
+  .intro h1 { font-size: clamp(34px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+  .intro p { color: #dcd8e6; margin-top: 14px; max-width: 40ch; font-size: clamp(15px, 1.4vw, 18px); }
+  .go-on { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 500; color: var(--lit); background: none; border: 0; cursor: pointer; }
+  .go-on svg { animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(6px); } }
+
+  .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--walk) * .4); transform: translateX(-50%); font-size: 13px; color: #e9e4f2; background: #15182cb3; padding: 7px 13px; border-radius: 20px; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
+  .hint.off { opacity: 0; }
+
+  /* project modal */
+  .pmodal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #0d0f20cc; backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .pmodal.on { opacity: 1; pointer-events: auto; }
+  .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: #f6f3ee; color: #16172a; border-radius: 16px; transform: translateY(20px); transition: transform .35s; }
+  .pmodal.on .pbox { transform: none; }
+  .pmodal.tall .pbox { width: min(430px, 100%); }
+  .pbox #pm-i { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #1a1208; }
+  .pbox h4 { margin-top: 4px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8a6a3c; }
+  .pbox .menu { list-style: none; margin: 8px 0 20px; padding: 0; }
+  .pbox .menu li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 11px 0; border-bottom: 1px dashed #d8cbb6; }
+  .pbox .menu b { display: block; font-size: 16px; }
+  .pbox .menu small { color: #6b6253; font-size: 13px; }
+  .pbox .menu span { white-space: nowrap; font-weight: 700; color: #7a3d12; }
+  .intro .note { margin-top: 10px; font-size: 13px; opacity: .6; }
+  .logo span { font-weight: 400; opacity: .7; }
+  @media (max-width: 760px) { .logo span { display: none; } }
+  @media (max-width: 380px) { header { gap: 8px; padding-inline: 12px; } header .hr { gap: 6px; } .pill.tg { padding: 7px 10px; font-size: 13px; } .langs button { padding: 8px 7px; } }
+  .pbox .in { padding: 20px 24px 24px; }
+  .pbox h3 { font-size: 26px; letter-spacing: -.02em; }
+  .pbox p { color: #3d4050; margin: 8px 0 18px; }
+  .pbox .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pbox .go { text-decoration: none; background: #16172a; color: #fff; border-radius: 11px; padding: 11px 16px; font-weight: 600; }
+  .pbox .go.c { background: #e0a050; color: #241708; }
+  .pbox .x { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fffe; color: #16172a; font-size: 22px; cursor: pointer; z-index: 2; }
+  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 11px; font-weight: 600; color: #b0602a; border: 1px solid #b0602a; border-radius: 5px; padding: 1px 6px; }
+  .blink { animation: blink2 1.8s steps(2) infinite; } @keyframes blink2 { 50% { opacity: .15; } }
+  .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .vign { position: fixed; inset: 0; z-index: 59; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 60%, #05061566); }
+  /* petals */
+  .petal { position: fixed; top: -20px; z-index: 6; width: 9px; height: 7px; border-radius: 80% 0 80% 0; background: #f6b9cb; opacity: .85; pointer-events: none; animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-6vw, 55svh) rotate(200deg); } 100% { transform: translate(4vw, 110svh) rotate(420deg); } }
+  html.rm { .petal, .chochin { animation: none; } .petal { display: none; } }
+  /* neon signs flicker on when a shop comes into view */
+  .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: neonOn .95s linear 1; }
+  @keyframes neonOn { 0% { opacity: .12; filter: brightness(.4); } 8% { opacity: 1; filter: brightness(1.5); } 12% { opacity: .2; filter: brightness(.5); } 22% { opacity: 1; filter: brightness(1.3); } 27% { opacity: .35; } 36%, 100% { opacity: 1; filter: none; } }
+  /* sound toggle */
+  .snd { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer; color: var(--ink); }
+  .snd svg { width: 18px; height: 18px; } .snd .on { display: none; } .snd[aria-pressed="true"] .on { display: block; } .snd[aria-pressed="true"] .off { display: none; }
+  .snd[aria-pressed="true"] { background: #ffd89c33; border-color: #ffd89c88; }
+  @media (max-width: 760px) { .snd { width: 32px; height: 32px; } }
+  html.rm { .bikeR { display: none; } .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: none; } }
+
+  /* nobori flag with the free-week offer on the first screen */
+  .nobori { position: absolute; bottom: calc(var(--walk) - .4 * var(--u)); left: calc(6 * var(--u) + min(560px, 82vw) - 12 * var(--u)); width: calc(10.5 * var(--u)); height: calc(33 * var(--u)); z-index: 3; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+  .nobori .pole { position: absolute; left: 0; bottom: 0; width: calc(.7 * var(--u)); height: 100%; background: linear-gradient(90deg, #3a3d52, #1b1d2b); border-radius: 2px; }
+  .nobori .pole::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--u)); width: calc(1.3 * var(--u)); height: calc(1.3 * var(--u)); transform: translateX(-50%); border-radius: 50%; background: #c9a25a; }
+  .nobori .bar { position: absolute; left: 0; top: calc(1 * var(--u)); width: calc(10.2 * var(--u)); height: calc(.5 * var(--u)); background: #1b1d2b; }
+  .nobori .cloth { position: absolute; left: calc(.7 * var(--u)); top: calc(1.5 * var(--u)); width: calc(9.4 * var(--u)); height: calc(27.5 * var(--u)); display: flex; flex-direction: column; align-items: center; padding-top: calc(1.2 * var(--u));
+    background: linear-gradient(90deg, #00000030, #0000 25%, #ffffff14 55%, #0000 75%, #00000026) 0 0 / 200% 100%, #c8323c; border-bottom: calc(.7 * var(--u)) solid #f3e7cf; box-shadow: 0 calc(1 * var(--u)) calc(2.5 * var(--u)) #0007;
+    transform-origin: 0 0; animation: flutter 3.4s ease-in-out infinite, ripple 3.4s linear infinite; }
+  .nobori .kan { flex: none; display: grid; place-items: center; width: calc(5.4 * var(--u)); height: calc(5.4 * var(--u)); border-radius: 50%; background: #f3efe8; color: #c8323c; font: 800 calc(1.9 * var(--u)) / 1 "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif; writing-mode: vertical-rl; letter-spacing: .05em; }
+  .nobori .tx { writing-mode: vertical-rl; text-orientation: sideways; display: flex; flex-direction: column; gap: calc(.8 * var(--u)); margin-top: calc(1.4 * var(--u)); color: #fff4e0; text-align: start; }
+  .nobori .tx b { font-weight: 700; font-size: calc(2.9 * var(--u)); line-height: 1.05; letter-spacing: .03em; white-space: nowrap; }
+  .nobori .tx small { font-size: calc(1.2 * var(--u)); opacity: .85; white-space: nowrap; align-self: flex-start; }
+  .nobori:hover .cloth, .nobori:focus-visible .cloth { background-color: #db3b46; }
+  .nobori::after { content: ""; position: absolute; left: -40%; width: 180%; bottom: calc(-2 * var(--u)); height: calc(3.4 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, #c8323c40, #0000); mix-blend-mode: screen; pointer-events: none; }
+  @keyframes flutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 30% { transform: skewY(-2.2deg) scaleX(.95); } 65% { transform: skewY(1.2deg) scaleX(.98); } }
+  @keyframes ripple { to { background-position: -200% 0, 0 0; } }
+  @media (max-width: 760px) { .nobori { --u: min(.8svh, 1.75vw); left: 74vw; } .pill.free { display: none; } }
+  @media (max-width: 760px) { .intro { align-self: flex-start; margin-top: max(96px, 12svh); } .intro .note { font-size: 12px; margin-top: 6px; } }
+  html.rm { .nobori .cloth { animation: none; } }
+
+  /* ---------- stage 3: motion ---------- */
+  html.pre header, html.pre .intro, html.pre .shop, html.pre .nobori, html.pre .fg, html.pre .cityL, html.pre .mmap, html.pre .hint { visibility: hidden; }
+  .intro h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .intro h1 .w i { display: inline-block; font-style: normal; }
+  .finale .end h2 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .finale .end h2 .w i { display: inline-block; font-style: normal; }
+  .finale { isolation: isolate; }
+  .finale .halo { position: absolute; z-index: -1; left: calc(12 * var(--u)); bottom: 6svh; width: 62svh; height: 62svh; border-radius: 50%; background: radial-gradient(closest-side, #e5483b55, #ffc98a22 45%, #0000); opacity: 0; pointer-events: none; }
+
+  /* hover: the hovered shop stays lit, the others step back */
+  /* never fade a house with opacity: the city would show through it; dim with brightness instead, mouse only */
+  @media (hover: hover) and (pointer: fine) { .track.spot .shop:not(.hot) .hw { opacity: .55; } }
+  .shop.hot .win { box-shadow: 0 0 calc(4 * var(--u)) #ffc98a88; }
+  .shop .win .fd { transition: filter .35s, transform .6s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  .shop .win:hover video, .shop .win:focus-visible video { filter: saturate(1.15) brightness(1.12); transform: scale(1.06); }
+
+  /* idle life */
+  .fg .pool { animation: breathe 3.8s ease-in-out infinite alternate; }
+  .fg .pool:nth-of-type(2n) { animation-delay: -1.7s; animation-duration: 4.6s; }
+  @keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
+  .shop .win::after { animation: glass 7s ease-in-out infinite alternate; }
+  .shop:nth-of-type(2n) .win::after { animation-delay: -3s; }
+  @keyframes glass { from { opacity: .75; } to { opacity: 1; } }
+  .shoot { position: fixed; z-index: 0; top: 0; left: 0; width: 140px; height: 1.5px; background: linear-gradient(90deg, #fff0, #fff); border-radius: 2px; opacity: 0; pointer-events: none; }
+
+  /* fly into a window */
+  .flash { position: fixed; inset: 0; z-index: 65; background: #0b1638; opacity: 0; pointer-events: none; }
+  .track { transform-origin: 0 0; }
+
+
+  /* minimap */
+  .mmap { position: fixed; z-index: 16; left: 50%; bottom: 12px; transform: translateX(-50%); height: 46px; padding: 0 10px; border-radius: 12px; background: #0b1638b3; border: 1px solid #ffffff1f; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .mmap .rail { position: relative; height: 100%; }
+  .mmap button { position: absolute; bottom: 6px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; opacity: .62; transition: opacity .25s; }
+  .mmap button img { display: block; height: 100%; width: auto; }
+  .mmap button:hover, .mmap button:focus-visible, .mmap button.on { opacity: 1; }
+  .mmap button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; border-radius: 3px; }
+  .mmap .vw { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 6px; border: 1.5px solid #ffc98acc; box-shadow: 0 0 12px #ffc98a44; pointer-events: none; }
+  .mmap .tl { position: absolute; bottom: calc(100% + 8px); left: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 9px; border-radius: 8px; background: #15182ce6; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .mmap .tl.on { opacity: 1; }
+  .hint { bottom: calc(var(--walk) * .55); }
+  html.rm .fg .pool, html.rm .shop .win::after { animation: none; }
+  /* phones: native scroll with snap, no parallax except the sky, nothing blurred or blended over moving content */
+  html.mob .finale { width: 100vw; justify-content: center; padding: 0; gap: 0; }
+  html.mob .finale .torii { height: 33svh; }
+  html.mob .finale .halo { left: 0; width: 100vw; height: 100vw; bottom: 4svh; }
+  html.mob .finale .end { position: absolute; bottom: calc(33svh + 3svh); left: 6vw; right: 6vw; width: auto; padding: 0; text-align: center; }
+  html.mob .finale .end h2 { font-size: clamp(30px, 9vw, 40px); text-shadow: 0 2px 20px #000c; }
+  html.mob .sil { display: none; }
+  html.mob .cityL { background-image: url("/portfolio/media/street/city-m.webp"); }
+  html.mob .sky { background-image: url("/portfolio/media/street/sky-m.webp"); }
+  html.mob .ground { background-image: url("/portfolio/media/street/asphalt-m.webp"); }
+  /* idle animations sleep while their house is off screen */
+  .shop:not(.vis) .win::after, .fg .pool.off { animation-play-state: paused; }
+  @media (max-width: 760px) { .mmap { height: 38px; bottom: 8px; padding: 0 8px; } }
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="cityL" id="cityL"></div><div class="grain"></div><div class="vign"></div>
+
+<header>
+  <a class="logo" id="logo" href="/demos/yokocho/" aria-label="Yokocho">Yokocho<span lang="ja"> 横丁</span></a>
+  <div class="hr">
+    <button class="pill free" id="toFree" data-u="free"></button>
+    <a class="pill tg" href="https://t.me/atomotin" target="_blank" rel="noopener" data-u="tg"></a>
+    <button class="pill snd" id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+    <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
+  </div>
+</header>
+
+<main class="street" id="street"><div class="track" id="track"></div></main>
+<div class="hint" id="hint" data-u="hint"></div>
+
+<div class="pmodal" id="pmodal" role="dialog" aria-modal="true"><div class="pbox">
+  <button class="x" id="pm-x" aria-label="Close">×</button>
+  <img id="pm-i" alt="">
+  <div class="in"><div style="color:#6b6d80;font-size:14px" id="pm-t"></div><h3 id="pm-h"></h3><p id="pm-p"></p><h4 id="pm-mh"></h4><ul class="menu" id="pm-m"></ul>
+    <div class="acts"><a class="go" id="pm-go" target="_blank" rel="noopener"></a><a class="go c" href="https://t.me/atomotin" target="_blank" rel="noopener" id="pm-want"></a></div></div>
+</div></div>
+
+<script>
+const T = {
+ ru: {
+  want: "Заказать в Telegram", menu_h: "Меню", of_h: "Своя кухня на Yokocho", of_p: "Здесь свободно место для ещё одной кухни. Напишите, расскажем про аренду.", of_go: "Узнать про аренду", client: "", demo: "", code: "",
+  projects: [
+   { key: "ramen", name: "Ramen Kaze", tag: "Рамен", desc: "Густой бульон тонкоцу, упругая лапша, чашу и яйцо аджитама.", menu: [["Тонкоцу рамен", "свинина чашу, яйцо, нори", "75 000"], ["Мисо рамен", "курица, кукуруза, сливочное масло", "69 000"], ["Острый тантанмен", "фарш, кунжут, чили", "72 000"]] },
+   { key: "sushi", name: "Sushi Umi", tag: "Суши", desc: "Нигири и роллы собирают при вас, прямо у стойки.", menu: [["Сет нигири, 8 шт", "лосось, тунец, угорь", "98 000"], ["Ролл Филадельфия, 8 шт", "лосось, сливочный сыр", "79 000"], ["Сет «Umi», 12 шт", "нигири и маки", "115 000"]] },
+   { key: "gyoza", name: "Gyoza Tsuki", tag: "Гёдза", desc: "Жареные пельмени с хрустящей корочкой и соусом с чили.", menu: [["Гёдза со свининой, 6 шт", "соевый соус, чили", "45 000"], ["Гёдза с курицей и овощами, 6 шт", "имбирь, капуста", "42 000"], ["Гёдза с креветкой, 6 шт", "кунжутный соус", "55 000"]] },
+   { key: "mochi", name: "Mochi Haru", tag: "Моти и десерты", desc: "Моти, дораяки и матча: японские сладости к чаю.", menu: [["Моти дайфуку, 3 шт", "клубника, матча, сакура", "39 000"], ["Дораяки", "бисквит с бобовой пастой", "25 000"], ["Матча-латте", "горячий или со льдом", "32 000"]] },
+   { key: "yakitori", name: "Yakitori Hibana", tag: "Шпажки на углях", desc: "Курица на углях в соусе тарэ: дым и огонь у вас на глазах.", menu: [["Негима, 2 шт", "курица с зелёным луком", "36 000"], ["Цукунэ, 2 шт", "куриные котлетки в соусе тарэ", "38 000"], ["Сет из 6 шпажек", "ассорти от повара", "99 000"]] },
+   { key: "boba", name: "Boba Neko", tag: "Бабл-ти", desc: "Молочный чай с шариками тапиоки: коричневый сахар, таро и матча.", menu: [["Коричневый сахар", "молоко, тапиока", "35 000"], ["Таро", "молоко, тапиока", "35 000"], ["Матча", "молоко, тапиока", "37 000"]] },
+   { key: "udon", name: "Udon Yuki", tag: "Удон", desc: "Толстая лапша удон в бульоне даси, сверху хрустящая темпура.", menu: [["Удон с темпурой", "креветка, даси, лук", "68 000"], ["Удон с говядиной", "сладкий соус, лук", "72 000"], ["Холодный дзару-удон", "соус для макания", "55 000"]] },
+   { key: "onigiri", name: "Onigiri Mori", tag: "Онигири", desc: "Рисовые треугольники в хрустящем нори: быстро перекусить на ходу.", menu: [["Онигири с лососем", "рис, нори, лосось", "18 000"], ["Онигири с тунцом", "тунец, японский майонез", "17 000"], ["Набор из 3 онигири", "на выбор", "48 000"]] },
+   { key: "matcha", name: "Matcha Sora", tag: "Матча и кофе", desc: "Матчу взбивают венчиком при вас, кофе заваривают пуровером.", menu: [["Айс матча-латте", "матча, молоко, лёд", "34 000"], ["Матча по-японски", "взбитая венчиком", "30 000"], ["Кофе пуровер", "зерно на выбор", "28 000"]] }]
+ },
+ uz: {
+  want: "Telegramda buyurtma berish", menu_h: "Menyu", of_h: "Yokocho’da o‘z oshxonangiz", of_p: "Bu yerda yana bitta oshxona uchun joy bo‘sh. Yozing, ijara haqida aytib beramiz.", of_go: "Ijara haqida bilish", client: "", demo: "", code: "",
+  projects: [
+   { key: "ramen", name: "Ramen Kaze", tag: "Ramen", desc: "Quyuq tonkotsu sho‘rva, elastik lag‘mon, chashu va ajitama tuxum.", menu: [["Tonkotsu ramen", "chashu, tuxum, nori", "75 000"], ["Miso ramen", "tovuq, makkajo‘xori, sariyog‘", "69 000"], ["Achchiq tantanmen", "qiyma, kunjut, chili", "72 000"]] },
+   { key: "sushi", name: "Sushi Umi", tag: "Sushi", desc: "Nigiri va rollarni ko‘z oldingizda, peshtaxtada tayyorlashadi.", menu: [["Nigiri to‘plami, 8 dona", "losos, tunets, ilonbaliq", "98 000"], ["Filadelfiya roll, 8 dona", "losos, qaymoqli pishloq", "79 000"], ["«Umi» to‘plami, 12 dona", "nigiri va maki", "115 000"]] },
+   { key: "gyoza", name: "Gyoza Tsuki", tag: "Gyoza", desc: "Qarsildoq qobiqli qovurilgan chuchvara, chili sousi bilan.", menu: [["Cho‘chqa go‘shtli gyoza, 6 dona", "soya sousi, chili", "45 000"], ["Tovuq va sabzavotli gyoza, 6 dona", "zanjabil, karam", "42 000"], ["Krevetkali gyoza, 6 dona", "kunjut sousi", "55 000"]] },
+   { key: "mochi", name: "Mochi Haru", tag: "Mochi va desertlar", desc: "Mochi, dorayaki va matcha: choy uchun yapon shirinliklari.", menu: [["Mochi daifuku, 3 dona", "qulupnay, matcha, sakura", "39 000"], ["Dorayaki", "loviya pastali biskvit", "25 000"], ["Matcha-latte", "issiq yoki muzli", "32 000"]] },
+   { key: "yakitori", name: "Yakitori Hibana", tag: "Cho‘g‘dagi shashlik", desc: "Tare sousidagi cho‘g‘da pishgan tovuq: tutun va olov ko‘z oldingizda.", menu: [["Negima, 2 dona", "tovuq va ko‘k piyoz", "36 000"], ["Tsukune, 2 dona", "tare sousidagi tovuq kotletlari", "38 000"], ["6 ta shashlik to‘plami", "oshpaz tanlovi", "99 000"]] },
+   { key: "boba", name: "Boba Neko", tag: "Bubble tea", desc: "Tapioka sharchali sutli choy: jigarrang shakar, taro va matcha.", menu: [["Jigarrang shakar", "sut, tapioka", "35 000"], ["Taro", "sut, tapioka", "35 000"], ["Matcha", "sut, tapioka", "37 000"]] },
+   { key: "udon", name: "Udon Yuki", tag: "Udon", desc: "Dashi sho‘rvasidagi yo‘g‘on udon lag‘moni, ustida qarsildoq tempura.", menu: [["Tempurali udon", "krevetka, dashi, piyoz", "68 000"], ["Mol go‘shtli udon", "shirin sous, piyoz", "72 000"], ["Sovuq zaru-udon", "botirish uchun sous", "55 000"]] },
+   { key: "onigiri", name: "Onigiri Mori", tag: "Onigiri", desc: "Qarsildoq noriga o‘ralgan guruch uchburchaklari: yo‘l-yo‘lakay tamaddi.", menu: [["Lososli onigiri", "guruch, nori, losos", "18 000"], ["Tunetsli onigiri", "tunets, yapon mayonezi", "17 000"], ["3 ta onigiri to‘plami", "tanlov bo‘yicha", "48 000"]] },
+   { key: "matcha", name: "Matcha Sora", tag: "Matcha va qahva", desc: "Matchani ko‘z oldingizda ko‘pirtirishadi, qahvani pour-over usulida damlashadi.", menu: [["Muzli matcha-latte", "matcha, sut, muz", "34 000"], ["Yaponcha matcha", "ko‘pirtirilgan", "30 000"], ["Pour-over qahva", "don tanlov bo‘yicha", "28 000"]] }]
+ },
+ en: {
+  want: "Order on Telegram", menu_h: "Menu", of_h: "Your own kitchen on Yokocho", of_p: "There is room here for one more kitchen. Message us and we’ll tell you about renting it.", of_go: "Ask about renting", client: "", demo: "", code: "",
+  projects: [
+   { key: "ramen", name: "Ramen Kaze", tag: "Ramen", desc: "Rich tonkotsu broth, springy noodles, chashu and an ajitama egg.", menu: [["Tonkotsu ramen", "chashu pork, egg, nori", "75 000"], ["Miso ramen", "chicken, corn, butter", "69 000"], ["Spicy tantanmen", "minced pork, sesame, chili", "72 000"]] },
+   { key: "sushi", name: "Sushi Umi", tag: "Sushi", desc: "Nigiri and rolls made in front of you, right at the counter.", menu: [["Nigiri set, 8 pcs", "salmon, tuna, eel", "98 000"], ["Philadelphia roll, 8 pcs", "salmon, cream cheese", "79 000"], ["“Umi” set, 12 pcs", "nigiri and maki", "115 000"]] },
+   { key: "gyoza", name: "Gyoza Tsuki", tag: "Gyoza", desc: "Pan-fried dumplings with a crispy bottom and a chili dipping sauce.", menu: [["Pork gyoza, 6 pcs", "soy sauce, chili", "45 000"], ["Chicken and vegetable gyoza, 6 pcs", "ginger, cabbage", "42 000"], ["Shrimp gyoza, 6 pcs", "sesame sauce", "55 000"]] },
+   { key: "mochi", name: "Mochi Haru", tag: "Mochi and desserts", desc: "Mochi, dorayaki and matcha: Japanese sweets to go with tea.", menu: [["Mochi daifuku, 3 pcs", "strawberry, matcha, sakura", "39 000"], ["Dorayaki", "pancakes with sweet bean paste", "25 000"], ["Matcha latte", "hot or iced", "32 000"]] },
+   { key: "yakitori", name: "Yakitori Hibana", tag: "Charcoal skewers", desc: "Chicken over charcoal in tare sauce: smoke and fire right in front of you.", menu: [["Negima, 2 pcs", "chicken and green onion", "36 000"], ["Tsukune, 2 pcs", "chicken meatballs in tare", "38 000"], ["Set of 6 skewers", "chef’s choice", "99 000"]] },
+   { key: "boba", name: "Boba Neko", tag: "Bubble tea", desc: "Milk tea with tapioca pearls: brown sugar, taro and matcha.", menu: [["Brown sugar", "milk, tapioca", "35 000"], ["Taro", "milk, tapioca", "35 000"], ["Matcha", "milk, tapioca", "37 000"]] },
+   { key: "udon", name: "Udon Yuki", tag: "Udon", desc: "Thick udon noodles in dashi broth, topped with crispy tempura.", menu: [["Tempura udon", "shrimp, dashi, scallions", "68 000"], ["Beef udon", "sweet sauce, onion", "72 000"], ["Cold zaru udon", "with dipping sauce", "55 000"]] },
+   { key: "onigiri", name: "Onigiri Mori", tag: "Onigiri", desc: "Rice triangles in crisp nori: a quick bite on the go.", menu: [["Salmon onigiri", "rice, nori, salmon", "18 000"], ["Tuna mayo onigiri", "tuna, Japanese mayo", "17 000"], ["Set of 3 onigiri", "your choice", "48 000"]] },
+   { key: "matcha", name: "Matcha Sora", tag: "Matcha and coffee", desc: "Matcha whisked in front of you, coffee brewed as pour-over.", menu: [["Iced matcha latte", "matcha, milk, ice", "34 000"], ["Whisked matcha", "the Japanese way", "30 000"], ["Pour-over coffee", "choice of beans", "28 000"]] }]
+ }
+};
+const UI = {
+ ru: { h1: "Yokocho — японская уличная еда в Ташкенте", p: "Девять маленьких кухонь на одной ночной улице: рамен, суши, шпажки на углях, бабл-ти и десерты. Нажмите на окно, чтобы открыть меню.", note: "Демо-сайт: бренд, меню и цены придуманы для примера.", go: "Пройтись по улице", hint: "Листайте, чтобы идти по улице", free: "Аренда места", open: "Открыто", hours: "каждый вечер", vacant: "Свободно", tg: "Заказать в Telegram", sum: "сум", board: ["Сегодня", "Рамен"], rent: ["АРЕНДА", "место для кухни"] },
+ uz: { h1: "Yokocho — Toshkentda yapon ko‘cha taomlari", p: "Bitta tungi ko‘chada to‘qqizta kichik oshxona: ramen, sushi, cho‘g‘dagi shashlik, bubble tea va desertlar. Menyuni ochish uchun derazani bosing.", note: "Demo sayt: brend, menyu va narxlar namuna uchun o‘ylab topilgan.", go: "Ko‘cha bo‘ylab yurish", hint: "Ko‘cha bo‘ylab yurish uchun suring", free: "Joy ijarasi", open: "Ochiq", hours: "har oqshom", vacant: "Bo‘sh", tg: "Telegramda buyurtma", sum: "so‘m", board: ["Bugun", "Ramen"], rent: ["IJARA", "oshxona uchun joy"] },
+ en: { h1: "Yokocho — Japanese street food in Tashkent", p: "Nine tiny kitchens on one night street: ramen, sushi, charcoal skewers, bubble tea and desserts. Tap a window to open the menu.", note: "Demo site: the brand, menu and prices are made up for this sample.", go: "Walk down the street", hint: "Scroll to walk down the street", free: "Rent a spot", open: "Open", hours: "every evening", vacant: "Vacant", tg: "Order on Telegram", sum: "UZS", board: ["Today", "Ramen"], rent: ["FOR RENT", "a spot for a kitchen"] }
+};
+let lang = "ru";
+try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "").slice(0, 2); } catch (e) {}
+if (!T[lang]) lang = "ru";
+const $ = id => document.getElementById(id);
+const reduceMotion = document.documentElement.classList.contains("rm");
+const mobile = document.documentElement.classList.contains("mob");
+const street = $("street"), track = $("track");
+const proj = k => T[lang].projects.find(p => p.key === k);
+
+/* ---------- street v2: houses are photo-real images; windows are transparent holes with the project video behind ---------- */
+/* r = [left, top, width, height] in % of the house image; hh = house height in svh; sink = part of the image below the pavement */
+const HOUSES = [
+  { k: "techgear", ar: 672 / 1062, hh: 70, sink: .07, wins: [["bill", [25.89, 2.45, 43.01, 14.41]], ["ramen", [26.64, 79.47, 29.17, 13.47]]],
+    sign: [25, 69, 46, 6.5], name: () => "Ramen Kaze", sub: () => proj("ramen").tag, tate: ["麺", 22, 26, "#ffb35c", 1] },
+  { k: "flowers", ar: 1307 / 594, hh: 40, sink: .02, wins: [["sushi", [20.43, 55.22, 26.32, 30.98]]],
+    sign: [21, 18, 26, 14], name: () => "Sushi Umi", sub: () => proj("sushi").tag, tate: ["寿司", 85, 30, "#ff7ab8", 1], cat: [62, 1] },
+  { k: "medsite", ar: 1012 / 576, hh: 48, sink: .01, wins: [["gyoza", [41.5, 58.33, 30.63, 35.59]]],
+    sign: [41, 44, 31, 9], name: () => "Gyoza Tsuki", sub: () => proj("gyoza").tag, tate: ["餃子", 26, 30, "#ff6b6b", 0] },
+  { k: "silver", ar: 1012 / 823, hh: 52, sink: .04, wins: [["mochi", [56.62, 66.59, 20.06, 17.25]]],
+    sign: [22, 52, 24, 8], name: () => "Mochi Haru", sub: () => proj("mochi").tag, tate: ["餅", 80, 34, "#ffc0dd", 0] },
+  { k: "studio", ar: 937 / 812, hh: 62, sink: .03, wins: [["yakitori", [22.73, 76.97, 5.76, 12.19]], ["yakitori", [30.1, 76.97, 5.76, 12.19]], ["yakitori", [37.57, 76.97, 5.76, 12.19]], ["yakitori", [44.93, 76.97, 5.76, 12.19]], ["yakitori", [52.29, 76.97, 5.76, 12.19]]],
+    sign: [25, 53, 50, 9], name: () => "Yakitori Hibana", sub: () => proj("yakitori").tag, tate: ["焼鳥", 47.6, 8, "#e5483b", 2] },
+  { k: "wear", ar: 1232 / 561, hh: 42, sink: .02, wins: [["boba", [29.46, 66.31, 19.56, 20.86]]],
+    sign: [26, 40, 24, 8], name: () => "Boba Neko", sub: () => proj("boba").tag, tate: ["茶", 18, 52, "#ffc98a", 0] },
+  { k: "moonscoop", ar: 953 / 593, hh: 36, sink: .02, wins: [["udon", [47.95, 54.81, 22.25, 21.42]]],
+    sign: [52, 41, 13, 7], name: () => "Udon Yuki", sub: () => proj("udon").tag, tate: ["饂飩", 74, 40, "#6fd3ff", 1] },
+  { k: "barber", ar: 1012 / 868, hh: 52, sink: .02, wins: [["onigiri", [47.33, 63.94, 26.48, 26.73]]],
+    sign: [34, 46, 32, 10], name: () => "Onigiri Mori", sub: () => proj("onigiri").tag, tate: ["握", 19, 24, "#ff7ab8", 1] },
+  { k: "lab", ar: 756 / 1053, hh: 68, sink: .1, wins: [["matcha", [33.86, 77.21, 22.35, 14.62]]],
+    sign: [31, 70, 25, 5], name: () => "Matcha Sora", sub: () => proj("matcha").tag, tate: ["抹茶", 65, 30, "#9be38a", 1] },
+  { k: "free", ar: 1012 / 787, hh: 46, sink: .04, wins: [["", [54.94, 65.18, 25.1, 16.77]]],
+    sign: [38, 30, 35, 11], name: () => UI[lang].vacant, sub: () => "Yokocho", tate: ["空き", 20, 34, "#ffc98a", 1], free: 1 }
+];
+const FIN = { ru: "Приходите голодными", uz: "Och qorin bilan keling", en: "Come hungry" };
+const pct = r => `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
+
+function nobori(u) {
+  return `<button class="nobori" id="nobori" aria-label="${u.open}, ${u.hours}"><i class="pole"></i><i class="bar"></i><span class="cloth"><span class="kan">営業</span><span class="tx"><b>${u.open}</b><small>${u.hours}</small></span></span></button>`; }
+function build() {
+  const t = T[lang], u = UI[lang];
+  let h = `<section class="intro"><h1>${words(u.h1)}</h1><p>${u.p}</p><p class="note">${u.note}</p><button class="go-on" id="goOn">${u.go}<svg width="22" height="12" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></section>`;
+  HOUSES.forEach((s, hi) => {
+    const src = `/portfolio/media/street/h-${s.k}.webp`, lazy = hi < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
+    const pic = cls => `<picture><source media="(max-width: 768px)" srcset="/portfolio/media/street/h-${s.k}-m.webp"><img class="${cls}" src="${src}" alt="" decoding="async" ${lazy}></picture>`;
+    const wins = s.wins.map(([k, r], wi) => {
+      if (k === "bill") return `<div class="win bill" id="bill" role="button" tabindex="0" style="${pct(r)}"><img class="fd" alt="" decoding="async"><span class="tip cap"></span></div>`;
+      if (!k) return `<div class="win" style="${pct(r)}"></div>`;
+      const p = proj(k);
+      const pos = s.wins.length > 2 ? `object-position:${(wi * 25)}% 60%` : "";
+      return `<button class="win" data-k="${k}" aria-label="${p.name}" style="${pct(r)}"><img class="fd" src="/demos/yokocho/img/${k}.webp" alt="${p.name}" loading="lazy" decoding="async" style="${pos}"><span class="tip">${p.name}</span></button>`; }).join("");
+    const one = s.wins.filter(w => w[0] && w[0] !== "bill");
+    const plaque = one.length && !s.free ? `<div class="plaque">${UI[lang].menu || T[lang].menu_h} →</div>` : "";
+    const [tx, tl, tt, tc, tn] = s.tate;
+    const tate = `<span class="tate${tn === 1 ? " neon" : ""}" lang="ja" aria-hidden="true" style="left:${tl}%;top:${tt}%;--tc:${tc}${tn === 2 ? ";background:none;border:0;box-shadow:none;font-size:calc(3.4 * var(--u))" : ""}">${tx}</span>`;
+    const sign = `<div class="sign" style="${pct(s.sign)}"><b>${s.name()}</b>${s.sub ? `<small>${s.sub()}</small>` : ""}</div>`;
+    const vac = s.free ? `<div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div>` : "";
+    const cat = s.cat ? `<img class="cat" src="/portfolio/media/street/cat.webp" alt="" style="left:${s.cat[0]}%;top:${s.cat[1]}%">` : "";
+    h += `<article class="shop s-${s.k}"${s.free ? ' id="free"' : ""} data-key="${s.k}" data-n="${s.name().replace(/"/g, "&quot;")}" style="--hh:${s.hh}svh;--ar:${s.ar.toFixed(4)};--sink:${s.sink}">
+      <div class="fr">${wins}${mobile ? "" : pic("sil")}<span class="hw">${pic("house")}</span>${sign}${tate}${cat}${vac}</div>
+      <div class="rf" aria-hidden="true"><img src="/portfolio/media/street/r-${s.k}.webp" alt="" decoding="async" loading="lazy"></div>${plaque}</article>`;
+  });
+  h += `<section class="finale"><img class="torii" src="/portfolio/media/street/torii${mobile ? "-m" : ""}.webp" alt="" loading="lazy"><div class="end"><h2>${words(FIN[lang])}</h2><a href="https://t.me/atomotin" target="_blank" rel="noopener">${u.tg} →</a></div></section>`;
+  track.innerHTML = '<div class="ground"></div>' + h + nobori(u);
+  if (!$("fg")) street.insertAdjacentHTML("afterend", '<div class="fg" id="fg" aria-hidden="true"></div>');
+  track.querySelectorAll(".win[data-k]").forEach(w => { w.addEventListener("click", () => flyInto(w, w.dataset.k)); vio.observe(w); near.observe(w); });
+  billboard(); if (typeof watchSigns === "function") watchSigns();
+  $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
+  $("nobori").addEventListener("click", () => $("toFree").click());
+  requestAnimationFrame(() => { placeFg(); M && M.rebuild(); });
+}
+
+/* foreground: poles, lamps, sakura, vending machines between the houses; placed so they line up with the boundary when it is mid-screen */
+const FGK = 0.3;
+function placeFg() {
+  const fg = $("fg"); if (!fg) return;
+  const vh = innerHeight / 100, walk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--walk")) || 0;
+  const shops = [...track.querySelectorAll(".shop")], cycle = ["pole", "lamp", "traffic", "lamp", "pole", "sakura", "vending", "lamp", "lamp", "pole"];
+  const H = { pole: 74, lamp: 40, sakura: 36, vending: 15, traffic: 38 }, AR = { pole: 768 / 1250, lamp: 247 / 1191, sakura: 908 / 847, vending: 916 / 803, traffic: 404 / 1245 };
+  const groundY = track.clientHeight - (document.querySelector(".ground")?.offsetHeight || 0);
+  const put = (n, xb, dy = 0) => { const hgt = H[n] * vh, w = hgt * AR[n], x = xb + FGK * (xb - innerWidth / 2);
+    let s = `<img src="/portfolio/media/street/${n}${mobile ? "-m" : ""}.webp" alt="" loading="lazy" style="left:${(x - w / 2).toFixed(0)}px;top:${(groundY - hgt + 1.6 * vh + dy).toFixed(0)}px;width:${w.toFixed(0)}px;height:${hgt.toFixed(0)}px">`;
+    if (n === "lamp") s += `<span class="pool" style="left:${(x - 9 * vh).toFixed(0)}px;top:${(groundY - 1 * vh).toFixed(0)}px;width:${18 * vh}px;height:${5 * vh}px"></span>`;
+    return s; };
+  let h = "";
+  shops.forEach((sh, i) => { if (i === shops.length - 1) return; h += put(cycle[i % cycle.length], sh.offsetLeft + sh.offsetWidth); });
+
+  fg.innerHTML = h; parallax();
+}
+addEventListener("resize", () => requestAnimationFrame(() => { placeFg(); if (M) minimap(); }));
+
+(function () { let h = ""; for (let i = 0; i < 9; i++) h += `<span class="petal" style="left:${(i * 37) % 100}vw;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 17}s;transform:scale(${.7 + (i % 3) * .2})"></span>`; document.body.insertAdjacentHTML("beforeend", h); })();
+
+/* rooftop billboard cycles through all projects */
+let billT = 0, billI = 0, billOn = false;
+function billboard() {
+  const b = $("bill"); if (!b) return;
+  const im = b.querySelector("img"), cap = b.querySelector(".cap"), keys = T[lang].projects.map(p => p.key);
+  const show = () => { const k = keys[billI % keys.length]; b.dataset.k = k; cap.textContent = proj(k).name; im.style.opacity = 0;
+    setTimeout(() => { im.src = `/demos/yokocho/img/${k}.webp`; im.style.opacity = 1; }, 300); };
+  const go = () => { clearInterval(billT); if (!billOn) return; show(); billT = setInterval(() => { billI++; show(); }, 5000); };
+  b.addEventListener("click", () => openProject(b.dataset.k));
+  b.addEventListener("keydown", e => { if (e.key === "Enter") openProject(b.dataset.k); });
+  new IntersectionObserver(es => { billOn = es[0].isIntersecting; go(); }, { root: street, threshold: .3 }).observe(b);
+}
+
+/* posters load only when their window is within two screens */
+const near = { observe() {} };
+/* videos in windows play only while visible */
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  e.target.closest(".shop")?.classList.toggle("vis", e.isIntersecting);
+}), { root: street, threshold: .35 });
+
+function render() {
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-u]").forEach(el => el.textContent = u[el.dataset.u]);
+  document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  $("pm-want").textContent = T[lang].want;
+  const x = street.scrollLeft; build(); street.scrollLeft = x;
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; render(); }));
+
+/* neon signs flicker on when their shop comes into view (once per approach) */
+const neonIO = new IntersectionObserver(es => es.forEach(e => {
+  const sh = e.target, sg = sh.querySelector(".sign");
+  if (!e.isIntersecting) { sh.dataset.lit = ""; return; }
+  if (sh.dataset.lit) return; sh.dataset.lit = 1;
+  sg.classList.remove("flick"); sh.classList.remove("flick-k"); void sg.offsetWidth;
+  sg.classList.add("flick"); sh.classList.add("flick-k"); setTimeout(() => sfx.click(), 60); setTimeout(() => sfx.click(.5), 230);
+}), { root: street, threshold: .55 });
+const watchSigns = () => (neonIO.disconnect(), track.querySelectorAll(".shop").forEach(sh => neonIO.observe(sh)));
+
+/* calm generative music (warm pads + koto-like plucks), synthesized with Web Audio; sign clicks */
+const sfx = (() => {
+  let ac = null, master = null, wet = null, dry = null, delay = null, on = false, timer = 0, next = 0, step = 0;
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  // Cmaj9 · Am9 · Fmaj9 · G6sus — slow, 8 s each
+  const CH = [[48, 55, 64, 67, 71, 74], [45, 52, 60, 64, 67, 71], [41, 48, 57, 64, 67, 69], [43, 50, 57, 62, 64, 67]];
+  const PENT = [72, 74, 76, 79, 81, 84, 86, 88];
+  function init() {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(ac.destination);
+    master = ac.createGain(); master.gain.value = 0; master.connect(comp);
+    const len = ac.sampleRate * 3.2, ir = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.6; }
+    const rev = ac.createConvolver(); rev.buffer = ir; wet = ac.createGain(); wet.gain.value = .55; wet.connect(rev).connect(master);
+    dry = ac.createGain(); dry.gain.value = .6; dry.connect(master);
+    const dl = ac.createDelay(1); dl.delayTime.value = .42; const fb = ac.createGain(); fb.gain.value = .32; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
+    delay = dl; dl.connect(lp).connect(fb).connect(dl); lp.connect(wet);
+  }
+  function pad(t, notes, dur) {
+    notes.forEach((m, k) => [-6, 6].forEach(det => {
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = k === 0 ? "sine" : "triangle"; o.frequency.value = hz(m); o.detune.value = det;
+      f.type = "lowpass"; f.frequency.value = 850; const v = k === 0 ? .05 : .016;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 2.6); g.gain.setValueAtTime(v, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
+      o.connect(f).connect(g); g.connect(dry); g.connect(wet); o.start(t); o.stop(t + dur + 2.6);
+    }));
+  }
+  function pluck(t, m, v = .07) {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = "triangle"; o2.type = "sine"; o.frequency.setValueAtTime(hz(m) * 1.012, t); o.frequency.exponentialRampToValueAtTime(hz(m), t + .08); o2.frequency.value = hz(m) * 2;
+    f.type = "lowpass"; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(700, t + 1.2);
+    const g2 = ac.createGain(); g2.gain.value = .25;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + 2.2);
+    o.connect(f); o2.connect(g2).connect(f); f.connect(g); g.connect(dry); g.connect(delay); g.connect(wet);
+    o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
+  }
+  function schedule() {
+    while (next < ac.currentTime + 1.5) {
+      const bar = 8, ch = CH[step % CH.length]; pad(next, ch, bar);
+      let x = next + .4 + Math.random() * .8;
+      while (x < next + bar - .5) { if (Math.random() < .62) pluck(x, PENT[Math.random() * PENT.length | 0], .04 + Math.random() * .04); x += [.6, .9, 1.2, 1.8][Math.random() * 4 | 0]; }
+      next += bar; step++;
+    }
+    timer = setTimeout(schedule, 500);
+  }
+  function click(k = 1) {
+    if (!on) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = ac.createBuffer(1, ac.sampleRate * .03, ac.sampleRate); const d = s.buffer.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 1.2; g.gain.value = .25 * k; s.connect(f).connect(g).connect(master); s.start(t);
+  }
+  function set(v) {
+    on = v; if (!ac) init(); ac.resume();
+    master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, on ? .8 : .2);
+    clearTimeout(timer); if (on) { next = Math.max(next, ac.currentTime + .1); schedule(); }
+  }
+  document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
+  function furin() {
+    if (!on) return; const t0 = ac.currentTime, base = 2100 + Math.random() * 450;
+    [[0, 1], [.19, .55]].forEach(([dt, k]) => [1, 2.76, 5.4, 8.93].forEach((r, i) => {
+      const t = t0 + dt, o = ac.createOscillator(), g = ac.createGain(), v = [.045, .022, .01, .005][i] * k;
+      o.type = "sine"; o.frequency.value = base * r * (1 + (Math.random() - .5) * .004);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6 - i * .5);
+      o.connect(g); g.connect(dry); g.connect(wet); o.start(t); o.stop(t + 2.7);
+    }));
+  }
+  return { set, click, furin, get on() { return on; } };
+})();
+$("snd").addEventListener("click", e => { const b = e.currentTarget, v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); sfx.set(v); });
+
+/* wheel scrolls the street sideways */
+let tgt = null, anim = 0;
+function glide() { const cur = street.scrollLeft, d = tgt - cur;
+  if (Math.abs(d) < .5) { street.scrollLeft = tgt; tgt = null; anim = 0; return; }
+  street.scrollLeft = cur + d * .11; anim = requestAnimationFrame(glide); }
+street.addEventListener("wheel", e => {
+  if (lenis) return;
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerWidth : 1, max = street.scrollWidth - street.clientWidth;
+  if (reduceMotion) { street.scrollLeft += e.deltaY * k; return; }
+  tgt = Math.max(0, Math.min(max, (tgt ?? street.scrollLeft) + e.deltaY * k * 1.1));
+  if (!anim) anim = requestAnimationFrame(glide);
+}, { passive: false });
+const glideTo = x => { if (lenis) { lenis.scrollTo(Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)), { duration: 1.4, easing: t => 1 - (1 - t) ** 4 }); return; } tgt = Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)); if (!anim) anim = requestAnimationFrame(glide); };
+addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const x = lenis ? lenis.targetScroll : (tgt ?? street.scrollLeft), pts = snapPoints();
+  const n = e.key === "ArrowRight" ? pts.find(p => p > x + 8) : [...pts].reverse().find(p => p < x - 8); glideTo(n ?? x); });
+$("toFree").addEventListener("click", () => { const f = $("free"); glideTo(f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2); });
+
+const sky = $("sky"), cityL = $("cityL");
+let movT = 0;
+function parallax() { const x = street.scrollLeft, fg = $("fg");
+  if (!movT) document.documentElement.classList.add("moving"); clearTimeout(movT); movT = setTimeout(() => { movT = 0; document.documentElement.classList.remove("moving"); }, 250);
+  sky.style.transform = `translate3d(${-Math.min(x * .05, innerWidth * .35).toFixed(1)}px,0,0)`;
+  cityL.style.transform = `translate3d(${(-x * .2).toFixed(1)}px,0,0)`;
+  if (fg) fg.style.transform = `translate3d(${(-x * (1 + FGK)).toFixed(1)}px,0,0)`;
+  $("hint").classList.toggle("off", x > 60); mapSync(); }
+let raf = 0;
+street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; parallax(); }); }, { passive: true });
+$("logo").addEventListener("click", e => { e.preventDefault(); glideTo(0); });
+
+/* project modal */
+const pm = $("pmodal"), pmi = $("pm-i");
+function openProject(k) {
+  const t = T[lang], p = proj(k), u = UI[lang];
+  pmi.src = `/demos/yokocho/img/${k}-full.webp`; pmi.alt = p.name;
+  $("pm-t").textContent = p.tag; $("pm-h").textContent = p.name; $("pm-p").textContent = p.desc; $("pm-mh").textContent = t.menu_h;
+  $("pm-m").innerHTML = p.menu.map(([n, d, pr]) => `<li><div><b>${n}</b><small>${d}</small></div><span>${pr} ${u.sum}</span></li>`).join("");
+  $("pm-go").style.display = "none";
+  pm.classList.remove("tall"); pm.classList.add("on");
+  history.replaceState(null, "", "#" + k);
+}
+function closeProject() { const was = pm.classList.contains("on"); pm.classList.remove("on"); if (was) flyOut(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
+$("pm-x").addEventListener("click", closeProject);
+pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
+
+/* ---------- stage 3: motion (GSAP + ScrollTrigger + Lenis, vendored) ---------- */
+let lenis = null, M = null;
+const finePointer = matchMedia("(pointer: fine)").matches;
+const words = s => s.split(" ").map((w, i) => `<span class="w"><i style="--i:${i}">${w}</i></span>`).join(" ");
+const shopName = sh => sh.dataset.n || "";
+
+/* minimap: tiny copies of the houses; the frame shows what is on screen */
+function minimap() {
+  let m = $("mmap");
+  if (!m) { m = document.createElement("nav"); m.className = "mmap"; m.id = "mmap"; document.body.appendChild(m); }
+  m.setAttribute("aria-label", { ru: "Карта улицы", uz: "Ko‘cha xaritasi", en: "Street map" }[lang]);
+  const W = track.scrollWidth, L = Math.min(560, innerWidth * .86) - 20, k = L / W, H = m.clientHeight - 12;
+  const maxH = Math.max(...[...track.querySelectorAll(".shop")].map(s => s.offsetHeight));
+  let h = `<div class="rail" style="width:${L.toFixed(0)}px">`;
+  track.querySelectorAll(".shop").forEach((sh, i) => {
+    const hs = H * sh.offsetHeight / maxH;
+    h += `<button data-i="${i}" aria-label="${shopName(sh)}" style="left:${(sh.offsetLeft * k).toFixed(1)}px;width:${(sh.offsetWidth * k).toFixed(1)}px;height:${hs.toFixed(1)}px"><img src="/portfolio/media/street/t-${sh.dataset.key}.webp" alt="" loading="lazy"></button>`; });
+  h += `<i class="vw" id="mvw" style="width:${(innerWidth * k).toFixed(1)}px"></i><span class="tl" id="mtl"></span></div>`;
+  m.innerHTML = h; m.dataset.k = k;
+  const tl = $("mtl");
+  m.querySelectorAll("button").forEach(b => {
+    const sh = track.querySelectorAll(".shop")[b.dataset.i];
+    b.addEventListener("click", () => glideTo(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2));
+    b.addEventListener("pointerenter", () => { tl.textContent = b.getAttribute("aria-label"); tl.style.left = (b.offsetLeft + b.offsetWidth / 2) + "px"; tl.classList.add("on"); });
+    b.addEventListener("pointerleave", () => tl.classList.remove("on"));
+  });
+  mapSync();
+}
+function mapSync() {
+  const m = $("mmap"), v = $("mvw"); if (!m || !v) return;
+  const k = +m.dataset.k, x = street.scrollLeft, c = x + innerWidth / 2;
+  v.style.transform = `translateX(${(x * k).toFixed(1)}px)`;
+  m.querySelectorAll("button").forEach((b, i) => { const sh = track.querySelectorAll(".shop")[i]; b.classList.toggle("on", c > sh.offsetLeft && c < sh.offsetLeft + sh.offsetWidth); });
+}
+
+/* snap: when the street comes to rest near a house, settle it in the middle */
+function snapPoints() {
+  const pts = [0];
+  track.querySelectorAll(".shop").forEach(sh => { if (sh.offsetWidth < innerWidth * .95) pts.push(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2); });
+  pts.push(street.scrollWidth - street.clientWidth);
+  return pts;
+}
+let snapT = 0, snapping = false;
+function trySnap() {
+  if (!lenis || pm.classList.contains("on")) return;
+  if (lenis.isScrolling) { snapT = setTimeout(trySnap, 120); return; }
+  const x = street.scrollLeft; let best = null, bd = Infinity;
+  snapPoints().forEach(p => { const d = Math.abs(p - x); if (d < bd) { bd = d; best = p; } });
+  if (best === null || bd < 3 || bd > innerWidth * .22) return;
+  snapping = true; lenis.scrollTo(best, { duration: .9, easing: t => 1 - (1 - t) ** 3, onComplete: () => snapping = false });
+}
+
+/* furin chime when the pointer comes to a house (only with sound on) */
+let lastFurin = 0;
+function furin() {
+  if (!sfx.on || performance.now() - lastFurin < 700) return; lastFurin = performance.now();
+  sfx.furin();
+}
+
+/* fly into the window, then open the project; fly back out on close */
+let flyBack = null;
+function flyInto(win, k) {
+  if (reduceMotion || !window.gsap) return openProject(k);
+  const r = win.getBoundingClientRect(), tr = track.getBoundingClientRect();
+  const ox = r.left + r.width / 2 - tr.left, oy = r.top + r.height / 2 - tr.top;
+  const s = Math.min(7, Math.min(innerWidth / r.width, innerHeight / r.height) * .85);
+  lenis && lenis.stop(); flyBack = { ox, oy, s };
+  gsap.timeline({ onComplete() { openProject(k); gsap.set(track, { clearProps: "transform" }); gsap.set([sky, cityL, "#fg"], { opacity: 1 }); gsap.to(".flash", { opacity: 0, duration: .45, delay: .1 }); } })
+    .to(track, { scale: s, transformOrigin: `${ox}px ${oy}px`, duration: .9, ease: "power3.inOut" })
+    .to([sky, cityL, "#fg"], { opacity: .35, duration: .9, ease: "power2.in" }, 0)
+    .to(".flash", { opacity: 1, duration: .28, ease: "power1.in" }, .66);
+}
+function flyOut() {
+  lenis && lenis.start();
+  if (!flyBack || reduceMotion || !window.gsap) return;
+  const { ox, oy, s } = flyBack; flyBack = null;
+  gsap.fromTo(track, { scale: s * .6, transformOrigin: `${ox}px ${oy}px` }, { scale: 1, duration: .8, ease: "power3.out", clearProps: "transform" });
+}
+
+function initMotion() {
+  const G = window.gsap, ST = window.ScrollTrigger, html = document.documentElement;
+  if (!G || !ST || reduceMotion) { html.classList.remove("pre"); M = { rebuild() { minimap(); } }; M.rebuild(); return; }
+  G.registerPlugin(ST);
+  if (window.Lenis) {
+    lenis = new Lenis({ wrapper: street, content: track, orientation: "horizontal", gestureOrientation: "both", lerp: .085, wheelMultiplier: 1.1, smoothWheel: true });
+    lenis.on("scroll", () => { ST.update(); parallax(); if (!snapping) { clearTimeout(snapT); snapT = setTimeout(trySnap, 180); } });
+    G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
+  }
+  document.body.insertAdjacentHTML("beforeend", '<div class="flash" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>');
+
+  /* magnetic buttons */
+  const MAG = ".pill, .langs, .go-on, .finale .end a, .vacant a";
+  let mag = null;
+  const release = el => G.to(el, { x: 0, y: 0, duration: .8, ease: "elastic.out(1, .4)" });
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.target.closest?.(MAG); if (mag && mag !== el) release(mag); mag = el; if (!el) return;
+    const r = el.getBoundingClientRect(); G.to(el, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: "power3.out" });
+  });
+
+  /* idle: a neon sign buzzes now and then; a shooting star crosses the sky */
+  (function buzz() {
+    const ns = [...track.querySelectorAll(".tate.neon, .s-techgear .sign b, .s-lab .sign b")].filter(n => { const r = n.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; });
+    const n = ns[Math.random() * ns.length | 0];
+    if (n) G.timeline().to(n, { opacity: .25, duration: .05 }).to(n, { opacity: 1, duration: .04 }).to(n, { opacity: .4, duration: .06, delay: .08 }).to(n, { opacity: 1, duration: .12 });
+    G.delayedCall(2.5 + Math.random() * 4, buzz);
+  })();
+  (function star() {
+    const s = document.querySelector(".shoot"), x = innerWidth * (.15 + Math.random() * .6), y = innerHeight * (.05 + Math.random() * .2);
+    G.set(s, { x, y, rotation: 18, opacity: 0 }); G.to(s, { keyframes: [{ opacity: 1, duration: .12 }, { x: x + 300, y: y + 98, opacity: 0, duration: .75, ease: "power1.in" }] });
+    G.delayedCall(9 + Math.random() * 9, star);
+  })();
+
+  /* hover spotlight + furin (mouse only; touch must never leave houses dimmed) */
+  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const sh = e.target.closest(".shop"); if (!sh || sh.classList.contains("hot")) return;
+    track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); sh.classList.add("hot"); track.classList.add("spot"); furin(); });
+  track.addEventListener("pointerleave", () => { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); });
+  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && !e.target.closest(".shop")) { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); } });
+
+  M = {
+    ctx: null,
+    rebuild() {
+      if (this.ctx) this.ctx.revert();
+      this.ctx = G.context(() => this.make());
+      if (lenis) lenis.resize(); minimap(); ST.refresh();
+    },
+    make() {
+      const sc = { scroller: street, horizontal: true };
+      /* lights come on as a house walks into the middle */
+      track.querySelectorAll(".shop").forEach(sh => {
+        G.fromTo(sh.querySelector(".house"), { filter: "brightness(.42) saturate(.7)" }, { filter: "brightness(1) saturate(1)", ease: "none",
+          scrollTrigger: { ...sc, trigger: sh, start: "left right", end: "center 62%", scrub: .4 } });
+      });
+      /* torii finale */
+      const fin = track.querySelector(".finale");
+      if (fin) {
+        if (!fin.querySelector(".halo")) fin.insertAdjacentHTML("afterbegin", '<i class="halo"></i>');
+        G.fromTo(fin.querySelector(".torii"), { filter: "brightness(.45) drop-shadow(0 0 0 #e5483b00)" }, { filter: "brightness(1.08) drop-shadow(0 0 40px #e5483b88)", ease: "none",
+          scrollTrigger: { ...sc, trigger: fin, start: "left right", end: "center 55%", scrub: .5 } });
+        G.fromTo(fin.querySelector(".halo"), { opacity: 0, scale: .6 }, { opacity: 1, scale: 1.15, ease: "none", scrollTrigger: { ...sc, trigger: fin, start: "left 80%", end: "center 50%", scrub: .5 } });
+        G.from(fin.querySelectorAll(".end .w i"), { yPercent: 110, duration: .9, stagger: .07, ease: "power4.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 85%", toggleActions: "play none none reverse" } });
+        G.from(fin.querySelector(".end a"), { y: 24, opacity: 0, duration: .7, ease: "power3.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 80%", toggleActions: "play none none reverse" } });
+      }
+    }
+  };
+  M.rebuild();
+
+  /* intro */
+  html.classList.remove("pre");
+  const first = [...track.querySelectorAll(".shop")].filter(s => s.getBoundingClientRect().left < innerWidth);
+  const fgFirst = [...document.querySelectorAll(".fg img")].filter(i => i.getBoundingClientRect().left < innerWidth);
+  G.timeline({ defaults: { ease: "power3.out" } })
+    .from(sky, { opacity: 0, duration: 1.6, ease: "power2.out" })
+    .from(cityL, { yPercent: 35, opacity: 0, duration: 1.5 }, .15)
+    .from(".intro h1 .w i", { yPercent: 115, duration: 1, stagger: .07, ease: "power4.out" }, .35)
+    .from(".intro p, .go-on", { y: 22, opacity: 0, duration: .8, stagger: .1 }, .95)
+    .from(first, { y: 90, opacity: 0, duration: 1.2, stagger: .14 }, .55)
+    .from(fgFirst, { y: 60, opacity: 0, duration: 1.1, stagger: .1 }, .8)
+    .from(".nobori", { y: -50, opacity: 0, rotation: -5, duration: 1, ease: "back.out(1.7)" }, 1.15)
+    .from("header .logo, header .hr > *", { y: -18, opacity: 0, duration: .6, stagger: .06 }, 1.2)
+    .from("#mmap, #hint", { y: 20, opacity: 0, duration: .7, stagger: .1 }, 1.5);
+}
+document.addEventListener("DOMContentLoaded", () => window.__vend.then(initMotion));
+
+render();
+const k0 = location.hash.slice(1); if (k0 && proj(k0)) { const w = track.querySelector(`.win[data-k="${k0}"]`); w && w.scrollIntoView({ inline: "center", block: "nearest" }); openProject(k0); }
+</script>
+</body>
+</html>

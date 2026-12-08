@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2f2ee">
+<meta name="theme-color" content="#fbfbfc">
 <script>try{if(/[?&]motion=full\b/.test(location.search)||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-motion");setTimeout(function(){document.documentElement.classList.add("h1-ready")},2500)}}catch(e){}</script>
-<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#0f110f";}}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#0b0b0e";}}catch(e){}</script>
 <title>asror.dev · сайты, монтаж, боты</title>
 <meta name="description" content="Сайты, магазины в Telegram, боты и видеомонтаж для бизнеса.">
 <meta property="og:type" content="website">
@@ -24,16 +24,16 @@
 <style>
   :root {
     /* default theme "Day": warm paper + the same lantern amber */
-    --bg: #f2f2ee; --ink: #121412; --muted: #5f625c; --line: #dcded6; --card: #fbfbf8;
-    --accent: #c4f135; --accent-ink: #121412; --accent-text: #4a6800; --contact-bg: #121412; --contact-ink: #f2f2ee;
-    --bg2: #e7e8e1; --glow: .5; --grain: .08; --r-s: 12px; --r-l: 22px;
+    --bg: #fbfbfc; --ink: #0e0e10; --muted: #5f5f68; --line: #e4e4ea; --card: #ffffff;
+    --accent: #6d4aff; --accent-ink: #ffffff; --accent-text: #5634e8; --contact-bg: #0e0e10; --contact-ink: #fbfbfc;
+    --bg2: #f1f0f6; --glow: .5; --grain: .08; --r-s: 12px; --r-l: 22px;
     --f-display: "Unbounded", "Manrope", system-ui, sans-serif; --f-text: "Manrope", system-ui, sans-serif;
     color-scheme: light;
   }
   /* theme "Night": dark asphalt + lantern amber, same mood as the night street */
   html[data-theme="dark"] {
-    --bg: #0f110f; --ink: #ecefe6; --muted: #9ba095; --line: #2a2f29; --card: #171a17;
-    --accent-text: #c4f135; --contact-bg: #c4f135; --contact-ink: #121412; --bg2: #0a0c0a; --glow: .3; --grain: .06; color-scheme: dark;
+    --bg: #0b0b0e; --ink: #f4f4f6; --muted: #9c9ca8; --line: #26262e; --card: #15151a;
+    --accent-text: #a995ff; --contact-bg: #6d4aff; --contact-ink: #ffffff; --bg2: #070709; --glow: .3; --grain: .06; color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -513,7 +513,7 @@ function themeLabel() { const d = document.documentElement.dataset.theme === "da
 document.getElementById("theme-t").addEventListener("click", () => {
   const d = document.documentElement.dataset.theme !== "dark";
   if (d) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name="theme-color"]').content = d ? "#0f110f" : "#f2f2ee";
+  document.querySelector('meta[name="theme-color"]').content = d ? "#0b0b0e" : "#fbfbfc";
   try { localStorage.setItem("theme", d ? "dark" : "light"); } catch(e) {}
   themeLabel();
 });

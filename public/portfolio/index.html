@@ -19,12 +19,13 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --bg: #050605; --surface: rgba(255,255,255,.04); --surface2: rgba(255,255,255,.06); --border: rgba(255,255,255,.08); --border2: rgba(255,255,255,.14);
     --ink: #F2F5EE; --muted: #8A918A; --lime: #D4FF3A; --lime2: #9BE84A; --green: #7CFF4F; --teal: #2FE0B0; --blue: #3A8BFF;
-    --ease: cubic-bezier(.22, 1, .36, 1); --r: 20px; --r-l: 28px;
+    --ease: cubic-bezier(.22, 1, .36, 1); --rad: 20px; --r-l: 28px;
     --f-text: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     /* Instrument Serif has Latin only; Cyrillic letters fall back to Cormorant italic */
     --f-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
@@ -111,7 +112,7 @@
   .pgrid { display: flex; flex-wrap: wrap; gap: 20px; }
   .pgrid > .pcard { width: calc((100% - 40px) / 3); min-width: 0; }
   .pcard[hidden] { display: none !important; }
-  .pcard { position: relative; display: block; text-align: left; cursor: pointer; outline: none; padding: 10px 10px 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--border);
+  .pcard { position: relative; display: block; text-align: left; cursor: pointer; outline: none; padding: 10px 10px 18px; border-radius: var(--rad); background: var(--surface); border: 1px solid var(--border);
     transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease), background .5s var(--ease); }
   .pgrid .pcard:hover, .pgrid .pcard:focus-visible { transform: translateY(-4px); background: var(--surface2); border-color: rgba(124,255,79,.45);
     box-shadow: 0 0 0 1px rgba(124,255,79,.16), 0 0 46px -12px rgba(124,255,79,.38), 0 30px 60px -30px #000; }
@@ -187,7 +188,7 @@
   .svc-wrap > div { overflow: hidden; min-height: 0; }
   .svc-wrap.open { grid-template-rows: 1fr; }
   .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 28px; }
-  .svc > div { display: flex; flex-direction: column; min-height: 220px; padding: 26px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--border);
+  .svc > div { display: flex; flex-direction: column; min-height: 220px; padding: 26px; border-radius: var(--rad); background: var(--surface); border: 1px solid var(--border);
     opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .5s var(--ease), background .5s var(--ease); }
   .svc-wrap.open .svc > div { opacity: 1; transform: none; }
   .svc-wrap.open .svc > div:nth-child(2) { transition-delay: .06s; } .svc-wrap.open .svc > div:nth-child(3) { transition-delay: .12s; } .svc-wrap.open .svc > div:nth-child(4) { transition-delay: .18s; } .svc-wrap.open .svc > div:nth-child(5) { transition-delay: .24s; } .svc-wrap.open .svc > div:nth-child(6) { transition-delay: .3s; }
@@ -243,6 +244,10 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-top: 28px; padding-bottom: 44px; }
   footer a { text-decoration: none; transition: color .3s var(--ease); }
   footer a:hover { color: var(--ink); }
+
+  /* sections below the first screen are laid out only when near the viewport */
+  #free, #services, #contact, .bigmark, footer { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+  #work { content-visibility: auto; contain-intrinsic-size: auto 2400px; }
 
   /* film grain over everything */
   body::after { content: ""; position: fixed; inset: 0; z-index: 65; pointer-events: none; opacity: .07;
@@ -525,7 +530,9 @@ function render() {
   const ol = document.getElementById("of-steps");
   ol.innerHTML = t.of_steps.map(s => `<li class="reveal">${s}</li>`).join("");
   [...ol.children].forEach(li => io.observe(li));
-  moveTabPill(); tabCounts();
+  tabCounts();
+  // measure in the next frame, together with the normal layout, instead of forcing an extra one now
+  requestAnimationFrame(() => { moveTabPill(); mqMeasure(); });
   try { localStorage.setItem("lang", lang); } catch(e) {}
   if (window.heroIntro) window.heroIntro();
 }
@@ -539,7 +546,7 @@ function cardHTML(p, i, t) {
   const link = p.url ? `<a class="open" href="${p.url}" target="_blank" rel="noopener">${p.go || (p.code ? t.code : t.demo)} ↗</a>`
                      : `<a class="open" href="#${p.key}">${t.watch} →</a>`;
   return `<div class="pcard${vid && p.r < 1 ? " vert" : ""}" data-i="${i}" data-cat="${p.cat || "web"}" role="button" tabindex="0"${vid ? ` style="--r:${p.r}"` : ""}>
-      <div class="vid" style="background-image:url(media/prev-${p.key}.jpg)"><video src="media/prev-${p.key}.mp4" poster="media/prev-${p.key}.jpg" muted loop playsinline preload="none"></video>${vid ? PLAY : ""}</div>
+      <div class="vid" data-bg="media/prev-${p.key}.jpg"><video data-src="media/prev-${p.key}.mp4" muted loop playsinline preload="none"></video>${vid ? PLAY : ""}</div>
       <div class="row"><h4>${p.name}${p.client ? `<span class="badge">${t.client}</span>` : ""}</h4><span class="t">${p.tag}</span></div>
       ${link}
     </div>`;
@@ -582,7 +589,9 @@ document.querySelectorAll("#ptabs button").forEach(b => b.addEventListener("clic
 addEventListener("resize", moveTabPill);
 
 // project cards: previews play only while visible; details in a modal
-const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
+// preview images load only when a card comes near the screen
+const imgIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target; d.style.backgroundImage = `url(${d.dataset.bg})`; imgIO.unobserve(d); }), { rootMargin: "400px 0px" });
 let tfIO = null;
 function setupTouchFocus(g) {
   if (tfIO) { tfIO.disconnect(); tfIO = null; }
@@ -596,7 +605,7 @@ function setupTouchFocus(g) {
 }
 function bindCards() {
   document.querySelectorAll(".pcard").forEach(c => {
-    vio.observe(c.querySelector("video"));
+    vio.observe(c.querySelector("video")); imgIO.observe(c.querySelector(".vid"));
     c.addEventListener("click", e => { const a = e.target.closest(".open"); if (a && !a.getAttribute("href").startsWith("#")) return; if (a) e.preventDefault(); openProject(+c.dataset.i); });
     c.addEventListener("keydown", e => { if (e.key === "Enter" && !e.target.closest(".open")) openProject(+c.dataset.i); });
   });
@@ -641,11 +650,16 @@ if (MOTION && matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901
 }
 
 // marquee: driven by JS so it moves on every phone, whatever the motion settings
-let mqX = 0, mqT = 0, mqBoost = 0;
+let mqX = 0, mqT = 0, mqBoost = 0, mqHalf = 0;
+const mqEl = document.getElementById("mq");
+// width is measured only when it can change (language, resize, fonts): reading it every frame forced a page layout
+let mqNarrow = innerWidth < 900;
+const mqMeasure = () => { mqHalf = mqEl.scrollWidth / 2; mqNarrow = innerWidth < 900; };
+addEventListener("resize", mqMeasure); document.fonts && document.fonts.ready.then(mqMeasure);
 (function mqTick(ts) {
-  const el = document.getElementById("mq"), dt = mqT ? Math.min(ts - mqT, 50) : 0; mqT = ts;
-  const half = el.scrollWidth / 2;
-  if (half) { mqBoost *= .92; mqX -= dt * (innerWidth < 900 ? .04 : .05) * (1 + mqBoost); if (-mqX >= half) mqX += half; el.style.transform = `translate3d(${mqX}px,0,0)`; }
+  const el = mqEl, dt = mqT ? Math.min(ts - mqT, 50) : 0; mqT = ts;
+  const half = mqHalf;
+  if (half) { mqBoost *= .92; mqX -= dt * (mqNarrow ? .04 : .05) * (1 + mqBoost); if (-mqX >= half) mqX += half; el.style.transform = `translate3d(${mqX}px,0,0)`; }
   requestAnimationFrame(mqTick);
 })(0);
 
@@ -733,7 +747,7 @@ addEventListener("DOMContentLoaded", () => {
 <script>
 // Ribbons of light: one full-screen fragment shader behind the hero.
 // Low-res buffer (DPR <= 1.5, 0.5-0.6 scale), paused off-screen, one still frame for reduced motion / weak devices, CSS fallback without WebGL.
-(function () {
+function initRibbons() {
   const hero = document.querySelector(".hero"), cv = document.getElementById("rib");
   const full = /[?&]motion=full\b/.test(location.search);
   const mobile = matchMedia("(max-width: 900px)").matches;
@@ -838,10 +852,11 @@ void main(){
     play();
   }
   cv.addEventListener("webglcontextlost", e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; cv.classList.remove("on"); });
-  // start after the page is in: the CSS ribbons cover the first paint
-  const go = () => (window.requestIdleCallback || setTimeout)(start, { timeout: 1500 });
-  document.readyState === "complete" ? go() : addEventListener("load", go);
-})();
+  start();
+}
+// WebGL setup (context, shader compile) waits until the page has loaded and the main thread is idle; the CSS ribbons cover the first paint
+const ribGo = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(initRibbons, { timeout: 2000 }), 300);
+document.readyState === "complete" ? ribGo() : addEventListener("load", ribGo);
 </script>
 </body>
 </html>

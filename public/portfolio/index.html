@@ -11,11 +11,14 @@
 <meta property="og:url" content="https://asror-dev.vercel.app/">
 <meta property="og:title" content="asror.dev · сайты, монтаж, боты">
 <meta property="og:description" content="Сайты и магазины в Telegram, боты, монтаж видео: интервью, Reels, реклама. Первая неделя сайта бесплатно.">
-<meta property="og:image" content="https://asror-dev.vercel.app/media/og.png?v=3">
+<meta property="og:image" content="https://asror-dev.vercel.app/media/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://asror-dev.vercel.app/media/og.png?v=3">
+<meta name="twitter:image" content="https://asror-dev.vercel.app/media/og.jpg?v=4">
+<link rel="icon" href="/portfolio/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/portfolio/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/portfolio/apple-touch-icon.png">
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preload" href="/portfolio/fonts/geist-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/portfolio/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +41,8 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; background: var(--bg); }
+  html:not(.lenis) { scroll-padding-top: 72px; }   /* native anchor jumps (no smooth-scroll library) stop below the fixed header */
+  @media (prefers-reduced-motion: reduce) { html:not(.js-motion) { scroll-behavior: auto; } }
   body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; }
   ::selection { background: var(--accent); color: #050605; }
@@ -54,7 +59,7 @@
   header { position: fixed; top: 0; left: 0; right: 0; z-index: 30; border-bottom: 1px solid transparent; transition: background .5s var(--ease), border-color .5s var(--ease), backdrop-filter .5s var(--ease); }
   header.scrolled { background: rgba(7,6,11,.62); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); border-color: var(--border); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
-  .logo { font-weight: 600; font-size: 19px; letter-spacing: -.03em; text-decoration: none; }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 19px; letter-spacing: -.03em; text-decoration: none; }
   .logo span { color: var(--accent); }
   nav { display: flex; align-items: center; gap: 22px; }
   nav .nl { text-decoration: none; font-size: 15px; color: var(--muted); transition: color .3s var(--ease); }
@@ -278,7 +283,7 @@
     .wrap { padding-left: 20px; padding-right: 20px; }
     nav { gap: 10px; }
     nav .nl { display: none; }
-    .langs button { min-width: 40px; height: 40px; }
+    .langs button { min-width: 44px; height: 44px; }
     .tg-top { width: 44px; min-height: 44px; padding: 0; }
     .tg-top span { display: none; }
     .bar { height: 64px; }
@@ -328,7 +333,7 @@
     .pgrid:not(.vids) .open { margin: 6px 4px 0; font-size: 13px; }
   }
   @media (min-width: 601px) and (max-width: 900px) { .pgrid > .pcard { width: calc(50% - 6px); } .pgrid.vids > .pcard { width: calc(33.333% - 8px); } .svc { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 380px) { .logo { font-size: 17px; } .langs button { min-width: 36px; } }
+  @media (max-width: 380px) { .logo { font-size: 17px; } nav { gap: 6px; } .langs { gap: 2px; } .langs button { min-width: 42px; } }
   /* desktop only: the title waits for SplitText (max 2.5s); phones show it at once for a fast first paint */
   @media (min-width: 901px) { .js-motion:not(.h1-ready) .hero h1 { visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) {
@@ -363,7 +368,7 @@
   <div class="marquee"><div id="mq"></div></div>
 
   <section class="wrap" id="work">
-    <div class="sec-head reveal"><h2 data-i="work_h" data-html>Работы</h2><span class="mono" data-i="more_hint">Нажмите на карточку</span></div>
+    <div class="sec-head reveal"><h2 data-i="work_h" data-html>Мои <em>работы</em></h2><span class="mono" data-i="more_hint">Нажмите на карточку</span></div>
     <div class="ptabs" id="ptabs"><span class="pill"></span><button data-c="web" class="on"><span data-i="tab_web">Сайты и боты</span><sup></sup></button><button data-c="video"><span data-i="tab_video">Видео и монтаж</span><sup></sup></button></div>
     <div class="pgrid" id="pgrid"></div>
   </section>
@@ -417,7 +422,7 @@ const T = {
   nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты",
   h1:"Веб-сайты, Telegram-боты, <span class='nw'>монтаж —</span> всё <em>для вашего бизнеса</em>",
   status:"Беру новые проекты", write:"Написать в Telegram",
-  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"<em>Работы</em>", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я <em>делаю</em>", svc_n:"услуг", how_h:"Как работаем",
+  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Мои <em>работы</em>", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я <em>делаю</em>", svc_n:"услуг", how_h:"Как работаем",
   c_h:"Напишите мне, обсудим <em>ваш проект</em>", phone:"Телефон",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина <em>бесплатно на неделю</em>", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
@@ -451,7 +456,7 @@ const T = {
   nav_work:"Work", nav_services:"Services", nav_contact:"Contact",
   h1:"Websites, Telegram bots, video <span class='nw'>editing —</span> everything <em>for your business</em>",
   status:"Available for new projects", write:"Message on Telegram",
-  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"<em>Work</em>", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I <em>do</em>", svc_n:"services", how_h:"How we work",
+  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"My <em>work</em>", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I <em>do</em>", svc_n:"services", how_h:"How we work",
   c_h:"Message me and we'll talk about <em>your project</em>", phone:"Phone",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   of_tag:"Free for a week", of_h:"A website for your shop, <em>free for one week</em>", of_p:"See how it works, then decide.", of_go:"I want a free week",
@@ -485,7 +490,7 @@ const T = {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa",
   h1:"Veb-saytlar, Telegram-botlar, <span class='nw'>montaj —</span> <em>biznesingiz uchun</em> hammasi",
   status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
-  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"<em>Ishlar</em>", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima <em>qilaman</em>", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
+  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Mening <em>ishlarim</em>", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima <em>qilaman</em>", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
   c_h:"Menga yozing, <em>loyihangizni</em> gaplashamiz", phone:"Telefon",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt <em>bir hafta bepul</em>", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
@@ -536,6 +541,7 @@ function render() {
   const t = T[lang];
   if (window.heroRevert) window.heroRevert();
   document.documentElement.lang = lang;
+  document.title = { ru: "asror.dev · сайты, монтаж, боты", uz: "asror.dev · saytlar, montaj, botlar", en: "asror.dev · websites, video editing, bots" }[lang];
   document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v == null) return; el.hasAttribute("data-html") ? (el.innerHTML = v) : (el.textContent = v); });
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
   const m = t.mq.map(x => `<span>${x}</span>`).join(""); document.getElementById("mq").innerHTML = m + m;
@@ -693,6 +699,16 @@ const svcTog = document.getElementById("svc-tog"), svcWrap = document.getElement
 const setSvc = open => { svcWrap.classList.toggle("open", open); svcTog.setAttribute("aria-expanded", open); };
 svcTog.addEventListener("click", () => setSvc(!svcWrap.classList.contains("open")));
 document.querySelectorAll('a[href="#services"]').forEach(a => a.addEventListener("click", () => setSvc(true)));
+// without the smooth-scroll library (reduced motion): jump instantly, then re-check once the sections on the way have been drawn
+document.querySelectorAll('a[href="#top"], a[href="#work"], a[href="#services"], a[href="#contact"], a[href="#free"]').forEach(a =>
+  a.addEventListener("click", e => {
+    if (window.lenis) return;
+    const id = a.getAttribute("href").slice(1), el = document.getElementById(id);
+    e.preventDefault();
+    const jump = () => id === "top" || !el ? scrollTo({ top: 0, behavior: "instant" }) : el.scrollIntoView({ behavior: "instant" });
+    const fix = () => { if (el && id !== "top" && Math.abs(el.getBoundingClientRect().top - 72) > 4) jump(); };
+    jump(); requestAnimationFrame(() => requestAnimationFrame(fix)); setTimeout(fix, 150); setTimeout(fix, 400);
+  }));
 
 // header glass + scroll reveal (fade + 24px up; items entering together get an 80ms step)
 const hdr = document.getElementById("hdr");

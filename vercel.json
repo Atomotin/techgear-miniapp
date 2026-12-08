@@ -8,6 +8,7 @@
     { "src": "^/admin/?$", "dest": "/admin.html" },
     { "src": "^/$", "has": [{ "type": "host", "value": "asror-dev.vercel.app" }], "dest": "/portfolio/index.html" },
     { "src": "^/media/(.*)$", "has": [{ "type": "host", "value": "asror-dev.vercel.app" }], "dest": "/portfolio/media/$1" },
+    { "src": "^/(favicon[.]ico|apple-touch-icon[.]png)$", "has": [{ "type": "host", "value": "asror-dev.vercel.app" }], "dest": "/portfolio/$1" },
     { "src": "^/$", "has": [{ "type": "host", "value": "asror-medclinic.vercel.app" }], "dest": "/medsite-demo/index.html" },
     { "src": "^/([a-z-]+)$", "has": [{ "type": "host", "value": "asror-medclinic.vercel.app" }], "dest": "/medsite-demo/$1.html" },
     { "src": "^/(.+)$", "has": [{ "type": "host", "value": "asror-medclinic.vercel.app" }], "dest": "/medsite-demo/$1" }

@@ -255,6 +255,26 @@
   .offer { box-shadow: 0 0 0 1.5px var(--accent); }
   .offer .go, .pbox .go { color: var(--accent-ink); }
   .pbox .x { color: #141210; }
+
+  /* video tab: a wall of screens; the one you point at comes into focus */
+  .pgrid.vids .vid { transition: transform .45s cubic-bezier(.2,.9,.3,1.2), filter .45s, box-shadow .45s; }
+  .pgrid.vids .vid::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .45s;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.5)); }
+  .pgrid.vids .vid .ply { z-index: 2; }
+  @media (hover: hover) {
+    .pgrid.vids:hover .pcard .vid { filter: brightness(.42) saturate(.5) blur(1.5px); transform: scale(.97); }
+    .pgrid.vids:hover .pcard:hover .vid { filter: none; transform: scale(1.04); box-shadow: 0 30px 60px -28px #000c, 0 0 0 2px var(--accent); }
+    .pgrid.vids .pcard:hover .vid::after { opacity: 0; }
+  }
+  .pgrid.vids.tfocus .pcard .vid { filter: brightness(.5) saturate(.6); transform: scale(.97); }
+  .pgrid.vids.tfocus .pcard.focus .vid { filter: none; transform: scale(1.02); box-shadow: 0 0 0 2px var(--accent); }
+  .pgrid.vids .pcard.focus .vid::after { opacity: 0; }
+  /* free week: steps are cards that land one on another */
+  .offer li { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 12px 26px -20px #0007; will-change: transform; }
+  /* giant wordmark at the end of the page */
+  .bigmark { overflow: hidden; padding: 56px 0 0; text-align: center; white-space: nowrap; user-select: none; font-family: var(--f-display); font-weight: 700; font-size: clamp(56px, 13.4vw, 220px); line-height: .9; letter-spacing: -.05em; color: var(--ink); }
+  .bigmark span { display: inline-block; will-change: transform; }
+  .bigmark .dot { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -322,6 +342,7 @@
     </div>
   </section>
 </main>
+<div class="bigmark" aria-hidden="true"><span>a</span><span>s</span><span>r</span><span>o</span><span>r</span><span class="dot">.</span><span>d</span><span>e</span><span>v</span></div>
 <footer class="wrap mono"><span>© 2026 asror.dev</span><a href="https://www.instagram.com/_asror_b/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @_asror_b ↗</a><span data-i="made">Сделано вручную</span></footer>
 
 <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" data-lenis-prevent><div class="pbox">
@@ -488,6 +509,14 @@ function renderGrid(animate) {
   g.innerHTML = t.projects.map((p, i) => ((p.cat || "web") === ptab ? cardHTML(p, i, t) : "")).join("");
   bindCards();
   const cards = [...g.children];
+  setupTouchFocus(g);
+  const motionOK = /[?&]motion=full/.test(location.search) || !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animate && ptab === "video" && motionOK) { cards.forEach((c, k) => c.querySelector(".vid").animate(
+    [{ transform: "scaleY(.012) scaleX(.6)", filter: "brightness(5)", opacity: 0 },
+     { transform: "scaleY(.012) scaleX(1)", filter: "brightness(5)", opacity: 1, offset: .35 },
+     { transform: "scaleY(1.04) scaleX(1)", filter: "brightness(1.6)", offset: .7 },
+     { transform: "none", filter: "none" }],
+    { duration: 750, delay: k * 120, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" })); return; }
   if (animate) cards.forEach((c, k) => c.animate(
     [{ opacity: 0, transform: "translateY(46px) scale(.94) rotate(" + (k % 2 ? 1.5 : -1.5) + "deg)", filter: "blur(8px)" },
      { opacity: 1, transform: "none", filter: "blur(0)" }],
@@ -517,6 +546,17 @@ addEventListener("resize", moveTabPill);
 
 // project cards: previews play only while visible; details in a modal
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
+let tfIO = null;
+function setupTouchFocus(g) {
+  if (tfIO) { tfIO.disconnect(); tfIO = null; }
+  g.classList.remove("tfocus");
+  if (!g.classList.contains("vids") || !matchMedia("(hover: none)").matches) return;
+  tfIO = new IntersectionObserver(es => {
+    es.forEach(e => e.target.classList.toggle("focus", e.isIntersecting));
+    g.classList.toggle("tfocus", !!g.querySelector(".pcard.focus"));
+  }, { rootMargin: "-42% 0px -42% 0px" });
+  [...g.children].forEach(c => tfIO.observe(c));
+}
 function bindCards() {
   document.querySelectorAll(".pcard").forEach(c => {
     vio.observe(c.querySelector("video"));
@@ -615,7 +655,6 @@ addEventListener("DOMContentLoaded", () => {
   new MutationObserver(() => document.getElementById("pmodal").classList.contains("on") ? lenis.stop() : lenis.start())
     .observe(document.getElementById("pmodal"), { attributes: true, attributeFilter: ["class"] });
   // services list changes height: re-measure after it opens/closes
-  document.getElementById("svc-tog").addEventListener("click", () => setTimeout(() => ScrollTrigger.refresh(), 650));
 
   // marquee follows scroll speed
   lenis.on("scroll", e => { mqBoost = Math.min(Math.abs(e.velocity) * .35, 14); });
@@ -629,11 +668,29 @@ addEventListener("DOMContentLoaded", () => {
     gsap.from(".contact", { scale: .92, borderRadius: 48, ease: "none",
       scrollTrigger: { trigger: "#contact", start: "top bottom", end: "top 35%", scrub: true } });
   });
+  // free week: tag pops, steps land on each other like cards
+  mm.add("(min-width: 901px)", () => {
+    gsap.timeline({ scrollTrigger: { trigger: "#free", start: "top 85%", end: "center 50%", scrub: .7 } })
+      .from("#free .tagf", { scale: 0, rotation: -14, ease: "back.out(2.5)", duration: .5 })
+      .from("#of-steps li", { y: 150, rotation: i => [-8, 6, -5][i % 3], scale: 1.15, opacity: 0, stagger: .4, ease: "back.out(1.3)", duration: 1 }, "<.1")
+      .from("#free .go", { y: 30, opacity: 0, duration: .5 }, "-=.3");
+    // wordmark letters rise out of the floor as you reach the end
+    gsap.from(".bigmark span", { yPercent: 105, rotation: 8, stagger: .06, ease: "none",
+      scrollTrigger: { trigger: ".bigmark", start: "top bottom", end: "bottom bottom", scrub: .5 } });
+  });
+  mm.add("(max-width: 900px)", () => {
+    gsap.from("#of-steps li", { y: 70, rotation: i => [-5, 4, -3][i % 3], opacity: 0, duration: .8, stagger: .16, ease: "back.out(1.4)",
+      scrollTrigger: { trigger: "#of-steps", start: "top 85%", once: true } });
+    gsap.from(".bigmark span", { yPercent: 105, duration: .9, stagger: .05, ease: "expo.out",
+      scrollTrigger: { trigger: ".bigmark", start: "top 95%", once: true } });
+  });
   // section headings rise in
   gsap.utils.toArray(".sec-head h2, .offer h2, .contact h2, #services h2").forEach(h =>
     gsap.from(h, { yPercent: 60, opacity: 0, duration: .9, ease: "expo.out",
       scrollTrigger: { trigger: h, start: "top 88%", once: true } }));
   addEventListener("load", () => ScrollTrigger.refresh());
+  // page height changes (tab switch, language, services list): re-measure the scroll triggers
+  let rfT; new ResizeObserver(() => { clearTimeout(rfT); rfT = setTimeout(() => ScrollTrigger.refresh(), 120); }).observe(document.body);
 });
 </script>
 </body>

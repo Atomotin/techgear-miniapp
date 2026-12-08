@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#f2f2ee">
 <script>try{if(/[?&]motion=full\b/.test(location.search)||!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-motion");setTimeout(function(){document.documentElement.classList.add("h1-ready")},2500)}}catch(e){}</script>
-<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#101216";}}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]').content="#0f110f";}}catch(e){}</script>
 <title>asror.dev · сайты, монтаж, боты</title>
 <meta name="description" content="Сайты, магазины в Telegram, боты и видеомонтаж для бизнеса.">
 <meta property="og:type" content="website">
@@ -24,16 +24,16 @@
 <style>
   :root {
     /* default theme "Day": warm paper + the same lantern amber */
-    --bg: #f4f1ea; --ink: #17181c; --muted: #66625b; --line: #ddd7cb; --card: #fbfaf6;
-    --accent: #f2a541; --accent-ink: #141210; --accent-text: #a35407; --contact-bg: #f2a541; --contact-ink: #141210;
-    --bg2: #ece7dc; --glow: .5; --grain: .08; --r-s: 12px; --r-l: 22px;
+    --bg: #f2f2ee; --ink: #121412; --muted: #5f625c; --line: #dcded6; --card: #fbfbf8;
+    --accent: #c4f135; --accent-ink: #121412; --accent-text: #4a6800; --contact-bg: #121412; --contact-ink: #f2f2ee;
+    --bg2: #e7e8e1; --glow: .5; --grain: .08; --r-s: 12px; --r-l: 22px;
     --f-display: "Unbounded", "Manrope", system-ui, sans-serif; --f-text: "Manrope", system-ui, sans-serif;
     color-scheme: light;
   }
   /* theme "Night": dark asphalt + lantern amber, same mood as the night street */
   html[data-theme="dark"] {
-    --bg: #101216; --ink: #ece7de; --muted: #9a958c; --line: #2a2e36; --card: #171a20;
-    --accent-text: #f2a541; --bg2: #0b0d10; --glow: .3; --grain: .06; color-scheme: dark;
+    --bg: #0f110f; --ink: #ecefe6; --muted: #9ba095; --line: #2a2f29; --card: #171a17;
+    --accent-text: #c4f135; --contact-bg: #c4f135; --contact-ink: #121412; --bg2: #0a0c0a; --glow: .3; --grain: .06; color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -47,7 +47,7 @@
   header.scrolled { border-color: var(--line); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .logo { font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
-  .logo span { color: var(--accent); }
+  .logo span { color: var(--accent-text); }
   nav { display: flex; gap: 26px; align-items: center; }
   nav a { text-decoration: none; font-size: 15px; color: var(--muted); }
   nav a:hover { color: var(--ink); }
@@ -72,12 +72,12 @@
   .hero-side { display: grid; gap: 18px; justify-items: start; }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 4px #2fb34422; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--accent-text); padding-bottom: 2px; }
 
   .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; padding: 14px 0; margin-top: 36px; }
   .marquee div { display: inline-block; will-change: transform; }
   .marquee span { font: 500 14px var(--f-text); margin-right: 38px; color: var(--muted); }
-  .marquee span::before { content: "✳ "; color: var(--accent); }
+  .marquee span::before { content: "✳ "; color: var(--accent-text); }
   @keyframes mq { to { transform: translateX(-50%); } }
 
   section.wrap { padding: 96px 28px; }
@@ -139,7 +139,7 @@
   .pbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fffe; font-size: 22px; cursor: pointer; z-index: 2; }
 
   /* free week offer */
-  .offer { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -36px #f2a54155; }
+  .offer { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -36px color-mix(in srgb, var(--accent) 33%, transparent); }
   .offer .tagf { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
   .offer h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 16px 0 12px; }
   .offer p { color: var(--muted); }
@@ -181,7 +181,7 @@
   .contact h2 { font-size: clamp(36px, 5.4vw, 72px); line-height: .98; letter-spacing: -.04em; }
   .contact h2 em { font-style: normal; color: inherit; }
   .clinks { display: grid; gap: 4px; }
-  .clinks a { display: flex; justify-content: space-between; text-decoration: none; padding: 14px 0; border-bottom: 1px solid #14121026; font-size: 18px; }
+  .clinks a { display: flex; justify-content: space-between; text-decoration: none; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 18px; }
   .clinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .clinks a span:last-child { font: 500 13px var(--f-text); color: inherit; opacity: .62; align-self: center; }
   footer { padding: 30px 0 50px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
@@ -255,7 +255,7 @@
   .marquee span { font-size: 15px; } .marquee span::before { content: "· "; }
   .offer { box-shadow: 0 0 0 1.5px var(--accent); }
   .offer .go, .pbox .go { color: var(--accent-ink); }
-  .pbox .x { color: #141210; }
+  .pbox .x { color: #121412; }
 
   /* video tab: a wall of screens; the one you point at comes into focus */
   .pgrid.vids .vid { transition: transform .45s cubic-bezier(.2,.9,.3,1.2), filter .45s, box-shadow .45s; }
@@ -299,7 +299,7 @@
   /* hand-drawn underline under the hero button (drawn by GSAP DrawSVG) */
   .btn.scribble { position: relative; border-bottom-color: transparent; }
   .btn .scr { position: absolute; left: -4px; right: -4px; bottom: -10px; width: calc(100% + 8px); height: 12px; overflow: visible; pointer-events: none; }
-  .btn .scr path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .btn .scr path { fill: none; stroke: var(--accent-text); stroke-width: 3; stroke-linecap: round; }
   /* hero title is hidden only until SplitText takes over (never longer than 2.5s) */
   .js-motion:not(.h1-ready) .hero h1 { visibility: hidden; }
   @media (max-width: 900px) { .hero h1 { font-size: clamp(32px, 9.4vw, 44px); } .hero::before { inset: -40px -20px 0; } }
@@ -513,7 +513,7 @@ function themeLabel() { const d = document.documentElement.dataset.theme === "da
 document.getElementById("theme-t").addEventListener("click", () => {
   const d = document.documentElement.dataset.theme !== "dark";
   if (d) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name="theme-color"]').content = d ? "#101216" : "#f4f1ea";
+  document.querySelector('meta[name="theme-color"]').content = d ? "#0f110f" : "#f2f2ee";
   try { localStorage.setItem("theme", d ? "dark" : "light"); } catch(e) {}
   themeLabel();
 });

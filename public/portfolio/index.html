@@ -221,23 +221,12 @@
     .mcta.on { transform: none; }
     footer { padding-bottom: 96px; }
   }
-  /* custom cursor + magnetic buttons (desktop, fine pointer only) */
-  .cur, .cur-dot { display: none; }
+  /* magnetic buttons (desktop, fine pointer only) */
   @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
-    html.has-cur, html.has-cur * { cursor: none !important; }
-    .cur, .cur-dot { display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); }
-    .cur-dot { width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 0 1.5px #fff; }
-    .cur { width: 18px; height: 18px; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: width .25s, height .25s, background .25s, border-color .25s, opacity .2s; font: 600 11px "Onest"; color: #fff; white-space: nowrap; }
-    .cur span { opacity: 0; transition: opacity .15s; }
-    .cur.link { width: 36px; height: 36px; border-color: var(--accent); background: #7a52e01a; }
-    .cur.label { width: 74px; height: 74px; background: var(--accent); border-color: var(--accent); }
-    .cur.label span { opacity: 1; }
-    .cur.dark { border-color: #fff; }
-    .cur.hide, .cur-dot.hide { opacity: 0; }
     .mag { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); will-change: transform; }
     .mag.pull { transition: transform .12s linear; }
   }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .hero h1 .w > span { transform: none; } .hero-side, .hero .mono { opacity: 1; } .cur { transition: width .25s, height .25s, background .25s !important; } .mag { transition: transform .3s ease !important; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .hero h1 .w > span { transform: none; } .hero-side, .hero .mono { opacity: 1; } .mag { transition: transform .3s ease !important; } }
 </style>
 </head>
 <body>
@@ -312,7 +301,6 @@
   <div class="in"><span class="mono" id="pm-t"></span><h3 id="pm-h"></h3><p id="pm-p"></p>
     <div class="acts"><a class="go" id="pm-go" target="_blank" rel="noopener"></a><a class="btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="want">Хочу такой же</span> →</a></div></div>
 </div></div>
-<div class="cur" id="cur"><span></span></div><div class="cur-dot" id="cur-dot"></div>
 <a class="mcta" id="mcta" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
 
 <script>
@@ -515,27 +503,8 @@ addEventListener("scroll", () => {
   mcta.classList.toggle("on", !busy);
 }, { passive: true });
 
-// custom cursor + magnetic buttons (desktop only)
+// magnetic buttons (desktop only)
 if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) {
-  document.documentElement.classList.add("has-cur");
-  const cur = document.getElementById("cur"), dot = document.getElementById("cur-dot"), lab = cur.firstElementChild;
-  let mx = -100, my = -100, cx = -100, cy = -100;
-  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; }, { passive: true });
-  (function follow(){ cx += (mx - cx) * .5; cy += (my - cy) * .5; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
-  document.addEventListener("mouseover", e => {
-    const t = T[lang], el = e.target;
-    let text = "";
-    if (el.closest(".pcard")) text = el.closest(".open") ? "" : t.cur_more;
-    else if (el.closest(".phone")) text = t.cur_sound;
-    else if (el.closest(".opt")) text = t.cur_pick;
-    const link = !text && el.closest("a, button");
-    lab.textContent = text;
-    cur.classList.toggle("label", !!text);
-    cur.classList.toggle("link", !!link);
-    cur.classList.toggle("dark", !!el.closest(".contact, .result") && !text && !link);
-  });
-  document.addEventListener("mouseleave", () => { cur.classList.add("hide"); dot.classList.add("hide"); });
-  document.addEventListener("mouseenter", () => { cur.classList.remove("hide"); dot.classList.remove("hide"); });
   // magnetic: the element leans toward the cursor, springs back on leave
   document.querySelectorAll(".hero .btn, #r-go, .langs").forEach(el => {
     el.classList.add("mag");

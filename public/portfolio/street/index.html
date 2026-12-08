@@ -212,11 +212,6 @@ var n=0,L=["/portfolio/vendor/gsap.min.js","/portfolio/vendor/ScrollTrigger.min.
   .flash { position: fixed; inset: 0; z-index: 65; background: #0b1638; opacity: 0; pointer-events: none; }
   .track { transform-origin: 0 0; }
 
-  /* cursor ring */
-  .cur { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #ffc98acc; border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
-  .cur.show { opacity: 1; }
-  .cur.big { width: 66px; height: 66px; margin: -33px 0 0 -33px; background: #ffc98a1f; border-color: #ffc98a; }
-  .cur.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 
   /* minimap */
   .mmap { position: fixed; z-index: 16; left: 50%; bottom: 12px; transform: translateX(-50%); height: 46px; padding: 0 10px; border-radius: 12px; background: #0b1638b3; border: 1px solid #ffffff1f; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -230,7 +225,6 @@ var n=0,L=["/portfolio/vendor/gsap.min.js","/portfolio/vendor/ScrollTrigger.min.
   .mmap .tl.on { opacity: 1; }
   .hint { bottom: calc(var(--walk) * .55); }
   html.rm .fg .pool, html.rm .shop .win::after { animation: none; }
-  @media (pointer: coarse) { .cur { display: none; } }
   /* phones: native scroll with snap, no parallax except the sky, nothing blurred or blended over moving content */
   html.mob .finale { width: 100vw; justify-content: center; padding: 0; gap: 0; }
   html.mob .finale .torii { height: 33svh; }
@@ -710,17 +704,7 @@ function initMotion() {
     lenis.on("scroll", () => { ST.update(); parallax(); if (!snapping) { clearTimeout(snapT); snapT = setTimeout(trySnap, 180); } });
     G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
   }
-  document.body.insertAdjacentHTML("beforeend", '<div class="flash" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>' + (finePointer ? '<div class="cur" aria-hidden="true"></div>' : ""));
-
-  /* cursor ring */
-  const cur = document.querySelector(".cur");
-  if (cur) {
-    const qx = G.quickTo(cur, "x", { duration: .35, ease: "power3" }), qy = G.quickTo(cur, "y", { duration: .35, ease: "power3" });
-    addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; cur.classList.add("show"); qx(e.clientX); qy(e.clientY);
-      cur.classList.toggle("big", !!e.target.closest?.("a, button, .win, [role=button]")); });
-    document.addEventListener("pointerleave", () => cur.classList.remove("show"));
-    addEventListener("pointerdown", () => cur.classList.add("down")); addEventListener("pointerup", () => cur.classList.remove("down"));
-  }
+  document.body.insertAdjacentHTML("beforeend", '<div class="flash" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>');
 
   /* magnetic buttons */
   const MAG = ".pill, .langs, .go-on, .finale .end a, .vacant a";

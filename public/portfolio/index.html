@@ -252,7 +252,7 @@
   #contact { contain-intrinsic-size: auto 950px; } .bigmark { contain-intrinsic-size: auto 270px; } footer { contain-intrinsic-size: auto 93px; }
   @media (max-width: 900px) { #work { contain-intrinsic-size: auto 2400px; } #free { contain-intrinsic-size: auto 716px; } #services { contain-intrinsic-size: auto 278px; }
     #contact { contain-intrinsic-size: auto 620px; } .bigmark { contain-intrinsic-size: auto 141px; } footer { contain-intrinsic-size: auto 145px; } }
-  @media (max-width: 600px) { #work { contain-intrinsic-size: auto 4070px; } #free { contain-intrinsic-size: auto 855px; } #services { contain-intrinsic-size: auto 270px; }
+  @media (max-width: 600px) { #work { contain-intrinsic-size: auto 1960px; } #free { contain-intrinsic-size: auto 855px; } #services { contain-intrinsic-size: auto 270px; }
     #contact { contain-intrinsic-size: auto 640px; } .bigmark { contain-intrinsic-size: auto 100px; } footer { contain-intrinsic-size: auto 175px; } }
 
   /* film grain over everything */
@@ -313,6 +313,15 @@
     .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; min-height: 52px; justify-content: center; align-items: center; gap: 8px; background: var(--accent); color: #050605; text-decoration: none; font-weight: 600; border-radius: 99px; box-shadow: 0 14px 34px -12px rgba(0,0,0,.8); transform: translateY(150%); transition: transform .5s var(--ease); }
     .mcta.on { transform: none; }
     footer .wrap { padding-bottom: 96px; }
+  }
+  @media (max-width: 600px) {
+    /* phones: projects in two compact columns instead of one long list */
+    .pgrid:not(.vids) > .pcard { width: calc(50% - 6px); padding: 6px 6px 14px; }
+    .pgrid:not(.vids) .vid { aspect-ratio: 4 / 3; border-radius: 10px; }
+    .pgrid:not(.vids) .row { flex-direction: column; align-items: flex-start; gap: 2px; margin: 10px 4px 0; }
+    .pgrid:not(.vids) h4 { font-size: 15px; overflow-wrap: anywhere; }
+    .pgrid:not(.vids) .t { font-size: 11.5px; white-space: normal; }
+    .pgrid:not(.vids) .open { margin: 6px 4px 0; font-size: 13px; }
   }
   @media (min-width: 601px) and (max-width: 900px) { .pgrid > .pcard { width: calc(50% - 6px); } .pgrid.vids > .pcard { width: calc(33.333% - 8px); } .svc { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 380px) { .logo { font-size: 17px; } .langs button { min-width: 36px; } }
@@ -868,6 +877,8 @@ void main(){
   const POSES = [[".hero", [.24, -.5, .12, .19, 1]], ["#work", [-.05, .3, .22, .24, .45]], ["#free", [.6, -.25, .1, .18, .75]],
                  ["#services", [-.5, .45, .16, .22, .6]], ["#contact", [.55, -.65, .14, .21, .62]], ["footer", [0, .05, .2, .3, .55]]];
   const MOB = mobile ? [.3, .75, .9, 1.25, 1.05] : [1, 1, 1, 1, 1];   // phones: closer to the centre, wider, a bit brighter
+  // on a phone the stream sits right behind cards and contact rows: below the hero it glows quieter so text stays clean
+  if (mobile) [1, .5, .55, .5, .42, .4].forEach((b, i) => POSES[i][1][4] = b);
   const els = POSES.map(([q]) => document.querySelector(q));
   const dpr = Math.min(devicePixelRatio || 1, 1.5), scale = mobile ? .6 : .9;   // fine fibres need a sharper buffer than before
   let vw = innerWidth, vh = innerHeight, mids = [];

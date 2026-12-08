@@ -2,10 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>asror.dev — сайты, монтаж, боты</title>
 <meta name="description" content="Сайты, магазины в Telegram, боты и видеомонтаж для бизнеса.">
-<meta name="theme-color" content="#1c2142">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asror-dev.vercel.app/">
 <meta property="og:title" content="asror.dev — сайты, монтаж, боты">
@@ -18,256 +17,324 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&text=%E8%8A%B1%E5%8C%BB%E6%98%A0%E5%83%8F%E5%BA%8A%E5%B1%8B%E6%B0%B7%E5%BA%97%E7%A9%BA%E3%81%8D%E7%A0%94&family=Geologica:wght@400;500;600;700&family=Unbounded:wght@600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
-<script>(function(){var h=document.documentElement,q=location.search,r=matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]motion=full/.test(q),
-m=/[?&]mobile=1/.test(q)||(!/[?&]mobile=0/.test(q)&&matchMedia("(max-width: 768px), (pointer: coarse)").matches);
-h.classList.add(m?"mob":"desk");if(r)h.classList.add("rm");
-window.__vend=new Promise(function(ok){if(r)return ok();h.classList.add("pre");setTimeout(function(){h.classList.remove("pre")},4000);
-var n=0,L=["vendor/gsap.min.js","vendor/ScrollTrigger.min.js","vendor/lenis.min.js"];L.forEach(function(u){var e=document.createElement("script");e.src=u;e.async=false;e.onload=e.onerror=function(){if(++n===L.length)ok()};document.head.appendChild(e)})})})()</script>
-<link rel="preload" as="image" href="media/street/h-techgear-m.webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="media/street/h-techgear.webp" media="(min-width: 769px)" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* ---------- street v2: photo-real layers ---------- */
-  .sky { position: fixed; inset: 0 auto 0 0; width: 135vw; background: #0b1638 url("media/street/sky.webp") center 30% / cover no-repeat; pointer-events: none; }
-  .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163800 55%, #0b163866 80%, #0b1638 100%); }
-  .cityL { position: fixed; left: 0; bottom: calc(var(--walk) - 1px); width: 600vw; height: 30svh; background: url("media/street/city.webp") 0 100% / auto 100% repeat-x; opacity: .9; pointer-events: none; }
-  .cityL::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163800 30%, #0b163840); }
-
-  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--walk); background: #0a0d18 url("media/street/asphalt.webp") 0 0 / auto 100% repeat-x; }
-  .ground::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(2.2 * var(--u)); background: linear-gradient(#2a2f40, #1a1d2a 70%, #3b4256 92%, #0d0f18); box-shadow: 0 calc(.6 * var(--u)) calc(1.4 * var(--u)) #0009; z-index: 2; }
-  .ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b163855, #0000 40%, #05081266); pointer-events: none; z-index: 1; }
-
-  .shop { position: relative; flex: none; z-index: 2; width: calc(var(--hh) * var(--ar)); height: calc(var(--hh) * (1 - var(--sink))); margin-right: calc(-.4 * var(--u)); }
-  .shop .fr { position: absolute; left: 0; top: 0; width: 100%; height: var(--hh); }
-  .shop .sil { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; pointer-events: none; clip-path: inset(0 0 calc(var(--sink) * 100%) 0); filter: brightness(0); }
-  .shop .hw { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .45s ease; }
-  .shop .house { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 2; clip-path: inset(0 0 calc(var(--sink) * 100%) 0); user-select: none; -webkit-user-drag: none; }
-  .shop .win { position: absolute; z-index: 1; padding: 0; border: 0; background: #120f18; cursor: pointer; overflow: hidden; }
-  .shop .win video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.05) brightness(.96); }
-  .shop .win::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, #ffffff26 0 14%, #0000 14% 38%, #ffffff10 38% 43%, #0000 43%), radial-gradient(120% 90% at 50% 50%, #0000 60%, #ffc98a33); box-shadow: inset 0 0 calc(2 * var(--u)) #ffc98a55; }
-  .shop .win .tip { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 2; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 9px; border-radius: 8px; background: #15182ce6; opacity: 0; transition: opacity .2s; }
-  .shop .win:hover .tip, .shop .win:focus-visible .tip { opacity: 1; }
-  .shop .win:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
-  .shop .sign { position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; line-height: 1; container-type: size; pointer-events: none; }
-  .shop .sign b { font-size: min(62cqh, 15cqw); font-weight: 600; white-space: nowrap; }
-  .shop .sign small { font-size: min(22cqh, 6cqw); margin-top: 6cqh; color: #cfd0dc; white-space: nowrap; }
-  .shop .tate { position: absolute; z-index: 3; writing-mode: vertical-rl; font: 700 calc(2.3 * var(--u)) / 1 "Noto Serif JP", "Yu Mincho", serif; letter-spacing: .12em; padding: calc(.9 * var(--u)) calc(.5 * var(--u)); background: linear-gradient(#2a1d17, #1a120e); border: 1px solid #ffffff1f; border-radius: 3px; box-shadow: 0 calc(.6 * var(--u)) calc(1.6 * var(--u)) #000a; color: var(--tc, #ffc98a); text-shadow: 0 0 calc(.8 * var(--u)) currentColor; pointer-events: none; }
-  .shop .tate.neon { background: #0c0f1ccc; border-color: currentColor; box-shadow: 0 0 calc(1.4 * var(--u)) var(--tc), inset 0 0 calc(.8 * var(--u)) var(--tc); }
-  .shop .plaque { position: absolute; top: calc(100% + 1.4 * var(--u)); left: 0; right: 0; z-index: 3; text-align: center; font-size: 12px; color: #d9d5e4; white-space: nowrap; text-shadow: 0 1px 4px #000; }
-  .shop .plaque em { font-style: normal; color: var(--lit); border: 1px solid #ffd89c88; border-radius: 5px; padding: 0 5px; margin-left: 5px; font-size: 11px; }
-  .shop .rf { position: absolute; left: 0; top: 100%; width: 100%; height: var(--walk); pointer-events: none; z-index: 1; }
-  .shop .rf img { display: block; width: 100%; height: 100%; }
-  .shop .rf { transform: translateY(calc(2.2 * var(--u))); }
-  .shop .cat { position: absolute; z-index: 3; width: calc(4.6 * var(--u)); pointer-events: none; }
-
-  /* brand signs */
-  .s-techgear .sign b { font-family: "Unbounded"; color: #c8ff5a; text-shadow: 0 0 calc(1.4 * var(--u)) #c8ff5aaa; }
-  .s-flowers .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f6d6de; text-shadow: 0 0 calc(1 * var(--u)) #e0637d; font-size: min(70cqh, 17cqw); }
-  .s-medsite .sign b { color: #c62b3a; letter-spacing: .06em; font-weight: 700; }
-  .s-medsite .sign small { color: #6b6f7c; }
-  .s-silver .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #eef0f6; letter-spacing: .06em; text-shadow: 0 0 calc(.8 * var(--u)) #b8c4ff88; font-size: min(70cqh, 20cqw); }
-  .s-studio .sign b { color: #3a1410; letter-spacing: .16em; font-weight: 700; }
-  .s-studio .sign small { color: #6b2a20; }
-  .s-wear .sign b { font-family: "Cormorant Garamond"; font-style: italic; color: #f1e9dc; letter-spacing: .1em; font-size: min(74cqh, 20cqw); }
-  .s-moonscoop .sign b { color: #f4e6c8; letter-spacing: .08em; font-size: min(46cqh, 11cqw); text-shadow: 0 0 calc(.8 * var(--u)) #ffd89c88; }
-  .s-barber .sign b { color: #f4e8d0; letter-spacing: .12em; font-weight: 700; font-size: min(52cqh, 10cqw); text-shadow: 0 1px 2px #000a; }
-  .s-barber .sign small { color: #e6d6b8; }
-  .s-lab .sign b { font-family: "Unbounded"; color: #8fd8ff; text-shadow: 0 0 calc(1.4 * var(--u)) #8fd8ffaa; }
-  .s-free .sign b { color: #f3e2c2; font-weight: 700; text-shadow: 0 1px 3px #000c; }
-  .s-free .sign small { color: #d8c4a0; }
-  .s-free .win { background: linear-gradient(#ffe7bf, #f6c788); cursor: default; }
-  .vacant { position: absolute; z-index: 3; left: 15%; top: 52%; width: 44%; padding: calc(1.2 * var(--u)) calc(1.6 * var(--u)); background: linear-gradient(#fff3dd, #f6d3a0); color: #2a1d10; border-radius: 4px; box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) #000b; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: calc(.6 * var(--u)); }
-  .vacant h2 { font-size: clamp(12px, calc(1.9 * var(--u)), 24px); line-height: 1.1; letter-spacing: -.02em; }
-  .vacant p { font-size: clamp(10px, calc(1.25 * var(--u)), 14px); color: #5a4630; }
-  .vacant a { align-self: flex-start; text-decoration: none; font-weight: 600; font-size: clamp(12px, calc(1.4 * var(--u)), 15px); background: #2a1d10; color: #ffe7bf; border-radius: 9px; padding: calc(.8 * var(--u)) calc(1.3 * var(--u)); }
-
-  /* foreground layer (moves faster than the street) */
-  .fg { position: fixed; left: 0; top: 0; width: 0; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
-  html.moving .sky, html.moving .cityL, html.moving .fg { will-change: transform; }
-  .fg img { position: absolute; display: block; filter: drop-shadow(0 calc(1 * var(--u)) calc(2 * var(--u)) #000a); }
-  .fg .pool { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #ffc98a40, #0000); mix-blend-mode: screen; }
-
-  /* finale: torii and stairs up to the city lights */
-  .finale { position: relative; flex: none; z-index: 2; display: flex; align-items: flex-end; gap: calc(4 * var(--u)); padding: 0 calc(10 * var(--u)) 0 calc(12 * var(--u)); }
-  .finale .torii { display: block; height: 62svh; width: auto; margin-bottom: calc(-1.6 * var(--u)); filter: drop-shadow(0 0 calc(4 * var(--u)) #e5483b44); }
-  .finale .end { align-self: center; width: min(460px, 70vw); padding-bottom: calc(14 * var(--u)); }
-  .finale .end h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -.03em; }
-  .finale .end a { display: inline-block; margin-top: 22px; text-decoration: none; font-weight: 600; background: var(--lit); color: #2a1d10; padding: 13px 20px; border-radius: 12px; }
-
-  .intro { position: relative; }
-  .intro::before { content: ""; position: absolute; z-index: -1; inset: -18% -30% -10% -40%; background: radial-gradient(closest-side, #070b1ee6, #070b1ea6 55%, #070b1e00); pointer-events: none; }
-  .intro h1 { font-size: clamp(48px, 6vw, 96px); text-shadow: 0 2px 30px #000a; }
-  .intro p { text-shadow: 0 1px 12px #000; }
-
-  :root { --u: min(1svh, 1.6vw); --walk: 20svh; --sky1: #161b38; --sky2: #39406e; --sky3: #c48a8a; --ink: #f3efe8; --muted: #b8b6c9; --lit: #ffd89c; }
+  :root {
+    --bg: #f3eff8; --ink: #211a2e; --muted: #6f6680; --line: #ddd5ea; --card: #fbf9fe;
+    --accent: #7a52e0; --accent-ink: #fff;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; }
-  body { background: #0b1638; color: var(--ink); font: 400 16px/1.5 "Geologica", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  body { background: radial-gradient(900px 600px at 95% -5%, #e2d6fb 0%, transparent 65%), radial-gradient(700px 500px at -10% 40%, #f6e3ef 0%, transparent 65%), var(--bg); background-repeat: no-repeat; background-color: var(--bg); color: var(--ink); font: 400 17px/1.55 "Onest", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--lit); outline-offset: 3px; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-  /* header */
-  header { position: fixed; z-index: 20; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 3vw, 34px); }
-  .logo { font-weight: 700; font-size: 18px; text-decoration: none; }
-  .hr { display: flex; gap: 8px; align-items: center; }
-  .pill { text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 13px; border-radius: 10px; background: #ffffff14; border: 1px solid #ffffff26; backdrop-filter: blur(6px); }
-  .pill.free { background: var(--lit); color: #2a1d10; border-color: transparent; cursor: pointer; }
-  .langs { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid #ffffff26; background: #ffffff14; }
-  .langs button { border: 0; background: none; font-size: 12px; font-weight: 500; padding: 8px 9px; cursor: pointer; color: var(--muted); }
-  .langs button.on { background: var(--ink); color: #1b1f3a; }
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  header.scrolled { border-color: var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: -.02em; text-decoration: none; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 26px; align-items: center; }
+  nav a { text-decoration: none; font-size: 15px; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  .langs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .langs button { border: 0; background: transparent; font: 500 12px "JetBrains Mono", monospace; padding: 7px 10px; cursor: pointer; color: var(--muted); }
+  .langs button.on { background: var(--ink); color: var(--bg); }
 
-  /* the street */
-  .street { position: fixed; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-  .street::-webkit-scrollbar { display: none; }
-  .track { position: relative; height: 100%; display: flex; align-items: flex-end; padding: 0 0 var(--walk) calc(6 * var(--u)); width: max-content; }
+  /* hero */
+  .hero { padding: 72px 28px 40px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: end; }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 104px); line-height: .95; letter-spacing: -.045em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin-bottom: -.1em; }
+  .hero h1 .w > span { display: inline-block; transform: translateY(110%) rotate(4deg); animation: rise 1s cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(var(--i) * 75ms + 120ms); }
+  @keyframes rise { to { transform: none; } }
+  .hero-side, .hero .mono { opacity: 0; animation: fadeup .8s ease forwards .9s; }
+  @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .hero-side { display: grid; gap: 18px; justify-items: start; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #2fb344; box-shadow: 0 0 0 4px #2fb34422; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 
-  .intro { flex: none; align-self: center; width: min(560px, 82vw); margin: 0 calc(8 * var(--u)) 0 0; padding-bottom: calc(10 * var(--u)); }
-  .intro h1 { font-size: clamp(34px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
-  .intro p { color: #dcd8e6; margin-top: 14px; max-width: 40ch; font-size: clamp(15px, 1.4vw, 18px); }
-  .go-on { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; font-weight: 500; color: var(--lit); background: none; border: 0; cursor: pointer; }
-  .go-on svg { animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateX(6px); } }
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; padding: 14px 0; margin-top: 36px; }
+  .marquee div { display: inline-block; will-change: transform; }
+  .marquee span { font: 500 14px "JetBrains Mono", monospace; margin-right: 38px; color: var(--muted); }
+  .marquee span::before { content: "✳ "; color: var(--accent); }
+  @keyframes mq { to { transform: translateX(-50%); } }
 
-  .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--walk) * .4); transform: translateX(-50%); font-size: 13px; color: #e9e4f2; background: #15182cb3; padding: 7px 13px; border-radius: 20px; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
-  .hint.off { opacity: 0; }
+  section.wrap { padding: 96px 28px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(32px, 4.4vw, 56px); letter-spacing: -.035em; line-height: 1; font-weight: 700; }
 
-  /* project modal */
-  .pmodal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #0d0f20cc; backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  /* featured demo */
+  .feature { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .phone { width: min(330px, 100%); aspect-ratio: 9/16; border-radius: 34px; overflow: hidden; background: #000; border: 8px solid #121212; box-shadow: 0 30px 60px -20px #0005; justify-self: center; position: relative; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sound { position: absolute; right: 12px; bottom: 12px; border: 0; border-radius: 999px; padding: 8px 12px; font: 500 12px "JetBrains Mono"; background: #fffd; cursor: pointer; }
+  .feature h3 { font-size: 40px; letter-spacing: -.03em; line-height: 1.05; }
+  .feature p { color: #352d47; margin: 18px 0 24px; max-width: 46ch; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-bottom: 28px; }
+  .facts div { padding: 16px 16px 0 0; }
+  .facts b { display: block; font-size: 15px; }
+  .facts span { font-size: 14px; color: var(--muted); }
+
+  /* project grid: live previews, details on click */
+  .pgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .pgrid > .pcard { width: calc((100% - 44px) / 3); min-width: 0; }
+  /* category tabs */
+  .ptabs { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin: -14px 0 36px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px #2a1f3d66; }
+  .ptabs button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; font: 600 16px "Onest"; color: var(--muted); padding: 12px 22px; border-radius: 999px; display: flex; align-items: center; gap: 10px; transition: color .3s; }
+  .ptabs button.on { color: #fff; }
+  .ptabs button sup { font: 500 11px "JetBrains Mono"; opacity: .7; }
+  .ptabs .pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 10px 26px -10px var(--accent); transition: transform .55s cubic-bezier(.3,1.35,.4,1), width .55s cubic-bezier(.3,1.35,.4,1); }
+  /* video tab: justified rows, each card as wide as its video is */
+  .pgrid.vids { --b: 260px; justify-content: flex-start; }
+  .pgrid.vids > .pcard { width: auto; flex: var(--r) 1 calc(var(--r) * var(--b)); }
+  .pgrid.vids .vid { aspect-ratio: var(--r); background-color: #111; }
+  .pgrid.vids .row { flex-wrap: wrap; row-gap: 4px; }
+  .pgrid.vids h4 { white-space: nowrap; }
+  .pcard .vid .ply { position: absolute; left: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; background: #fffe; display: grid; place-items: center; box-shadow: 0 8px 20px -8px #0008; transition: transform .3s cubic-bezier(.3,1.5,.4,1); }
+  .pcard:hover .vid .ply { transform: scale(1.15); }
+  .pcard .vid .ply svg { margin-left: 3px; }
+  .pcard { display: block; text-align: left; cursor: pointer; outline: none; }
+  .pcard .vid { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #ddd5ea center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
+  .pcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pcard:hover .vid, .pcard:focus-visible .vid { transform: translateY(-4px); box-shadow: 0 24px 50px -24px #2a1f3d88, 0 0 0 1px var(--accent); }
+  .pcard .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .pcard h4 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; transition: color .2s; }
+  .pcard:hover h4 { color: var(--accent); }
+  .pcard .t { font: 500 11px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .pcard .open { display: inline-block; margin-top: 6px; font-weight: 600; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--accent); }
+  .pcard .open:hover { color: var(--accent); }
+  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font: 600 10px "JetBrains Mono"; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 5px; }
+  .pmodal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #211a2e99; backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .pmodal.on { opacity: 1; pointer-events: auto; }
-  .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: #f6f3ee; color: #16172a; border-radius: 16px; transform: translateY(20px); transition: transform .35s; }
+  .pbox { position: relative; width: min(860px, 100%); max-height: calc(100svh - 40px); overflow: auto; background: var(--card); border-radius: 20px; box-shadow: 0 40px 100px -30px #000a; transform: translateY(24px) scale(.97); transition: transform .4s cubic-bezier(.2,.9,.3,1.15); }
   .pmodal.on .pbox { transform: none; }
   .pmodal.tall .pbox { width: min(430px, 100%); }
-  .pbox video { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #000; }
-  .pbox .in { padding: 20px 24px 24px; }
-  .pbox h3 { font-size: 26px; letter-spacing: -.02em; }
-  .pbox p { color: #3d4050; margin: 8px 0 18px; }
-  .pbox .acts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pbox .go { text-decoration: none; background: #16172a; color: #fff; border-radius: 11px; padding: 11px 16px; font-weight: 600; }
-  .pbox .go.c { background: #e0a050; color: #241708; }
-  .pbox .x { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fffe; color: #16172a; font-size: 22px; cursor: pointer; z-index: 2; }
-  .badge { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 11px; font-weight: 600; color: #b0602a; border: 1px solid #b0602a; border-radius: 5px; padding: 1px 6px; }
-  .blink { animation: blink2 1.8s steps(2) infinite; } @keyframes blink2 { 50% { opacity: .15; } }
-  .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .vign { position: fixed; inset: 0; z-index: 59; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 60%, #05061566); }
-  /* petals */
-  .petal { position: fixed; top: -20px; z-index: 6; width: 9px; height: 7px; border-radius: 80% 0 80% 0; background: #f6b9cb; opacity: .85; pointer-events: none; animation: fall linear infinite; }
-  @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(-6vw, 55svh) rotate(200deg); } 100% { transform: translate(4vw, 110svh) rotate(420deg); } }
-  html.rm { .petal, .chochin { animation: none; } .petal { display: none; } }
-  /* neon signs flicker on when a shop comes into view */
-  .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: neonOn .95s linear 1; }
-  @keyframes neonOn { 0% { opacity: .12; filter: brightness(.4); } 8% { opacity: 1; filter: brightness(1.5); } 12% { opacity: .2; filter: brightness(.5); } 22% { opacity: 1; filter: brightness(1.3); } 27% { opacity: .35; } 36%, 100% { opacity: 1; filter: none; } }
-  /* sound toggle */
-  .snd { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer; color: var(--ink); }
-  .snd svg { width: 18px; height: 18px; } .snd .on { display: none; } .snd[aria-pressed="true"] .on { display: block; } .snd[aria-pressed="true"] .off { display: none; }
-  .snd[aria-pressed="true"] { background: #ffd89c33; border-color: #ffd89c88; }
-  @media (max-width: 760px) { .snd { width: 32px; height: 32px; } }
-  html.rm { .bikeR { display: none; } .shop .sign.flick b, .shop .sign.flick small, .shop.flick-k .tate { animation: none; } }
+  .pbox video { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; background: #ddd5ea; }
+  .pbox .in { padding: 26px 30px 30px; }
+  .pbox h3 { font-size: 32px; letter-spacing: -.03em; }
+  .pbox p { color: #352d47; margin: 10px 0 22px; max-width: 60ch; }
+  .pbox .acts { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .pbox .go { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 13px 20px; }
+  .pbox .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fffe; font-size: 22px; cursor: pointer; z-index: 2; }
 
-  /* nobori flag with the free-week offer on the first screen */
-  .nobori { position: absolute; bottom: calc(var(--walk) - .4 * var(--u)); left: calc(6 * var(--u) + min(560px, 82vw) - 12 * var(--u)); width: calc(10.5 * var(--u)); height: calc(33 * var(--u)); z-index: 3; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
-  .nobori .pole { position: absolute; left: 0; bottom: 0; width: calc(.7 * var(--u)); height: 100%; background: linear-gradient(90deg, #3a3d52, #1b1d2b); border-radius: 2px; }
-  .nobori .pole::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--u)); width: calc(1.3 * var(--u)); height: calc(1.3 * var(--u)); transform: translateX(-50%); border-radius: 50%; background: #c9a25a; }
-  .nobori .bar { position: absolute; left: 0; top: calc(1 * var(--u)); width: calc(10.2 * var(--u)); height: calc(.5 * var(--u)); background: #1b1d2b; }
-  .nobori .cloth { position: absolute; left: calc(.7 * var(--u)); top: calc(1.5 * var(--u)); width: calc(9.4 * var(--u)); height: calc(27.5 * var(--u)); display: flex; flex-direction: column; align-items: center; padding-top: calc(1.2 * var(--u));
-    background: linear-gradient(90deg, #00000030, #0000 25%, #ffffff14 55%, #0000 75%, #00000026) 0 0 / 200% 100%, #c8323c; border-bottom: calc(.7 * var(--u)) solid #f3e7cf; box-shadow: 0 calc(1 * var(--u)) calc(2.5 * var(--u)) #0007;
-    transform-origin: 0 0; animation: flutter 3.4s ease-in-out infinite, ripple 3.4s linear infinite; }
-  .nobori .kan { flex: none; display: grid; place-items: center; width: calc(5.4 * var(--u)); height: calc(5.4 * var(--u)); border-radius: 50%; background: #f3efe8; color: #c8323c; font: 800 calc(1.9 * var(--u)) / 1 "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif; writing-mode: vertical-rl; letter-spacing: .05em; }
-  .nobori .tx { writing-mode: vertical-rl; text-orientation: sideways; display: flex; flex-direction: column; gap: calc(.8 * var(--u)); margin-top: calc(1.4 * var(--u)); color: #fff4e0; text-align: start; }
-  .nobori .tx b { font-weight: 700; font-size: calc(2.9 * var(--u)); line-height: 1.05; letter-spacing: .03em; white-space: nowrap; }
-  .nobori .tx small { font-size: calc(1.2 * var(--u)); opacity: .85; white-space: nowrap; align-self: flex-start; }
-  .nobori:hover .cloth, .nobori:focus-visible .cloth { background-color: #db3b46; }
-  .nobori::after { content: ""; position: absolute; left: -40%; width: 180%; bottom: calc(-2 * var(--u)); height: calc(3.4 * var(--u)); border-radius: 50%; background: radial-gradient(closest-side, #c8323c40, #0000); mix-blend-mode: screen; pointer-events: none; }
-  @keyframes flutter { 0%, 100% { transform: skewY(0deg) scaleX(1); } 30% { transform: skewY(-2.2deg) scaleX(.95); } 65% { transform: skewY(1.2deg) scaleX(.98); } }
-  @keyframes ripple { to { background-position: -200% 0, 0 0; } }
-  @media (max-width: 760px) { .nobori { --u: min(.95svh, 2vw); left: 8vw; } .pill.free { display: none; } }
-  html.rm { .nobori .cloth { animation: none; } }
+  /* free week offer */
+  .offer { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; align-items: center; padding: 44px 48px; border-radius: 22px; background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 30px 60px -36px #7a52e088; }
+  .offer .tagf { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; }
+  .offer h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; margin: 16px 0 12px; }
+  .offer p { color: var(--muted); }
+  .offer ol { list-style: none; counter-reset: o; display: grid; gap: 14px; }
+  .offer li { counter-increment: o; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; font-size: 17px; }
+  .offer li::before { content: counter(o); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #ece4ff; color: var(--accent); font-weight: 800; }
+  .offer .go { display: inline-flex; margin-top: 24px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px 22px; transition: transform .2s, box-shadow .2s; }
+  .offer .go:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px #7a52e0; }
 
-  /* ---------- stage 3: motion ---------- */
-  html.pre header, html.pre .intro, html.pre .shop, html.pre .nobori, html.pre .fg, html.pre .cityL, html.pre .mmap, html.pre .hint { visibility: hidden; }
-  .intro h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
-  .intro h1 .w i { display: inline-block; font-style: normal; }
-  .finale .end h2 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
-  .finale .end h2 .w i { display: inline-block; font-style: normal; }
-  .finale { isolation: isolate; }
-  .finale .halo { position: absolute; z-index: -1; left: calc(12 * var(--u)); bottom: 6svh; width: 62svh; height: 62svh; border-radius: 50%; background: radial-gradient(closest-side, #e5483b55, #ffc98a22 45%, #0000); opacity: 0; pointer-events: none; }
+  /* services */
+  .svc-tog { width: 100%; display: flex; align-items: center; gap: 18px; background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; cursor: pointer; text-align: left; color: var(--ink); font: 700 clamp(28px, 4vw, 48px) "Onest"; letter-spacing: -.035em; line-height: 1; }
+  .svc-tog .mono { margin-left: auto; }
+  .svc-tog i { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 1px solid var(--ink); position: relative; color: var(--ink); transition: transform .5s cubic-bezier(.16,1,.3,1), background .2s, color .2s, border-color .2s; }
+  .svc-tog i::before, .svc-tog i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); }
+  .svc-tog i::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .svc-tog:hover i { background: var(--ink); color: var(--bg); }
+  .svc-tog[aria-expanded="true"] i { transform: rotate(135deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+  .svc-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.16,1,.3,1); }
+  .svc-wrap > div { overflow: hidden; min-height: 0; }
+  .svc-wrap.open { grid-template-rows: 1fr; }
+  .svc-wrap .svc div { opacity: 0; transform: translateY(16px); transition: opacity .4s, transform .5s cubic-bezier(.16,1,.3,1), background .2s; }
+  .svc-wrap.open .svc div { opacity: 1; transform: none; }
+  .svc-wrap.open .svc div:nth-child(2) { transition-delay: .05s; } .svc-wrap.open .svc div:nth-child(3) { transition-delay: .1s; } .svc-wrap.open .svc div:nth-child(4) { transition-delay: .15s; } .svc-wrap.open .svc div:nth-child(5) { transition-delay: .2s; } .svc-wrap.open .svc div:nth-child(6) { transition-delay: .25s; }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .svc div { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
+  .svc div:hover { background: var(--card); }
+  .svc .k { font: 500 12px "JetBrains Mono"; color: var(--accent); }
+  .svc h5 { font-size: 21px; letter-spacing: -.02em; margin: 12px 0 4px; }
+  .svc p { font-size: 15px; color: var(--muted); }
 
-  /* hover: the hovered shop stays lit, the others step back */
-  /* never fade a house with opacity: the city would show through it; dim with brightness instead, mouse only */
-  @media (hover: hover) and (pointer: fine) { .track.spot .shop:not(.hot) .hw { opacity: .55; } }
-  .shop.hot .win { box-shadow: 0 0 calc(4 * var(--u)) #ffc98a88; }
-  .shop .win video { transition: filter .35s, transform .6s cubic-bezier(.2, .7, .2, 1); }
-  .shop .win:hover video, .shop .win:focus-visible video { filter: saturate(1.15) brightness(1.12); transform: scale(1.06); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+  .steps div { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .steps div::before { counter-increment: s; content: "0" counter(s); font: 500 13px "JetBrains Mono"; color: var(--accent); }
+  .steps h5 { font-size: 22px; margin: 10px 0 8px; letter-spacing: -.02em; }
+  .steps p { color: var(--muted); font-size: 15px; }
 
-  /* idle life */
-  .fg .pool { animation: breathe 3.8s ease-in-out infinite alternate; }
-  .fg .pool:nth-of-type(2n) { animation-delay: -1.7s; animation-duration: 4.6s; }
-  @keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
-  .shop .win::after { animation: glass 7s ease-in-out infinite alternate; }
-  .shop:nth-of-type(2n) .win::after { animation-delay: -3s; }
-  @keyframes glass { from { opacity: .75; } to { opacity: 1; } }
-  .shoot { position: fixed; z-index: 0; top: 0; left: 0; width: 140px; height: 1.5px; background: linear-gradient(90deg, #fff0, #fff); border-radius: 2px; opacity: 0; pointer-events: none; }
+  /* contact */
+  .contact { background: linear-gradient(135deg,#2a1f3d,#1d1629); color: var(--bg); border-radius: 22px; padding: 64px 56px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: end; }
+  .contact h2 { font-size: clamp(36px, 5.4vw, 72px); line-height: .98; letter-spacing: -.04em; }
+  .contact h2 em { font-style: normal; color: #c3adff; }
+  .clinks { display: grid; gap: 4px; }
+  .clinks a { display: flex; justify-content: space-between; text-decoration: none; padding: 14px 0; border-bottom: 1px solid #ffffff22; font-size: 18px; }
+  .clinks a:hover { color: #c3adff; }
+  .clinks a span { font: 500 12px "JetBrains Mono"; color: #ffffff88; align-self: center; }
+  footer { padding: 30px 0 50px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 
-  /* fly into a window */
-  .flash { position: fixed; inset: 0; z-index: 65; background: #0b1638; opacity: 0; pointer-events: none; }
-  .track { transform-origin: 0 0; }
+  .opt:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-  /* cursor ring */
-  .cur { position: fixed; left: 0; top: 0; z-index: 90; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #ffc98acc; border-radius: 50%; pointer-events: none; opacity: 0; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
-  .cur.show { opacity: 1; }
-  .cur.big { width: 66px; height: 66px; margin: -33px 0 0 -33px; background: #ffc98a1f; border-color: #ffc98a; }
-  .cur.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+  /* mobile sticky CTA */
+  .mcta { display: none; }
 
-  /* minimap */
-  .mmap { position: fixed; z-index: 16; left: 50%; bottom: 12px; transform: translateX(-50%); height: 46px; padding: 0 10px; border-radius: 12px; background: #0b1638b3; border: 1px solid #ffffff1f; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-  .mmap .rail { position: relative; height: 100%; }
-  .mmap button { position: absolute; bottom: 6px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; opacity: .62; transition: opacity .25s; }
-  .mmap button img { display: block; height: 100%; width: auto; }
-  .mmap button:hover, .mmap button:focus-visible, .mmap button.on { opacity: 1; }
-  .mmap button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; border-radius: 3px; }
-  .mmap .vw { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 6px; border: 1.5px solid #ffc98acc; box-shadow: 0 0 12px #ffc98a44; pointer-events: none; }
-  .mmap .tl { position: absolute; bottom: calc(100% + 8px); left: 0; transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 9px; border-radius: 8px; background: #15182ce6; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .mmap .tl.on { opacity: 1; }
-  .hint { bottom: calc(var(--walk) * .55); }
-  html.rm .fg .pool, html.rm .shop .win::after { animation: none; }
-  @media (pointer: coarse) { .cur { display: none; } }
-  /* phones: native scroll with snap, no parallax except the sky, nothing blurred or blended over moving content */
-  html.mob .finale { width: 100vw; justify-content: center; padding: 0; gap: 0; }
-  html.mob .finale .torii { height: 33svh; }
-  html.mob .finale .halo { left: 0; width: 100vw; height: 100vw; bottom: 4svh; }
-  html.mob .finale .end { position: absolute; bottom: calc(33svh + 3svh); left: 6vw; right: 6vw; width: auto; padding: 0; text-align: center; }
-  html.mob .finale .end h2 { font-size: clamp(30px, 9vw, 40px); text-shadow: 0 2px 20px #000c; }
-  html.mob .sil { display: none; }
-  html.mob .cityL { background-image: url("media/street/city-m.webp"); }
-  html.mob .sky { background-image: url("media/street/sky-m.webp"); }
-  html.mob .ground { background-image: url("media/street/asphalt-m.webp"); }
-  /* idle animations sleep while their house is off screen */
-  .shop:not(.vis) .win::after, .fg .pool.off { animation-play-state: paused; }
-  @media (max-width: 760px) { .mmap { height: 38px; bottom: 8px; padding: 0 8px; } }
+  /* other portfolio versions */
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .vcard { display: block; text-decoration: none; }
+  .vcard .vid { aspect-ratio: 2 / 1; border-radius: 14px; background: #1b1626 center/cover no-repeat; box-shadow: 0 0 0 1px var(--line); transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; }
+  .vcard:hover .vid, .vcard:focus-visible .vid { transform: translateY(-4px); box-shadow: 0 24px 50px -24px #2a1f3d88, 0 0 0 1px var(--accent); }
+  .vcard .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .vcard h4 { font-size: 22px; letter-spacing: -.02em; font-weight: 700; transition: color .2s; }
+  .vcard:hover h4 { color: var(--accent); }
+  .vcard .t { font: 500 11px "JetBrains Mono"; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .vcard p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  @media (max-width: 900px) { .vgrid { grid-template-columns: 1fr; gap: 26px; } .vcard h4 { font-size: 19px; } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav a { display: none; }
+    .hero, .feature, .contact { grid-template-columns: 1fr; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 36px 20px 8px; gap: 28px; }
+    .hero h1 { font-size: clamp(34px, 10vw, 46px); }
+    .marquee { margin-top: 28px; }
+    .sec-head { margin-bottom: 24px; }
+    .feature { gap: 28px; }
+    .facts { margin: 22px 0 26px; }
+    .steps { gap: 28px; }
+    .offer { grid-template-columns: 1fr; gap: 22px; padding: 28px 20px; }
+    .offer li { font-size: 16px; grid-template-columns: 34px 1fr; }
+    .offer li::before { width: 34px; height: 34px; }
+    .pgrid { gap: 22px 12px; }
+    .pgrid > .pcard { width: calc((100% - 12px) / 2); }
+    .pcard .vid { border-radius: 10px; }
+    .pgrid.vids > .pcard { flex: none; width: 100%; }
+    .pgrid.vids > .pcard.vert { width: calc(50% - 6px); order: 1; }
+    .pcard .vid .ply { width: 34px; height: 34px; left: 10px; bottom: 10px; }
+    .ptabs { margin: -6px 0 24px; } .ptabs button { font-size: 14px; padding: 10px 14px; gap: 6px; }
+    .pcard .row { margin-top: 9px; }
+    .pcard h4 { font-size: 16px; overflow-wrap: anywhere; }
+    .pcard .t { display: none; }
+    .pcard .badge { display: block; width: max-content; margin: 5px 0 0; font-size: 9px; }
+    .pcard .open { font-size: 13px; margin-top: 4px; }
+    .pbox .in { padding: 20px; }
+    .pbox h3 { font-size: 26px; }
+    .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc div { padding: 18px 14px 20px; }
+    .svc h5 { font-size: 17px; margin: 8px 0 2px; }
+    .svc p { font-size: 13px; }
+    .steps { grid-template-columns: 1fr; gap: 18px; }
+    .steps div { padding-top: 12px; }
+    .steps h5 { font-size: 19px; margin: 6px 0 2px; }
+    .facts { grid-template-columns: 1fr 1fr 1fr; }
+    .contact { padding: 40px 24px; }
+    section.wrap { padding: 56px 20px; }
+    section.wrap[style] { padding-top: 0 !important; }
+          .phone { cursor: pointer; }
+    .mcta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; justify-content: center; align-items: center; gap: 8px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: 14px; padding: 15px; box-shadow: 0 14px 30px -12px #000a; transform: translateY(150%); transition: transform .3s; }
+    .mcta.on { transform: none; }
+    footer { padding-bottom: 96px; }
+  }
+  /* custom cursor + magnetic buttons (desktop, fine pointer only) */
+  .cur, .cur-dot { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+    html.has-cur, html.has-cur * { cursor: none !important; }
+    .cur, .cur-dot { display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); }
+    .cur-dot { width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 0 1.5px #fff; }
+    .cur { width: 18px; height: 18px; border: 1.5px solid var(--ink); display: grid; place-items: center; transition: width .25s, height .25s, background .25s, border-color .25s, opacity .2s; font: 600 11px "Onest"; color: #fff; white-space: nowrap; }
+    .cur span { opacity: 0; transition: opacity .15s; }
+    .cur.link { width: 36px; height: 36px; border-color: var(--accent); background: #7a52e01a; }
+    .cur.label { width: 74px; height: 74px; background: var(--accent); border-color: var(--accent); }
+    .cur.label span { opacity: 1; }
+    .cur.dark { border-color: #fff; }
+    .cur.hide, .cur-dot.hide { opacity: 0; }
+    .mag { transition: transform .35s cubic-bezier(.2,.9,.3,1.2); will-change: transform; }
+    .mag.pull { transition: transform .12s linear; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .hero h1 .w > span { transform: none; } .hero-side, .hero .mono { opacity: 1; } .cur { transition: width .25s, height .25s, background .25s !important; } .mag { transition: transform .3s ease !important; } }
 </style>
 </head>
 <body>
-<div class="sky" id="sky"></div><div class="cityL" id="cityL"></div><div class="grain"></div><div class="vign"></div>
 
-<header>
-  <a class="logo" id="logo" href="/" aria-label="asror.dev — в начало улицы">asror.dev</a>
-  <div class="hr">
-    <button class="pill free" id="toFree" data-u="free"></button>
-    <a class="pill tg" href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram @atomotin</a>
-    <button class="pill snd" id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="off" d="M17 9l5 6M22 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+<header id="hdr"><div class="wrap bar">
+  <a class="logo" href="#top">asror<span>.</span>dev</a>
+  <nav>
+    <a href="#work" data-i="nav_work">Проекты</a>
+    <a href="#versions" data-i="nav_versions">Портфолио</a>
+    <a href="#services" data-i="nav_services">Услуги</a>
+    <a href="#contact" data-i="nav_contact">Контакты</a>
     <div class="langs"><button data-l="ru">RU</button><button data-l="uz">UZ</button><button data-l="en">EN</button></div>
-  </div>
-</header>
+  </nav>
+</div></header>
 
-<main class="street" id="street"><div class="track" id="track"></div></main>
-<div class="hint" id="hint" data-u="hint"></div>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="mono" data-i="kicker">Сайты · Монтаж · Боты</div>
+      <h1 data-i="h1" data-html>Сайты, монтаж и всё, что нужно вашему бизнесу</h1>
+    </div>
+    <div class="hero-side">
+      <div class="status"><i></i><span data-i="status">Беру новые проекты</span></div>
+      <a class="btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
+    </div>
+  </div>
+  <div class="marquee"><div id="mq"></div></div>
+
+  <section class="wrap" id="free">
+    <div class="offer reveal">
+      <div>
+        <span class="tagf" data-i="of_tag">Неделя бесплатно</span>
+        <h2 data-i="of_h">Сайт для вашего магазина — неделю бесплатно</h2>
+        <p data-i="of_p">Сначала посмотрите, как он работает с вашими клиентами, а потом решаете.</p>
+      </div>
+      <div>
+        <ol id="of-steps"></ol>
+        <a class="go" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="of_go">Хочу сайт на неделю</span>&nbsp;→</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <div class="sec-head"><h2 data-i="work_h">Другие работы</h2><span class="mono" data-i="more_hint">Нажмите — подробнее</span></div>
+    <div class="ptabs" id="ptabs"><span class="pill"></span><button data-c="web" class="on"><span data-i="tab_web">Сайты и боты</span><sup></sup></button><button data-c="video"><span data-i="tab_video">Видео и монтаж</span><sup></sup></button></div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+
+  <section class="wrap" id="versions">
+    <div class="sec-head"><h2 data-i="ver_h">Другие мои портфолио</h2><span class="mono" data-i="ver_hint">Тот же я — три разные идеи</span></div>
+    <div class="vgrid reveal">
+      <a class="vcard" href="/portfolio/street/"><div class="vid" style="background-image:url(/portfolio/media/versions/street.webp)"></div><div class="row"><h4 data-i="v_street">Ночная улица</h4><span class="t">2D · GSAP</span></div><p data-i="v_street_p">Японская улица: каждый проект — свой дом с видео в витрине.</p></a>
+      <a class="vcard" data-ext="https://asror-space.vercel.app" href="https://asror-space.vercel.app/ru/" target="_blank" rel="noopener"><div class="vid" style="background-image:url(/portfolio/media/versions/space.webp)"></div><div class="row"><h4 data-i="v_space">Космос</h4><span class="t">3D · Three.js</span></div><p data-i="v_space_p">Солнечная система: проекты летают по орбитам.</p></a>
+      <a class="vcard" data-ext="https://asror-folio.vercel.app" href="https://asror-folio.vercel.app/ru/" target="_blank" rel="noopener"><div class="vid" style="background-image:url(/portfolio/media/versions/scenes.webp)"></div><div class="row"><h4 data-i="v_scenes">Сцены</h4><span class="t">Scroll · GSAP</span></div><p data-i="v_scenes_p">Каждый проект — отдельная сцена при прокрутке.</p></a>
+    </div>
+  </section>
+
+  <section class="wrap" id="services">
+    <button class="svc-tog" id="svc-tog" type="button" aria-expanded="false" aria-controls="svc-wrap"><span data-i="svc_h">Что я делаю</span><span class="mono" id="svc-n"></span><i></i></button>
+    <div class="svc-wrap" id="svc-wrap"><div><div class="svc" id="svc"></div></div></div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact reveal">
+      <h2 data-i="c_h" data-html>Напишите мне — обсудим ваш проект</h2>
+      <div class="clinks">
+        <a href="https://t.me/atomotin" target="_blank" rel="noopener">Telegram <span>@atomotin ↗</span></a>
+        <a href="tel:+998946411010"><span data-i="phone" style="font:inherit;color:inherit">Телефон</span> <span>+998 94 641 10 10</span></a>
+        <a href="https://www.fiverr.com/asror_dev" target="_blank" rel="noopener">Fiverr <span>asror_dev ↗</span></a>
+        <a href="https://www.instagram.com/_asror_b/" target="_blank" rel="noopener">Instagram <span>@_asror_b ↗</span></a>
+        <a href="https://github.com/Atomotin" target="_blank" rel="noopener">GitHub <span>Atomotin ↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap mono"><span>© 2026 asror.dev</span><a href="https://www.instagram.com/_asror_b/" target="_blank" rel="noopener" style="text-decoration:none">Instagram @_asror_b ↗</a><span data-i="made">Сделано вручную</span></footer>
 
 <div class="pmodal" id="pmodal" role="dialog" aria-modal="true"><div class="pbox">
   <button class="x" id="pm-x" aria-label="Close">×</button>
   <video id="pm-v" muted loop playsinline autoplay></video>
-  <div class="in"><div style="color:#6b6d80;font-size:14px" id="pm-t"></div><h3 id="pm-h"></h3><p id="pm-p"></p>
-    <div class="acts"><a class="go" id="pm-go" target="_blank" rel="noopener"></a><a class="go c" href="https://t.me/atomotin" target="_blank" rel="noopener" id="pm-want"></a></div></div>
+  <div class="in"><span class="mono" id="pm-t"></span><h3 id="pm-h"></h3><p id="pm-p"></p>
+    <div class="acts"><a class="go" id="pm-go" target="_blank" rel="noopener"></a><a class="btn" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="want">Хочу такой же</span> →</a></div></div>
 </div></div>
+<div class="cur" id="cur"><span></span></div><div class="cur-dot" id="cur-dot"></div>
+<a class="mcta" id="mcta" href="https://t.me/atomotin" target="_blank" rel="noopener"><span data-i="write">Написать в Telegram</span> →</a>
 
 <script>
 const T = {
@@ -275,7 +342,7 @@ const T = {
   nav_work:"Проекты", nav_services:"Услуги", nav_contact:"Контакты", kicker:"Сайты · Монтаж · Боты",
   h1:"<em>Сайты</em>, <em>монтаж</em> и всё, что нужно вашему бизнесу",
   status:"Беру новые проекты", write:"Написать в Telegram",
-  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", svc_n:"услуг", how_h:"Как работаем",
+  tab_web:"Сайты и боты", tab_video:"Видео и монтаж", watch:"Смотреть", work_h:"Работы", more_hint:"Нажмите на карточку", cur_more:"Подробнее", want:"Хочу такой же", cur_sound:"Звук 🔊", cur_pick:"Выбрать", svc_h:"Что я делаю", nav_versions:"Версии", ver_h:"Другие мои портфолио", ver_hint:"Тот же я — три разные идеи", v_street:"Ночная улица", v_street_p:"Японская улица: каждый проект — свой дом с видео в витрине.", v_space:"Космос", v_space_p:"Солнечная система: проекты летают по орбитам.", v_scenes:"Сцены", v_scenes_p:"Каждый проект — отдельная сцена при прокрутке.", svc_n:"услуг", how_h:"Как работаем",
   c_h:"Напишите мне — обсудим ваш проект", phone:"Телефон", made:"Сделано вручную",
   client:"клиент", demo:"Открыть демо", code:"Код на GitHub",
   of_tag:"Неделя бесплатно", of_h:"Сайт для вашего магазина — неделю бесплатно", of_p:"Посмотрите, как он работает, и потом решите.", of_go:"Хочу сайт на неделю",
@@ -283,16 +350,12 @@ const T = {
   mq:["Неделя бесплатно","Магазины в Telegram","Сайты для бизнеса","Админки и CRM","Заявки сразу в Telegram","Монтаж видео","Reels","Интервью","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Reels для кофейни", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Reels для кофейни (бренд придуман для примера): склейки точно под бит, тёплая цветокоррекция, титры с ценами и финальный экран с брендом." },
-   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Reels для магазина одежды", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"Reels для магазина одежды (бренд придуман для примера): склейки под бит, «удары» зумом, анимированные титры, вспышки и финальный экран с брендом." },
-   { name:"Время", key:"vremya", cat:"video", r:0.5625, tag:"AI-мультик", client:false, url:"", full:"media/vremya.mp4", code:false, desc:"Философский мультик (сделан с помощью AI): внук спрашивает деда, что в жизни самое ценное, и история деда оживает на экране. Свои персонажи, одинаковые во всех сценах, озвучка, музыка и титры." },
-   { name:"QORA", key:"qora", cat:"video", r:0.5625, tag:"AI-реклама", client:false, url:"", full:"media/qora.mp4", code:false, desc:"Реклама наушников, сделанная с помощью AI (бренд придуман для примера): наушники разбираются на детали в воздухе, звуковые волны, титры на узбекском и своя музыка, сведённая под склейки." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Рекламный ролик", client:false, url:"", full:"media/demo-ru.mp4", code:false, desc:"Вертикальный ролик для моего магазина: запись экрана, анимированные титры, озвучка." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Мой магазин аксессуаров внутри Telegram: каталог, корзина, заказ за минуту, админка со всеми заказами. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Сайт для настоящей клиники: услуги, цены, врачи и запись на приём." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Сайт цветочного магазина: 3D-роза, букеты с ценами, заказ в Telegram или Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Сайт магазина серебра: 3D-кольцо, каталог, подбор размера, заказ в Telegram." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Сайт магазина одежды: образы листаются свайпом, корзина, подбор размера, заказ в Telegram." },
-   { name:"MOONSCOOP", key:"moonscoop", tag:"Web · Motion", client:false, url:"/demos/moonscoop/", code:false, desc:"Сайт ночной джелатерии (бренд придуман для примера): каждый вкус — своя «планета», ингредиенты летают вокруг стаканчика по орбитам, плавная смена вкусов и анимации при прокрутке. Все картинки сделаны с помощью AI." },
    { name:"Бот для записи", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Бот для барбершопа: клиент выбирает мастера и время, потом получает напоминание." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"Английский с AI-репетитором: тест уровня и разбор каждого ответа." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Облако для файлов: аккаунты, загрузка и скачивание." },
@@ -306,7 +369,7 @@ const T = {
   nav_work:"Work", nav_services:"Services", nav_contact:"Contact", kicker:"Websites · Editing · Bots",
   h1:"<em>Websites</em>, <em>video</em> editing and everything your business needs",
   status:"Available for new projects", write:"Message on Telegram",
-  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", svc_n:"services", how_h:"How we work",
+  tab_web:"Websites & bots", tab_video:"Video & editing", watch:"Watch", work_h:"Work", more_hint:"Click a card", cur_more:"Details", want:"I want one like this", cur_sound:"Sound 🔊", cur_pick:"Pick", svc_h:"What I do", nav_versions:"Versions", ver_h:"My other portfolios", ver_hint:"Same me — three different ideas", v_street:"Night street", v_street_p:"A Japanese street: every project is its own house with a video in the window.", v_space:"Space", v_space_p:"A solar system where projects fly on orbits.", v_scenes:"Scenes", v_scenes_p:"Every project is its own scene as you scroll.", svc_n:"services", how_h:"How we work",
   c_h:"Message me — let’s talk about your project", phone:"Phone", made:"Handmade",
   client:"client", demo:"Open live demo", code:"Code on GitHub",
   of_tag:"Free for a week", of_h:"A website for your shop — free for one week", of_p:"See how it works, then decide.", of_go:"I want a free week",
@@ -314,16 +377,12 @@ const T = {
   mq:["Free for a week","Telegram stores","Business websites","Admin panels & CRM","Leads straight to Telegram","Video editing","Reels","Interviews","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Café Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"A Reels ad for a café (a made-up brand for this sample): cuts on the beat, warm colour grade, menu titles with prices and a brand end screen." },
-   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Fashion Reels", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"A Reels ad for a clothing store (a made-up brand for this sample): cuts on the beat, zoom punches, animated titles, flashes and a brand end screen." },
-   { name:"Time", key:"vremya", cat:"video", r:0.5625, tag:"AI animated short", client:false, url:"", full:"media/vremya.mp4", code:false, desc:"A philosophical short made with AI (in Russian): a grandson asks his grandfather what matters most in life, and the old man's story comes alive. Original characters kept consistent in every scene, voiceover, music and titles." },
-   { name:"QORA", key:"qora", cat:"video", r:0.5625, tag:"AI ad", client:false, url:"", full:"media/qora.mp4", code:false, desc:"A headphone ad made with AI (a made-up brand for this sample): the headphones take themselves apart in mid-air, sound waves, titles in Uzbek and original music cut to the edit." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Ad video", client:false, url:"", full:"media/demo-en.mp4", code:false, desc:"A vertical video for my store: screen recording, animated titles, voiceover." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"My accessories store inside Telegram: catalog, cart, order in a minute, admin panel with all orders. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Website for a real clinic: services, prices, doctors and appointments." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Flower shop website: a 3D rose, bouquets with prices, ordering via Telegram or Direct." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Silver jewelry store: a 3D ring, a catalog, a ring size finder, ordering via Telegram." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Clothing store website: swipe through looks, a bag, a size finder, ordering via Telegram." },
-   { name:"MOONSCOOP", key:"moonscoop", tag:"Web · Motion", client:false, url:"/demos/moonscoop/", code:false, desc:"A website for a night gelato shop (a made-up brand for this sample): every flavour is its own planet, ingredients orbit the cup, smooth flavour changes and scroll animations. All images made with AI." },
    { name:"Booking bot", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop bot: customers pick a barber and time, then get a reminder." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"English with an AI tutor: level test and feedback on every answer." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"File cloud: accounts, upload and download." },
@@ -337,7 +396,7 @@ const T = {
   nav_work:"Loyihalar", nav_services:"Xizmatlar", nav_contact:"Aloqa", kicker:"Saytlar · Montaj · Botlar",
   h1:"<em>Saytlar</em>, <em>montaj</em> va biznesingizga kerak bo‘lgan hamma narsa",
   status:"Yangi loyihalarni olaman", write:"Telegramda yozish",
-  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
+  tab_web:"Saytlar va botlar", tab_video:"Video va montaj", watch:"Ko‘rish", work_h:"Ishlar", more_hint:"Kartochkani bosing", cur_more:"Batafsil", want:"Menga ham shunday", cur_sound:"Ovoz 🔊", cur_pick:"Tanlash", svc_h:"Nima qilaman", nav_versions:"Versiyalar", ver_h:"Boshqa portfoliolarim", ver_hint:"Men o‘sha — uch xil g‘oya", v_street:"Tungi ko‘cha", v_street_p:"Yapon ko‘chasi: har bir loyiha — vitrinasida videosi bor alohida uy.", v_space:"Kosmos", v_space_p:"Quyosh tizimi: loyihalar orbitalarda uchadi.", v_scenes:"Sahnalar", v_scenes_p:"Har bir loyiha — aylantirganda alohida sahna.", svc_n:"ta xizmat", how_h:"Qanday ishlaymiz",
   c_h:"Menga yozing — loyihangizni gaplashamiz", phone:"Telefon", made:"Qo‘lda yasalgan",
   client:"mijoz", demo:"Demoni ochish", code:"GitHub’dagi kod",
   of_tag:"Bir hafta bepul", of_h:"Do‘koningiz uchun sayt — bir hafta bepul", of_p:"Qanday ishlashini ko‘ring, keyin qaror qilasiz.", of_go:"Bir haftalik sayt xohlayman",
@@ -345,16 +404,12 @@ const T = {
   mq:["Bir hafta bepul","Telegram do‘konlar","Biznes uchun saytlar","Admin panel va CRM","Arizalar darhol Telegramga","Videomontaj","Reels","Intervyu","Node.js","Next.js","Telegram Bot API","RU · UZ · EN"],
   projects:[
    { name:"Ilma Coffee", key:"coffee", cat:"video", r:0.5625, tag:"Kofexona uchun Reels", client:false, url:"", full:"media/coffee.mp4", code:false, desc:"Kofexona uchun Reels (brend namuna uchun o‘ylab topilgan): kadrlar ritmga mos, iliq rang, narxli yozuvlar va brendli yakuniy ekran." },
-   { name:"Nafis Winter", key:"fashion", cat:"video", r:0.5625, tag:"Kiyim do‘koni uchun Reels", client:false, url:"", full:"media/fashion.mp4", code:false, desc:"Kiyim do‘koni uchun Reels (brend namuna uchun o‘ylab topilgan): kadrlar ritmga mos, zum zarbalari, animatsion yozuvlar, chaqnashlar va brendli yakuniy ekran." },
-   { name:"Vaqt", key:"vremya", cat:"video", r:0.5625, tag:"AI multfilm", client:false, url:"", full:"media/vremya.mp4", code:false, desc:"AI yordamida yaratilgan falsafiy multfilm (rus tilida): nabira bobosidan hayotdagi eng qimmatli narsa nima deb so‘raydi va bobosining hikoyasi ekranda jonlanadi. O‘z qahramonlari, ovoz, musiqa va yozuvlar." },
-   { name:"QORA", key:"qora", cat:"video", r:0.5625, tag:"AI reklama", client:false, url:"", full:"media/qora.mp4", code:false, desc:"AI yordamida yaratilgan quloqchin reklamasi (brend namuna uchun o‘ylab topilgan): quloqchinlar havoda qismlarga ajraladi, tovush to‘lqinlari, o‘zbekcha yozuvlar va montajga mos o‘z musiqasi." },
    { name:"TechGear", key:"promo", cat:"video", r:0.5625, tag:"Reklama roligi", client:false, url:"", full:"media/demo-uz.mp4", code:false, desc:"Do‘konim uchun vertikal rolik: ekran yozuvi, animatsion yozuvlar, ovoz." },
    { name:"TechGear.uz", key:"techgear", tag:"Telegram Mini App", client:false, url:"https://techgear-miniapp.vercel.app", code:false, desc:"Telegram ichidagi aksessuarlar do‘konim: katalog, savat, bir daqiqada buyurtma, barcha buyurtmalar admin panelda. RU / UZ." },
    { name:"PROMEDCENTRE", key:"medsite", tag:"Node.js · Admin", client:true, url:"https://asror-medclinic.vercel.app/", code:false, desc:"Haqiqiy klinika uchun sayt: xizmatlar, narxlar, shifokorlar va qabulga yozilish." },
    { name:"Lola Flowers", key:"flowers", tag:"Web · 3D", client:false, url:"/demos/flowers/", code:false, desc:"Gul do‘koni sayti: 3D atirgul, narxli guldastalar, Telegram yoki Direct orqali buyurtma." },
    { name:"Kumush", key:"silver", tag:"Web · 3D", client:false, url:"/demos/silver/", code:false, desc:"Kumush zargarlik do‘koni: 3D uzuk, katalog, uzuk o‘lchamini aniqlash, Telegram orqali buyurtma." },
    { name:"Nafis", key:"wear", tag:"Web · Shop", client:false, url:"/demos/wear/", code:false, desc:"Kiyim do‘koni sayti: obrazlarni suring, savat, o‘lcham tanlash, Telegram orqali buyurtma." },
-   { name:"MOONSCOOP", key:"moonscoop", tag:"Web · Motion", client:false, url:"/demos/moonscoop/", code:false, desc:"Tungi jelateriya sayti (brend namuna uchun o‘ylab topilgan): har bir ta’m o‘z «sayyorasi», ingredientlar stakan atrofida orbita bo‘ylab uchadi, ta’mlar silliq almashadi, aylantirganda animatsiyalar. Barcha rasmlar AI yordamida yaratilgan." },
    { name:"Yozilish boti", key:"barber", tag:"Telegram Bot", client:false, url:"/demos/barber/", code:false, desc:"Barbershop boti: mijoz ustani va vaqtni tanlaydi, keyin eslatma oladi." },
    { name:"VerbSpark", key:"english", tag:"JS · OpenAI API", client:false, url:"/demos/verbspark/", code:false, desc:"AI-repetitor bilan ingliz tili: daraja testi va har bir javob tahlili." },
    { name:"Campus Cloud", key:"cloud", tag:"Node.js · REST", client:false, url:"/demos/cloud/", code:false, desc:"Fayllar buluti: akkauntlar, yuklash va yuklab olish." },
@@ -365,439 +420,164 @@ const T = {
  
  }
 };
-const UI = {
- ru: { h1: "Улица магазинов, которые я построил", p: "Каждая витрина здесь — мой проект: сайты, Telegram-магазины, боты, монтаж и AI. Нажмите на витрину, чтобы посмотреть.", go: "Пройтись по улице", hint: "Листайте, чтобы идти по улице", free: "Неделя бесплатно", nb: "сайт для магазина", studio: "МОНТАЖ", studio_s: "Reels и реклама", lab_s: "AI и сервисы", vacant: "Свободно", tg: "Написать в Telegram", board: ["Сегодня", "Reels"], rent: ["АРЕНДА", "для вашего бизнеса"] },
- en: { h1: "A street of shops I built", p: "Every shop window here is my project: websites, Telegram stores, bots, video and AI. Tap a window to look inside.", go: "Walk down the street", hint: "Scroll to walk down the street", free: "Free week", nb: "a site for your shop", studio: "VIDEO", studio_s: "Reels and ads", lab_s: "AI and services", vacant: "Vacant", tg: "Message on Telegram", board: ["Today", "Reels"], rent: ["FOR RENT", "for your business"] },
- uz: { h1: "Men qurgan do‘konlar ko‘chasi", p: "Bu yerdagi har bir vitrina mening loyiham: saytlar, Telegram do‘konlar, botlar, montaj va AI. Ko‘rish uchun vitrinani bosing.", go: "Ko‘cha bo‘ylab yurish", hint: "Ko‘cha bo‘ylab yurish uchun suring", free: "Bir hafta bepul", nb: "do‘kon uchun sayt", studio: "MONTAJ", studio_s: "Reels va reklama", lab_s: "AI va servislar", vacant: "Bo‘sh", tg: "Telegramga yozish", board: ["Bugun", "Reels"], rent: ["IJARAGA", "biznesingiz uchun"] }
-};
 let lang = "ru";
-try { lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language || "").slice(0, 2); } catch (e) {}
+try { const u = new URLSearchParams(location.search).get("lang"); lang = u || localStorage.getItem("lang") || (navigator.language||"").slice(0,2); } catch(e) {}
 if (!T[lang]) lang = "ru";
-const $ = id => document.getElementById(id);
-const reduceMotion = document.documentElement.classList.contains("rm");
-const mobile = document.documentElement.classList.contains("mob");
-const street = $("street"), track = $("track");
-const proj = k => T[lang].projects.find(p => p.key === k);
-
-/* ---------- street v2: houses are photo-real images; windows are transparent holes with the project video behind ---------- */
-/* r = [left, top, width, height] in % of the house image; hh = house height in svh; sink = part of the image below the pavement */
-const HOUSES = [
-  { k: "techgear", ar: 672 / 1062, hh: 70, sink: .07, wins: [["bill", [25.89, 2.45, 43.01, 14.41]], ["techgear", [26.64, 79.47, 29.17, 13.47]]],
-    sign: [25, 69, 46, 6.5], name: () => "TechGear.uz", tate: ["店", 22, 26, "#c8ff5a", 1] },
-  { k: "flowers", ar: 1307 / 594, hh: 40, sink: .02, wins: [["flowers", [20.43, 55.22, 26.32, 30.98]]],
-    sign: [21, 18, 26, 14], name: () => "Lola Flowers", tate: ["花", 85, 30, "#ff7ab8", 1], cat: [62, 1] },
-  { k: "medsite", ar: 1012 / 576, hh: 48, sink: .01, wins: [["medsite", [41.5, 58.33, 30.63, 35.59]]],
-    sign: [41, 44, 31, 9], name: () => "PROMEDCENTRE", sub: () => proj("medsite").tag, tate: ["医", 26, 30, "#ff6b6b", 0] },
-  { k: "silver", ar: 1012 / 823, hh: 52, sink: .04, wins: [["silver", [56.62, 66.59, 20.06, 17.25]]],
-    sign: [22, 52, 24, 8], name: () => "Kumush", tate: ["店", 80, 34, "#dfe6ff", 0] },
-  { k: "studio", ar: 937 / 812, hh: 62, sink: .03, wins: [["vremya", [22.73, 76.97, 5.76, 12.19]], ["qora", [30.1, 76.97, 5.76, 12.19]], ["coffee", [37.57, 76.97, 5.76, 12.19]], ["fashion", [44.93, 76.97, 5.76, 12.19]], ["promo", [52.29, 76.97, 5.76, 12.19]]],
-    sign: [25, 53, 50, 9], name: () => UI[lang].studio, sub: () => UI[lang].studio_s, tate: ["映像", 47.6, 8, "#e5483b", 2] },
-  { k: "wear", ar: 1232 / 561, hh: 42, sink: .02, wins: [["wear", [29.46, 66.31, 19.56, 20.86]]],
-    sign: [26, 40, 24, 8], name: () => "Nafis", tate: ["店", 18, 52, "#ffc98a", 0] },
-  { k: "moonscoop", ar: 953 / 593, hh: 36, sink: .02, wins: [["moonscoop", [47.95, 54.81, 22.25, 21.42]]],
-    sign: [52, 41, 13, 7], name: () => "MOONSCOOP", tate: ["氷", 74, 40, "#6fd3ff", 1] },
-  { k: "barber", ar: 1012 / 868, hh: 52, sink: .02, wins: [["barber", [47.33, 63.94, 26.48, 26.73]]],
-    sign: [34, 46, 32, 10], name: () => "BARBERSHOP", sub: () => proj("barber").name, tate: ["床屋", 19, 24, "#ff7ab8", 1] },
-  { k: "lab", ar: 756 / 1053, hh: 68, sink: .1, wins: [["english", [33.86, 77.21, 22.35, 14.62]]],
-    sign: [31, 70, 25, 5], name: () => "asror.lab", tate: ["研", 65, 30, "#6fd3ff", 1] },
-  { k: "free", ar: 1012 / 787, hh: 46, sink: .04, wins: [["", [54.94, 65.18, 25.1, 16.77]]],
-    sign: [38, 30, 35, 11], name: () => UI[lang].vacant, sub: () => "asror.dev", tate: ["空き", 20, 34, "#ffc98a", 1], free: 1 }
-];
-const FIN = { ru: "Ваш магазин может быть здесь", uz: "Sizning do‘koningiz shu yerda bo‘lishi mumkin", en: "Your shop could be here" };
-const pct = r => `left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;
-
-function nobori(u) { const i = u.free.lastIndexOf(" ");
-  return `<button class="nobori" id="nobori" aria-label="${u.free} — ${u.nb}"><i class="pole"></i><i class="bar"></i><span class="cloth"><span class="kan">無料</span><span class="tx"><b>${u.free.slice(0, i)}<br>${u.free.slice(i + 1)}</b><small>${u.nb} →</small></span></span></button>`; }
-function build() {
-  const t = T[lang], u = UI[lang];
-  let h = `<section class="intro"><h1>${words(u.h1)}</h1><p>${u.p}</p><button class="go-on" id="goOn">${u.go}<svg width="22" height="12" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></section>`;
-  HOUSES.forEach((s, hi) => {
-    const src = `media/street/h-${s.k}.webp`, lazy = hi < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
-    const pic = cls => `<picture><source media="(max-width: 768px)" srcset="media/street/h-${s.k}-m.webp"><img class="${cls}" src="${src}" alt="" decoding="async" ${lazy}></picture>`;
-    const wins = s.wins.map(([k, r]) => {
-      if (k === "bill") return `<div class="win bill" id="bill" role="button" tabindex="0" style="${pct(r)}"><video muted playsinline preload="none"></video><span class="tip cap"></span></div>`;
-      if (!k) return `<div class="win" style="${pct(r)}"></div>`;
-      const p = proj(k);
-      return `<button class="win" data-k="${k}" aria-label="${p.name}" style="${pct(r)}"><video data-src="media/prev-${k}.mp4" data-poster="media/prev-${k}.jpg" muted loop playsinline preload="none"></video><span class="tip">${p.name}</span></button>`; }).join("");
-    const one = s.wins.filter(w => w[0] && w[0] !== "bill");
-    const plaque = one.length === 1 && !s.free ? `<div class="plaque">${proj(one[0][0]).name}${proj(one[0][0]).client ? `<em>${t.client}</em>` : ""}</div>` : "";
-    const [tx, tl, tt, tc, tn] = s.tate;
-    const tate = `<span class="tate${tn === 1 ? " neon" : ""}" lang="ja" aria-hidden="true" style="left:${tl}%;top:${tt}%;--tc:${tc}${tn === 2 ? ";background:none;border:0;box-shadow:none;font-size:calc(3.4 * var(--u))" : ""}">${tx}</span>`;
-    const sign = `<div class="sign" style="${pct(s.sign)}"><b>${s.name()}</b>${s.sub ? `<small>${s.sub()}</small>` : ""}</div>`;
-    const vac = s.free ? `<div class="vacant"><h2>${t.of_h}</h2><p>${t.of_p}</p><a href="https://t.me/atomotin" target="_blank" rel="noopener">${t.of_go}</a></div>` : "";
-    const cat = s.cat ? `<img class="cat" src="media/street/cat.webp" alt="" style="left:${s.cat[0]}%;top:${s.cat[1]}%">` : "";
-    h += `<article class="shop s-${s.k}"${s.free ? ' id="free"' : ""} data-key="${s.k}" data-n="${s.name().replace(/"/g, "&quot;")}" style="--hh:${s.hh}svh;--ar:${s.ar.toFixed(4)};--sink:${s.sink}">
-      <div class="fr">${wins}${mobile ? "" : pic("sil")}<span class="hw">${pic("house")}</span>${sign}${tate}${cat}${vac}</div>
-      <div class="rf" aria-hidden="true"><img src="media/street/r-${s.k}.webp" alt="" decoding="async" loading="lazy"></div>${plaque}</article>`;
-  });
-  h += `<section class="finale"><img class="torii" src="media/street/torii${mobile ? "-m" : ""}.webp" alt="" loading="lazy"><div class="end"><h2>${words(FIN[lang])}</h2><a href="https://t.me/atomotin" target="_blank" rel="noopener">${u.tg} →</a></div></section>`;
-  track.innerHTML = '<div class="ground"></div>' + h + nobori(u);
-  if (!$("fg")) street.insertAdjacentHTML("afterend", '<div class="fg" id="fg" aria-hidden="true"></div>');
-  track.querySelectorAll(".win[data-k]").forEach(w => { w.addEventListener("click", () => flyInto(w, w.dataset.k)); vio.observe(w); near.observe(w); });
-  billboard(); if (typeof watchSigns === "function") watchSigns();
-  $("goOn").addEventListener("click", () => glideTo(street.scrollLeft + innerWidth * .8));
-  $("nobori").addEventListener("click", () => $("toFree").click());
-  requestAnimationFrame(() => { placeFg(); M && M.rebuild(); });
-}
-
-/* foreground: poles, lamps, sakura, vending machines between the houses; placed so they line up with the boundary when it is mid-screen */
-const FGK = 0.3;
-function placeFg() {
-  const fg = $("fg"); if (!fg) return;
-  const vh = innerHeight / 100, walk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--walk")) || 0;
-  const shops = [...track.querySelectorAll(".shop")], cycle = ["pole", "lamp", "traffic", "lamp", "pole", "sakura", "vending", "lamp", "lamp", "pole"];
-  const H = { pole: 74, lamp: 40, sakura: 36, vending: 15, traffic: 38 }, AR = { pole: 768 / 1250, lamp: 247 / 1191, sakura: 908 / 847, vending: 916 / 803, traffic: 404 / 1245 };
-  const groundY = track.clientHeight - (document.querySelector(".ground")?.offsetHeight || 0);
-  const put = (n, xb, dy = 0) => { const hgt = H[n] * vh, w = hgt * AR[n], x = xb + FGK * (xb - innerWidth / 2);
-    let s = `<img src="media/street/${n}${mobile ? "-m" : ""}.webp" alt="" loading="lazy" style="left:${(x - w / 2).toFixed(0)}px;top:${(groundY - hgt + 1.6 * vh + dy).toFixed(0)}px;width:${w.toFixed(0)}px;height:${hgt.toFixed(0)}px">`;
-    if (n === "lamp") s += `<span class="pool" style="left:${(x - 9 * vh).toFixed(0)}px;top:${(groundY - 1 * vh).toFixed(0)}px;width:${18 * vh}px;height:${5 * vh}px"></span>`;
-    return s; };
-  let h = "";
-  shops.forEach((sh, i) => { if (i === shops.length - 1) return; h += put(cycle[i % cycle.length], sh.offsetLeft + sh.offsetWidth); });
-
-  fg.innerHTML = h; parallax();
-}
-addEventListener("resize", () => requestAnimationFrame(() => { placeFg(); if (M) minimap(); }));
-
-(function () { let h = ""; for (let i = 0; i < 9; i++) h += `<span class="petal" style="left:${(i * 37) % 100}vw;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 5) % 17}s;transform:scale(${.7 + (i % 3) * .2})"></span>`; document.body.insertAdjacentHTML("beforeend", h); })();
-
-/* rooftop billboard cycles through all projects */
-let billT = 0, billI = 0, billOn = false;
-function billboard() {
-  const b = $("bill"); if (!b) return;
-  const v = b.querySelector("video"), cap = b.querySelector(".cap"), keys = T[lang].projects.filter(p => p.cat !== "video").map(p => p.key);
-  const show = () => { const k = keys[billI % keys.length]; b.dataset.k = k; cap.textContent = proj(k).name; v.style.opacity = 0;
-    setTimeout(() => { v.src = `media/prev-${k}.mp4`; v.poster = `media/prev-${k}.jpg`; v.play().catch(() => {}); v.style.opacity = 1; }, 300); };
-  const go = () => { clearInterval(billT); if (!billOn) { v.pause(); return; } show(); billT = setInterval(() => { billI++; show(); }, 6000); };
-  b.addEventListener("click", () => openProject(b.dataset.k));
-  b.addEventListener("keydown", e => { if (e.key === "Enter") openProject(b.dataset.k); });
-  new IntersectionObserver(es => { billOn = es[0].isIntersecting; go(); }, { root: street, threshold: .3 }).observe(b);
-}
-
-
-/* posters load only when their window is within two screens */
-const near = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const v = e.target.querySelector("video"); if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } near.unobserve(e.target); }), { root: street, rootMargin: "0px 200% 0px 200%" });
-/* videos in windows play only while visible */
-const vio = new IntersectionObserver(es => es.forEach(e => {
-  const v = e.target.querySelector("video"); e.target.closest(".shop")?.classList.toggle("vis", e.isIntersecting);
-
-  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-}), { root: street, threshold: .35 });
 
 function render() {
-  const u = UI[lang];
+  const t = T[lang];
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-u]").forEach(el => el.textContent = u[el.dataset.u]);
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v == null) return; el.hasAttribute("data-html") ? (el.innerHTML = v) : (el.textContent = v); });
+  const h1 = document.querySelector(".hero h1"); h1.innerHTML = h1.innerHTML.split(" ").map((w, k) => `<span class="w"><span style="--i:${k}">${w}</span></span>`).join(" ");
   document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
-  $("pm-want").textContent = T[lang].want;
-  const x = street.scrollLeft; build(); street.scrollLeft = x;
-  try { localStorage.setItem("lang", lang); } catch (e) {}
+  const m = t.mq.map(x => `<span>${x}</span>`).join(""); document.getElementById("mq").innerHTML = m + m;
+  mqX = 0;
+  renderGrid(false);
+  document.getElementById("svc-n").textContent = `${t.svc.length} ${t.svc_n}`;
+  document.getElementById("svc").innerHTML = t.svc.map((s, i) => `<div><span class="k">0${i + 1}</span><h5>${s[0]}</h5><p>${s[1]}</p></div>`).join("");
+  document.getElementById("of-steps").innerHTML = t.of_steps.map(s => `<li>${s}</li>`).join("");
+  document.querySelectorAll(".vcard[data-ext]").forEach(a => a.href = a.dataset.ext + "/" + lang + "/");
+  moveTabPill(); tabCounts();
+  try { localStorage.setItem("lang", lang); } catch(e) {}
 }
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; render(); }));
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
 
-/* neon signs flicker on when their shop comes into view (once per approach) */
-const neonIO = new IntersectionObserver(es => es.forEach(e => {
-  const sh = e.target, sg = sh.querySelector(".sign");
-  if (!e.isIntersecting) { sh.dataset.lit = ""; return; }
-  if (sh.dataset.lit) return; sh.dataset.lit = 1;
-  sg.classList.remove("flick"); sh.classList.remove("flick-k"); void sg.offsetWidth;
-  sg.classList.add("flick"); sh.classList.add("flick-k"); setTimeout(() => sfx.click(), 60); setTimeout(() => sfx.click(.5), 230);
-}), { root: street, threshold: .55 });
-const watchSigns = () => (neonIO.disconnect(), track.querySelectorAll(".shop").forEach(sh => neonIO.observe(sh)));
+// projects grid with category tabs (sites / video)
+let ptab = "web";
+const PLAY = `<span class="ply"><svg width="13" height="15" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="#211a2e"/></svg></span>`;
+function cardHTML(p, i, t) {
+  const vid = p.cat === "video";
+  const link = p.url ? `<a class="open" href="${p.url}" target="_blank" rel="noopener">${p.go || (p.code ? t.code : t.demo)} ↗</a>`
+                     : `<a class="open" href="#${p.key}">${t.watch} ▸</a>`;
+  return `<div class="pcard${vid && p.r < 1 ? " vert" : ""}" data-i="${i}" role="button" tabindex="0"${vid ? ` style="--r:${p.r}"` : ""}>
+      <div class="vid" style="background-image:url(media/prev-${p.key}.jpg)"><video src="media/prev-${p.key}.mp4" poster="media/prev-${p.key}.jpg" muted loop playsinline preload="none"></video>${vid ? PLAY : ""}</div>
+      <div class="row"><h4>${p.name}${p.client ? `<span class="badge">${t.client}</span>` : ""}</h4><span class="t">${p.tag}</span></div>
+      ${link}
+    </div>`;
+}
+function renderGrid(animate) {
+  const t = T[lang], g = document.getElementById("pgrid");
+  g.classList.toggle("vids", ptab === "video");
+  g.innerHTML = t.projects.map((p, i) => ((p.cat || "web") === ptab ? cardHTML(p, i, t) : "")).join("");
+  bindCards();
+  const cards = [...g.children];
+  if (animate) cards.forEach((c, k) => c.animate(
+    [{ opacity: 0, transform: "translateY(46px) scale(.94) rotate(" + (k % 2 ? 1.5 : -1.5) + "deg)", filter: "blur(8px)" },
+     { opacity: 1, transform: "none", filter: "blur(0)" }],
+    { duration: 650, delay: k * 70, easing: "cubic-bezier(.2,.9,.3,1.15)", fill: "backwards" }));
+  else cards.forEach(c => { c.classList.add("reveal"); io.observe(c); });
+}
+function moveTabPill() {
+  const tabs = document.getElementById("ptabs"), on = tabs.querySelector("button.on"), pill = tabs.querySelector(".pill");
+  pill.style.width = on.offsetWidth + "px"; pill.style.transform = `translateX(${on.offsetLeft}px)`;
+}
+function tabCounts() {
+  document.querySelectorAll("#ptabs button").forEach(b => b.querySelector("sup").textContent = T[lang].projects.filter(p => (p.cat || "web") === b.dataset.c).length);
+}
+function setTab(c) {
+  if (c === ptab) return;
+  ptab = c;
+  document.querySelectorAll("#ptabs button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+  moveTabPill();
+  const g = document.getElementById("pgrid"), old = [...g.children];
+  const outs = old.map((el, k) => el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.96)", filter: "blur(6px)" }],
+    { duration: 260, delay: k * 25, easing: "ease-in", fill: "forwards" }).finished);
+  g.style.minHeight = g.offsetHeight + "px";
+  Promise.all(outs).then(() => { renderGrid(true); requestAnimationFrame(() => g.style.minHeight = ""); });
+}
+document.querySelectorAll("#ptabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.c)));
+addEventListener("resize", moveTabPill);
 
-/* calm generative music (warm pads + koto-like plucks), synthesized with Web Audio; sign clicks */
-const sfx = (() => {
-  let ac = null, master = null, wet = null, dry = null, delay = null, on = false, timer = 0, next = 0, step = 0;
-  const hz = m => 440 * 2 ** ((m - 69) / 12);
-  // Cmaj9 · Am9 · Fmaj9 · G6sus — slow, 8 s each
-  const CH = [[48, 55, 64, 67, 71, 74], [45, 52, 60, 64, 67, 71], [41, 48, 57, 64, 67, 69], [43, 50, 57, 62, 64, 67]];
-  const PENT = [72, 74, 76, 79, 81, 84, 86, 88];
-  function init() {
-    ac = new (window.AudioContext || window.webkitAudioContext)();
-    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(ac.destination);
-    master = ac.createGain(); master.gain.value = 0; master.connect(comp);
-    const len = ac.sampleRate * 3.2, ir = ac.createBuffer(2, len, ac.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2.6; }
-    const rev = ac.createConvolver(); rev.buffer = ir; wet = ac.createGain(); wet.gain.value = .55; wet.connect(rev).connect(master);
-    dry = ac.createGain(); dry.gain.value = .6; dry.connect(master);
-    const dl = ac.createDelay(1); dl.delayTime.value = .42; const fb = ac.createGain(); fb.gain.value = .32; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
-    delay = dl; dl.connect(lp).connect(fb).connect(dl); lp.connect(wet);
-  }
-  function pad(t, notes, dur) {
-    notes.forEach((m, k) => [-6, 6].forEach(det => {
-      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
-      o.type = k === 0 ? "sine" : "triangle"; o.frequency.value = hz(m); o.detune.value = det;
-      f.type = "lowpass"; f.frequency.value = 850; const v = k === 0 ? .05 : .016;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 2.6); g.gain.setValueAtTime(v, t + dur - 1); g.gain.linearRampToValueAtTime(0, t + dur + 2.5);
-      o.connect(f).connect(g); g.connect(dry); g.connect(wet); o.start(t); o.stop(t + dur + 2.6);
-    }));
-  }
-  function pluck(t, m, v = .07) {
-    const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-    o.type = "triangle"; o2.type = "sine"; o.frequency.setValueAtTime(hz(m) * 1.012, t); o.frequency.exponentialRampToValueAtTime(hz(m), t + .08); o2.frequency.value = hz(m) * 2;
-    f.type = "lowpass"; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(700, t + 1.2);
-    const g2 = ac.createGain(); g2.gain.value = .25;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + 2.2);
-    o.connect(f); o2.connect(g2).connect(f); f.connect(g); g.connect(dry); g.connect(delay); g.connect(wet);
-    o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
-  }
-  function schedule() {
-    while (next < ac.currentTime + 1.5) {
-      const bar = 8, ch = CH[step % CH.length]; pad(next, ch, bar);
-      let x = next + .4 + Math.random() * .8;
-      while (x < next + bar - .5) { if (Math.random() < .62) pluck(x, PENT[Math.random() * PENT.length | 0], .04 + Math.random() * .04); x += [.6, .9, 1.2, 1.8][Math.random() * 4 | 0]; }
-      next += bar; step++;
-    }
-    timer = setTimeout(schedule, 500);
-  }
-  function click(k = 1) {
-    if (!on) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = ac.createBuffer(1, ac.sampleRate * .03, ac.sampleRate); const d = s.buffer.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
-    f.type = "bandpass"; f.frequency.value = 2600; f.Q.value = 1.2; g.gain.value = .25 * k; s.connect(f).connect(g).connect(master); s.start(t);
-  }
-  function set(v) {
-    on = v; if (!ac) init(); ac.resume();
-    master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, on ? .8 : .2);
-    clearTimeout(timer); if (on) { next = Math.max(next, ac.currentTime + .1); schedule(); }
-  }
-  document.addEventListener("visibilitychange", () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
-  function furin() {
-    if (!on) return; const t0 = ac.currentTime, base = 2100 + Math.random() * 450;
-    [[0, 1], [.19, .55]].forEach(([dt, k]) => [1, 2.76, 5.4, 8.93].forEach((r, i) => {
-      const t = t0 + dt, o = ac.createOscillator(), g = ac.createGain(), v = [.045, .022, .01, .005][i] * k;
-      o.type = "sine"; o.frequency.value = base * r * (1 + (Math.random() - .5) * .004);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6 - i * .5);
-      o.connect(g); g.connect(dry); g.connect(wet); o.start(t); o.stop(t + 2.7);
-    }));
-  }
-  return { set, click, furin, get on() { return on; } };
-})();
-$("snd").addEventListener("click", e => { const b = e.currentTarget, v = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", v); sfx.set(v); });
-
-/* wheel scrolls the street sideways */
-let tgt = null, anim = 0;
-function glide() { const cur = street.scrollLeft, d = tgt - cur;
-  if (Math.abs(d) < .5) { street.scrollLeft = tgt; tgt = null; anim = 0; return; }
-  street.scrollLeft = cur + d * .11; anim = requestAnimationFrame(glide); }
-street.addEventListener("wheel", e => {
-  if (lenis) return;
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-  e.preventDefault();
-  const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerWidth : 1, max = street.scrollWidth - street.clientWidth;
-  if (reduceMotion) { street.scrollLeft += e.deltaY * k; return; }
-  tgt = Math.max(0, Math.min(max, (tgt ?? street.scrollLeft) + e.deltaY * k * 1.1));
-  if (!anim) anim = requestAnimationFrame(glide);
-}, { passive: false });
-const glideTo = x => { if (lenis) { lenis.scrollTo(Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)), { duration: 1.4, easing: t => 1 - (1 - t) ** 4 }); return; } tgt = Math.max(0, Math.min(street.scrollWidth - street.clientWidth, x)); if (!anim) anim = requestAnimationFrame(glide); };
-addEventListener("keydown", e => { if (pm.classList.contains("on")) return; if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const x = lenis ? lenis.targetScroll : (tgt ?? street.scrollLeft), pts = snapPoints();
-  const n = e.key === "ArrowRight" ? pts.find(p => p > x + 8) : [...pts].reverse().find(p => p < x - 8); glideTo(n ?? x); });
-$("toFree").addEventListener("click", () => { const f = $("free"); glideTo(f.offsetLeft + f.offsetWidth / 2 - innerWidth / 2); });
-
-const sky = $("sky"), cityL = $("cityL");
-let movT = 0;
-function parallax() { const x = street.scrollLeft, fg = $("fg");
-  if (!movT) document.documentElement.classList.add("moving"); clearTimeout(movT); movT = setTimeout(() => { movT = 0; document.documentElement.classList.remove("moving"); }, 250);
-  sky.style.transform = `translate3d(${-Math.min(x * .05, innerWidth * .35).toFixed(1)}px,0,0)`;
-  cityL.style.transform = `translate3d(${(-x * .2).toFixed(1)}px,0,0)`;
-  if (fg) fg.style.transform = `translate3d(${(-x * (1 + FGK)).toFixed(1)}px,0,0)`;
-  $("hint").classList.toggle("off", x > 60); mapSync(); }
-let raf = 0;
-street.addEventListener("scroll", () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; parallax(); }); }, { passive: true });
-$("logo").addEventListener("click", e => { e.preventDefault(); glideTo(0); });
-
-/* project modal */
-const pm = $("pmodal"), pmv = $("pm-v");
-function openProject(k) {
-  const t = T[lang], p = proj(k);
+// project cards: previews play only while visible; details in a modal
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .3 });
+function bindCards() {
+  document.querySelectorAll(".pcard").forEach(c => {
+    vio.observe(c.querySelector("video"));
+    c.addEventListener("click", e => { const a = e.target.closest(".open"); if (a && !a.getAttribute("href").startsWith("#")) return; if (a) e.preventDefault(); openProject(+c.dataset.i); });
+    c.addEventListener("keydown", e => { if (e.key === "Enter" && !e.target.closest(".open")) openProject(+c.dataset.i); });
+  });
+}
+const pm = document.getElementById("pmodal"), pmv = document.getElementById("pm-v");
+function openProject(i) {
+  const t = T[lang], p = t.projects[i];
   pmv.poster = `media/prev-${p.key}.jpg`; pmv.src = p.full || `media/prev-${p.key}.mp4`;
-  pmv.style.aspectRatio = p.full ? "9 / 16" : ""; pmv.style.maxHeight = p.full ? "64svh" : ""; pmv.style.objectFit = p.full ? "contain" : "";
+  pmv.style.aspectRatio = p.full ? (p.r < 1 ? "9 / 16" : "16 / 9") : ""; pmv.style.maxHeight = p.r < 1 ? "64svh" : ""; pmv.style.background = p.full ? "#000" : ""; pmv.style.objectFit = p.full ? "contain" : "";
   pmv.muted = !p.full; pmv.controls = !!p.full; pmv.loop = !p.full; pmv.play().catch(() => { pmv.muted = true; pmv.play().catch(() => {}); });
-  $("pm-t").textContent = p.tag; $("pm-h").innerHTML = p.name + (p.client ? `<span class="badge">${t.client}</span>` : ""); $("pm-p").textContent = p.desc;
-  const go = $("pm-go"); go.style.display = p.url ? "" : "none"; go.href = p.url || "#"; go.textContent = p.code ? t.code : t.demo;
-  pm.classList.toggle("tall", !!p.full); pm.classList.add("on");
-  history.replaceState(null, "", "#" + k);
+  document.getElementById("pm-t").textContent = p.tag;
+  document.getElementById("pm-h").innerHTML = p.name + (p.client ? `<span class="badge">${t.client}</span>` : "");
+  document.getElementById("pm-p").textContent = p.desc;
+  const go = document.getElementById("pm-go"); go.style.display = p.url ? "" : "none"; go.href = p.url; go.textContent = (p.go || (p.code ? t.code : t.demo)) + " ↗";
+  pm.classList.toggle("tall", p.r < 1);
+  pm.classList.add("on"); document.body.style.overflow = "hidden";
 }
-function closeProject() { const was = pm.classList.contains("on"); pm.classList.remove("on"); if (was) flyOut(); pmv.pause(); pmv.removeAttribute("src"); pmv.load(); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
-$("pm-x").addEventListener("click", closeProject);
+function closeProject() { pm.classList.remove("on"); pmv.pause(); document.body.style.overflow = ""; if (location.hash.length > 1 && location.hash !== "#work") history.replaceState(null, "", location.pathname + location.search); }
+document.getElementById("pm-x").addEventListener("click", closeProject);
+// a link like asror-dev.vercel.app/#techgear opens that project right away
+function openFromHash() { const k = location.hash.slice(1); const i = T[lang].projects.findIndex(p => p.key === k); if (i >= 0) { const p = T[lang].projects[i]; if ((p.cat || "web") !== ptab) setTab(p.cat || "web"); openProject(i); } }
 pm.addEventListener("click", e => { if (e.target === pm) closeProject(); });
 addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
 
-/* ---------- stage 3: motion (GSAP + ScrollTrigger + Lenis, vendored) ---------- */
-let lenis = null, M = null;
-const finePointer = matchMedia("(pointer: fine)").matches;
-const words = s => s.split(" ").map((w, i) => `<span class="w"><i style="--i:${i}">${w}</i></span>`).join(" ");
-const shopName = sh => sh.dataset.n || "";
+// mobile: sticky CTA after the hero, tap the phone video to toggle sound
+const mcta = document.getElementById("mcta");
+const ctaZones = [document.getElementById("contact"), document.querySelector(".hero")];
+addEventListener("scroll", () => {
+  const busy = ctaZones.some(el => { const c = el.getBoundingClientRect(); return c.top < innerHeight && c.bottom > 0; });
+  mcta.classList.toggle("on", !busy);
+}, { passive: true });
 
-/* minimap: tiny copies of the houses; the frame shows what is on screen */
-function minimap() {
-  let m = $("mmap");
-  if (!m) { m = document.createElement("nav"); m.className = "mmap"; m.id = "mmap"; document.body.appendChild(m); }
-  m.setAttribute("aria-label", { ru: "Карта улицы", uz: "Ko‘cha xaritasi", en: "Street map" }[lang]);
-  const W = track.scrollWidth, L = Math.min(560, innerWidth * .86) - 20, k = L / W, H = m.clientHeight - 12;
-  const maxH = Math.max(...[...track.querySelectorAll(".shop")].map(s => s.offsetHeight));
-  let h = `<div class="rail" style="width:${L.toFixed(0)}px">`;
-  track.querySelectorAll(".shop").forEach((sh, i) => {
-    const hs = H * sh.offsetHeight / maxH;
-    h += `<button data-i="${i}" aria-label="${shopName(sh)}" style="left:${(sh.offsetLeft * k).toFixed(1)}px;width:${(sh.offsetWidth * k).toFixed(1)}px;height:${hs.toFixed(1)}px"><img src="media/street/t-${sh.dataset.key}.webp" alt="" loading="lazy"></button>`; });
-  h += `<i class="vw" id="mvw" style="width:${(innerWidth * k).toFixed(1)}px"></i><span class="tl" id="mtl"></span></div>`;
-  m.innerHTML = h; m.dataset.k = k;
-  const tl = $("mtl");
-  m.querySelectorAll("button").forEach(b => {
-    const sh = track.querySelectorAll(".shop")[b.dataset.i];
-    b.addEventListener("click", () => glideTo(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2));
-    b.addEventListener("pointerenter", () => { tl.textContent = b.getAttribute("aria-label"); tl.style.left = (b.offsetLeft + b.offsetWidth / 2) + "px"; tl.classList.add("on"); });
-    b.addEventListener("pointerleave", () => tl.classList.remove("on"));
+// custom cursor + magnetic buttons (desktop only)
+if (matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)").matches) {
+  document.documentElement.classList.add("has-cur");
+  const cur = document.getElementById("cur"), dot = document.getElementById("cur-dot"), lab = cur.firstElementChild;
+  let mx = -100, my = -100, cx = -100, cy = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; }, { passive: true });
+  (function follow(){ cx += (mx - cx) * .5; cy += (my - cy) * .5; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
+  document.addEventListener("mouseover", e => {
+    const t = T[lang], el = e.target;
+    let text = "";
+    if (el.closest(".pcard")) text = el.closest(".open") ? "" : t.cur_more;
+    else if (el.closest(".phone")) text = t.cur_sound;
+    else if (el.closest(".opt")) text = t.cur_pick;
+    const link = !text && el.closest("a, button");
+    lab.textContent = text;
+    cur.classList.toggle("label", !!text);
+    cur.classList.toggle("link", !!link);
+    cur.classList.toggle("dark", !!el.closest(".contact, .result") && !text && !link);
   });
-  mapSync();
-}
-function mapSync() {
-  const m = $("mmap"), v = $("mvw"); if (!m || !v) return;
-  const k = +m.dataset.k, x = street.scrollLeft, c = x + innerWidth / 2;
-  v.style.transform = `translateX(${(x * k).toFixed(1)}px)`;
-  m.querySelectorAll("button").forEach((b, i) => { const sh = track.querySelectorAll(".shop")[i]; b.classList.toggle("on", c > sh.offsetLeft && c < sh.offsetLeft + sh.offsetWidth); });
-}
-
-/* snap: when the street comes to rest near a house, settle it in the middle */
-function snapPoints() {
-  const pts = [0];
-  track.querySelectorAll(".shop").forEach(sh => { if (sh.offsetWidth < innerWidth * .95) pts.push(sh.offsetLeft + sh.offsetWidth / 2 - innerWidth / 2); });
-  pts.push(street.scrollWidth - street.clientWidth);
-  return pts;
-}
-let snapT = 0, snapping = false;
-function trySnap() {
-  if (!lenis || pm.classList.contains("on")) return;
-  if (lenis.isScrolling) { snapT = setTimeout(trySnap, 120); return; }
-  const x = street.scrollLeft; let best = null, bd = Infinity;
-  snapPoints().forEach(p => { const d = Math.abs(p - x); if (d < bd) { bd = d; best = p; } });
-  if (best === null || bd < 3 || bd > innerWidth * .22) return;
-  snapping = true; lenis.scrollTo(best, { duration: .9, easing: t => 1 - (1 - t) ** 3, onComplete: () => snapping = false });
-}
-
-/* furin chime when the pointer comes to a house (only with sound on) */
-let lastFurin = 0;
-function furin() {
-  if (!sfx.on || performance.now() - lastFurin < 700) return; lastFurin = performance.now();
-  sfx.furin();
-}
-
-/* fly into the window, then open the project; fly back out on close */
-let flyBack = null;
-function flyInto(win, k) {
-  if (reduceMotion || !window.gsap) return openProject(k);
-  const r = win.getBoundingClientRect(), tr = track.getBoundingClientRect();
-  const ox = r.left + r.width / 2 - tr.left, oy = r.top + r.height / 2 - tr.top;
-  const s = Math.min(7, Math.min(innerWidth / r.width, innerHeight / r.height) * .85);
-  lenis && lenis.stop(); flyBack = { ox, oy, s };
-  gsap.timeline({ onComplete() { openProject(k); gsap.set(track, { clearProps: "transform" }); gsap.set([sky, cityL, "#fg"], { opacity: 1 }); gsap.to(".flash", { opacity: 0, duration: .45, delay: .1 }); } })
-    .to(track, { scale: s, transformOrigin: `${ox}px ${oy}px`, duration: .9, ease: "power3.inOut" })
-    .to([sky, cityL, "#fg"], { opacity: .35, duration: .9, ease: "power2.in" }, 0)
-    .to(".flash", { opacity: 1, duration: .28, ease: "power1.in" }, .66);
-}
-function flyOut() {
-  lenis && lenis.start();
-  if (!flyBack || reduceMotion || !window.gsap) return;
-  const { ox, oy, s } = flyBack; flyBack = null;
-  gsap.fromTo(track, { scale: s * .6, transformOrigin: `${ox}px ${oy}px` }, { scale: 1, duration: .8, ease: "power3.out", clearProps: "transform" });
-}
-
-function initMotion() {
-  const G = window.gsap, ST = window.ScrollTrigger, html = document.documentElement;
-  if (!G || !ST || reduceMotion) { html.classList.remove("pre"); M = { rebuild() { minimap(); } }; M.rebuild(); return; }
-  G.registerPlugin(ST);
-  if (window.Lenis) {
-    lenis = new Lenis({ wrapper: street, content: track, orientation: "horizontal", gestureOrientation: "both", lerp: .085, wheelMultiplier: 1.1, smoothWheel: true });
-    lenis.on("scroll", () => { ST.update(); parallax(); if (!snapping) { clearTimeout(snapT); snapT = setTimeout(trySnap, 180); } });
-    G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0);
-  }
-  document.body.insertAdjacentHTML("beforeend", '<div class="flash" aria-hidden="true"></div><i class="shoot" aria-hidden="true"></i>' + (finePointer ? '<div class="cur" aria-hidden="true"></div>' : ""));
-
-  /* cursor ring */
-  const cur = document.querySelector(".cur");
-  if (cur) {
-    const qx = G.quickTo(cur, "x", { duration: .35, ease: "power3" }), qy = G.quickTo(cur, "y", { duration: .35, ease: "power3" });
-    addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; cur.classList.add("show"); qx(e.clientX); qy(e.clientY);
-      cur.classList.toggle("big", !!e.target.closest?.("a, button, .win, [role=button]")); });
-    document.addEventListener("pointerleave", () => cur.classList.remove("show"));
-    addEventListener("pointerdown", () => cur.classList.add("down")); addEventListener("pointerup", () => cur.classList.remove("down"));
-  }
-
-  /* magnetic buttons */
-  const MAG = ".pill, .langs, .go-on, .finale .end a, .vacant a";
-  let mag = null;
-  const release = el => G.to(el, { x: 0, y: 0, duration: .8, ease: "elastic.out(1, .4)" });
-  addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    const el = e.target.closest?.(MAG); if (mag && mag !== el) release(mag); mag = el; if (!el) return;
-    const r = el.getBoundingClientRect(); G.to(el, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: "power3.out" });
+  document.addEventListener("mouseleave", () => { cur.classList.add("hide"); dot.classList.add("hide"); });
+  document.addEventListener("mouseenter", () => { cur.classList.remove("hide"); dot.classList.remove("hide"); });
+  // magnetic: the element leans toward the cursor, springs back on leave
+  document.querySelectorAll(".hero .btn, #r-go, .langs").forEach(el => {
+    el.classList.add("mag");
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      el.classList.add("pull"); el.style.transform = `translate(${dx * .25}px, ${dy * .35}px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.classList.remove("pull"); el.style.transform = ""; });
   });
-
-  /* idle: a neon sign buzzes now and then; a shooting star crosses the sky */
-  (function buzz() {
-    const ns = [...track.querySelectorAll(".tate.neon, .s-techgear .sign b, .s-lab .sign b")].filter(n => { const r = n.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; });
-    const n = ns[Math.random() * ns.length | 0];
-    if (n) G.timeline().to(n, { opacity: .25, duration: .05 }).to(n, { opacity: 1, duration: .04 }).to(n, { opacity: .4, duration: .06, delay: .08 }).to(n, { opacity: 1, duration: .12 });
-    G.delayedCall(2.5 + Math.random() * 4, buzz);
-  })();
-  (function star() {
-    const s = document.querySelector(".shoot"), x = innerWidth * (.15 + Math.random() * .6), y = innerHeight * (.05 + Math.random() * .2);
-    G.set(s, { x, y, rotation: 18, opacity: 0 }); G.to(s, { keyframes: [{ opacity: 1, duration: .12 }, { x: x + 300, y: y + 98, opacity: 0, duration: .75, ease: "power1.in" }] });
-    G.delayedCall(9 + Math.random() * 9, star);
-  })();
-
-  /* hover spotlight + furin (mouse only; touch must never leave houses dimmed) */
-  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const sh = e.target.closest(".shop"); if (!sh || sh.classList.contains("hot")) return;
-    track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); sh.classList.add("hot"); track.classList.add("spot"); furin(); });
-  track.addEventListener("pointerleave", () => { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); });
-  if (finePointer) track.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && !e.target.closest(".shop")) { track.classList.remove("spot"); track.querySelectorAll(".shop.hot").forEach(s => s.classList.remove("hot")); } });
-
-  M = {
-    ctx: null,
-    rebuild() {
-      if (this.ctx) this.ctx.revert();
-      this.ctx = G.context(() => this.make());
-      if (lenis) lenis.resize(); minimap(); ST.refresh();
-    },
-    make() {
-      const sc = { scroller: street, horizontal: true };
-      /* lights come on as a house walks into the middle */
-      track.querySelectorAll(".shop").forEach(sh => {
-        G.fromTo(sh.querySelector(".house"), { filter: "brightness(.42) saturate(.7)" }, { filter: "brightness(1) saturate(1)", ease: "none",
-          scrollTrigger: { ...sc, trigger: sh, start: "left right", end: "center 62%", scrub: .4 } });
-      });
-      /* torii finale */
-      const fin = track.querySelector(".finale");
-      if (fin) {
-        if (!fin.querySelector(".halo")) fin.insertAdjacentHTML("afterbegin", '<i class="halo"></i>');
-        G.fromTo(fin.querySelector(".torii"), { filter: "brightness(.45) drop-shadow(0 0 0 #e5483b00)" }, { filter: "brightness(1.08) drop-shadow(0 0 40px #e5483b88)", ease: "none",
-          scrollTrigger: { ...sc, trigger: fin, start: "left right", end: "center 55%", scrub: .5 } });
-        G.fromTo(fin.querySelector(".halo"), { opacity: 0, scale: .6 }, { opacity: 1, scale: 1.15, ease: "none", scrollTrigger: { ...sc, trigger: fin, start: "left 80%", end: "center 50%", scrub: .5 } });
-        G.from(fin.querySelectorAll(".end .w i"), { yPercent: 110, duration: .9, stagger: .07, ease: "power4.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 85%", toggleActions: "play none none reverse" } });
-        G.from(fin.querySelector(".end a"), { y: 24, opacity: 0, duration: .7, ease: "power3.out", scrollTrigger: { ...sc, trigger: fin.querySelector(".end"), start: "left 80%", toggleActions: "play none none reverse" } });
-      }
-    }
-  };
-  M.rebuild();
-
-  /* intro */
-  html.classList.remove("pre");
-  const first = [...track.querySelectorAll(".shop")].filter(s => s.getBoundingClientRect().left < innerWidth);
-  const fgFirst = [...document.querySelectorAll(".fg img")].filter(i => i.getBoundingClientRect().left < innerWidth);
-  G.timeline({ defaults: { ease: "power3.out" } })
-    .from(sky, { opacity: 0, duration: 1.6, ease: "power2.out" })
-    .from(cityL, { yPercent: 35, opacity: 0, duration: 1.5 }, .15)
-    .from(".intro h1 .w i", { yPercent: 115, duration: 1, stagger: .07, ease: "power4.out" }, .35)
-    .from(".intro p, .go-on", { y: 22, opacity: 0, duration: .8, stagger: .1 }, .95)
-    .from(first, { y: 90, opacity: 0, duration: 1.2, stagger: .14 }, .55)
-    .from(fgFirst, { y: 60, opacity: 0, duration: 1.1, stagger: .1 }, .8)
-    .from(".nobori", { y: -50, opacity: 0, rotation: -5, duration: 1, ease: "back.out(1.7)" }, 1.15)
-    .from("header .logo, header .hr > *", { y: -18, opacity: 0, duration: .6, stagger: .06 }, 1.2)
-    .from("#mmap, #hint", { y: 20, opacity: 0, duration: .7, stagger: .1 }, 1.5);
 }
-document.addEventListener("DOMContentLoaded", () => window.__vend.then(initMotion));
 
-render();
-const k0 = location.hash.slice(1); if (k0 && proj(k0)) { const w = track.querySelector(`.win[data-k="${k0}"]`); w && w.scrollIntoView({ inline: "center", block: "nearest" }); openProject(k0); }
+// marquee: driven by JS so it moves on every phone, whatever the motion settings
+let mqX = 0, mqT = 0;
+(function mqTick(ts) {
+  const el = document.getElementById("mq"), dt = mqT ? Math.min(ts - mqT, 50) : 0; mqT = ts;
+  const half = el.scrollWidth / 2;
+  if (half) { mqX -= dt * (innerWidth < 900 ? .045 : .06); if (-mqX >= half) mqX += half; el.style.transform = `translate3d(${mqX}px,0,0)`; }
+  requestAnimationFrame(mqTick);
+})(0);
+
+// services: collapsible list
+const svcTog = document.getElementById("svc-tog"), svcWrap = document.getElementById("svc-wrap");
+const setSvc = open => { svcWrap.classList.toggle("open", open); svcTog.setAttribute("aria-expanded", open); };
+svcTog.addEventListener("click", () => setSvc(!svcWrap.classList.contains("open")));
+document.querySelectorAll('a[href="#services"]').forEach(a => a.addEventListener("click", () => setSvc(true)));
+
+// header + reveal
+addEventListener("scroll", () => document.getElementById("hdr").classList.toggle("scrolled", scrollY > 10));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+render(); openFromHash(); addEventListener("hashchange", openFromHash);
 </script>
 </body>
 </html>
